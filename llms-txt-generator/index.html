@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free llms.txt &amp; AI Crawler robots.txt Generator (GEO)</title>
+  <meta name="description" content="Generate standard /llms.txt and AI crawler robots.txt rules for ChatGPT Search, Perplexity, Claude, and Google AI Overviews locally in your browser.">
+  <meta property="og:title" content="Free llms.txt &amp; AI Crawler robots.txt Generator (GEO)">
+  <meta property="og:description" content="Build clean /llms.txt markdown files and AI crawler rules for OAI-SearchBot, PerplexityBot, ClaudeBot, and GPTBot — 100% browser-private.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jimenemy.github.io/novabuild-tools/llms-txt-generator/">
+  <link rel="canonical" href="https://jimenemy.github.io/novabuild-tools/llms-txt-generator/">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "NovaBuild Free llms.txt & AI Crawler robots.txt Generator",
+        "url": "https://jimenemy.github.io/novabuild-tools/llms-txt-generator/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "creator": { "@type": "Organization", "name": "NovaBuild Studio", "email": "novabuildstudio@outlook.com" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is /llms.txt and where do I publish it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "llms.txt is a plain Markdown file published at the root of your website (https://yourdomain.com/llms.txt) that gives AI search engines and LLM agents a concise summary and structured links to your key pricing, product, and documentation pages."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../" style="text-decoration:none;color:inherit">
+        <span class="brand-mark" aria-hidden="true">NB</span>
+        <div>
+          <strong>NovaBuild Tools</strong>
+          <span class="sub">100% Private In-Browser E-Commerce &amp; EU Compliance Utilities</span>
+        </div>
+      </a>
+      <div class="top-cta">
+        <a class="btn btn-gold" href="https://apify.com/novabuild-studio/ai-geo-llms-auditor" target="_blank" rel="noopener noreferrer">Bulk AI GEO Auditor API</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Free AI Search (GEO) <code>llms.txt</code> &amp; AI Crawler <code>robots.txt</code> Generator</h1>
+      <p class="lead">Make your store, docs, or SaaS cleanly readable by ChatGPT Search, Perplexity, Claude, and Google AI Overviews. Runs <strong>100% locally in your browser</strong>.</p>
+      <nav class="tabs" aria-label="All NovaBuild Free Tools">
+        <a class="tab" href="../shopify-csv-fixer/">1. Shopify CSV Fixer</a>
+        <a class="tab" href="../peppol-xml-validator/">2. Peppol XML Validator</a>
+        <a class="tab" href="../eu-vat-kbo-iban-validator/">3. Bulk EU VAT / KBO / IBAN</a>
+        <a class="tab active" href="./">4. llms.txt Generator</a>
+        <a class="tab" href="../spf-dmarc-generator/">5. SPF &amp; DMARC Generator</a>
+      </nav>
+    </section>
+
+    <section id="panel-llms" class="panel active">
+      <div class="panel-head">
+        <div>
+          <h2>Generate Ready-to-Upload <code>/llms.txt</code> &amp; <code>/robots.txt</code></h2>
+          <p class="muted">Enter your brand summary and key pages, toggle individual AI crawlers (<code>OAI-SearchBot</code>, <code>ChatGPT-User</code>, <code>PerplexityBot</code>, <code>ClaudeBot</code>, <code>GPTBot</code>, <code>Google-Extended</code>), and download both files.</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-outline" type="button" id="llms-sample">Fill Example</button>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <label><span>Brand / Site Name</span>
+          <input type="text" id="llms-brand" placeholder="e.g. NovaBuild Studio">
+        </label>
+        <label><span>Website URL</span>
+          <input type="url" id="llms-url" placeholder="https://example.com">
+        </label>
+        <label class="full"><span>One-Sentence Summary (What you do, who you serve, pricing)</span>
+          <input type="text" id="llms-desc" placeholder="e.g. Shopify product catalog cleanup and EU automation tools for e-commerce brands.">
+        </label>
+        <label class="full"><span>Key Pages (one per line: <code>Title | URL | Short description</code>)</span>
+          <textarea id="llms-pages" rows="5" placeholder="Pricing | https://example.com/pricing | Fixed €79 Shopify CSV audit and cleanup&#10;Free Check | https://example.com/free-check | Instant catalog health scan"></textarea>
+        </label>
+      </div>
+
+      <div class="bot-toggles" aria-label="AI crawler permissions">
+        <label><input type="checkbox" class="bot-chk" value="OAI-SearchBot" checked> Allow OAI-SearchBot (ChatGPT Search)</label>
+        <label><input type="checkbox" class="bot-chk" value="ChatGPT-User" checked> Allow ChatGPT-User</label>
+        <label><input type="checkbox" class="bot-chk" value="PerplexityBot" checked> Allow PerplexityBot</label>
+        <label><input type="checkbox" class="bot-chk" value="ClaudeBot" checked> Allow ClaudeBot</label>
+        <label><input type="checkbox" class="bot-chk" value="GPTBot" checked> Allow GPTBot (OpenAI training)</label>
+        <label><input type="checkbox" class="bot-chk" value="Google-Extended" checked> Allow Google-Extended (Gemini)</label>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-gold" type="button" id="llms-run">Generate llms.txt &amp; robots.txt</button>
+      </div>
+
+      <div id="llms-results" class="results hidden">
+        <div class="split-out">
+          <div>
+            <div class="out-bar">
+              <strong>/llms.txt</strong>
+              <div class="actions">
+                <button class="btn btn-outline btn-sm" type="button" id="copy-llms">Copy</button>
+                <button class="btn btn-green btn-sm" type="button" id="dl-llms">Download llms.txt</button>
+              </div>
+            </div>
+            <pre id="out-llms" class="prebox"></pre>
+          </div>
+          <div>
+            <div class="out-bar">
+              <strong>/robots.txt (AI Crawler Policy)</strong>
+              <div class="actions">
+                <button class="btn btn-outline btn-sm" type="button" id="copy-robots">Copy</button>
+                <button class="btn btn-green btn-sm" type="button" id="dl-robots">Download robots.txt</button>
+              </div>
+            </div>
+            <pre id="out-robots" class="prebox"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-strip">
+        <div>
+          <strong>Auditing dozens or hundreds of client domains for AI Search (GEO) readiness?</strong>
+          <p class="muted small">Run our zero-proxy <strong>AI Search (GEO) &amp; llms.txt Auditor</strong> on Apify to score domains (0–100), check 12 AI crawlers in <code>robots.txt</code>, and export fixes as JSON/CSV.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-gold" href="https://apify.com/novabuild-studio/ai-geo-llms-auditor" target="_blank" rel="noopener noreferrer">Run Bulk AI GEO Auditor (Apify)</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="api-showcase" aria-label="AI Search GEO FAQ">
+      <h2>AI Search (GEO) Quick Reference</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>What is the difference between <code>OAI-SearchBot</code> and <code>GPTBot</code>?</summary>
+          <p class="muted small"><code>OAI-SearchBot</code> powers ChatGPT Search citations and links back to your site, while <code>GPTBot</code> crawls content for AI model training. Many site owners allow search bots (<code>OAI-SearchBot</code>, <code>PerplexityBot</code>) while choosing their own policy on training bots.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p><strong>NovaBuild Studio</strong> (Balen, Belgium) · Enterprise No. <code>BE 1045.563.790</code> · <a href="../">All 5 Free Tools</a></p>
+      <p class="muted small">Email-only support: <a href="mailto:novabuildstudio@outlook.com">novabuildstudio@outlook.com</a> · <a href="https://apify.com/novabuild-studio" target="_blank" rel="noopener noreferrer">Bulk Automation APIs (Apify Store)</a> · <a href="https://ixhysp-b1.myshopify.com/pages/free-product-check" target="_blank" rel="noopener noreferrer">Free Live Shopify Store Scan</a> · <a href="https://ixhysp-b1.myshopify.com/pages/contact" target="_blank" rel="noopener noreferrer">Company details and contact</a></p>
+      <p class="muted small" id="privacy">Privacy: what you paste or open here stays in your browser. This page has no cookies and no analytics. GitHub hosts it and logs visitors’ IP addresses for security, see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub privacy statement</a>.</p>
+    </div>
+  </footer>
+
+  <script src="../app.js" defer></script>
+</body>
+</html>

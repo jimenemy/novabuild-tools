@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Bulk EU VAT, Belgian KBO Mod-97 &amp; IBAN Checker</title>
+  <meta name="description" content="Batch-validate up to 500 EU VAT numbers, Belgian KBO Mod-97 numbers, Peppol 0208/9925 endpoints, and IBANs locally in your browser with 1-click CSV export.">
+  <meta property="og:title" content="Free Bulk EU VAT, Belgian KBO Mod-97, Peppol ID &amp; IBAN Checker">
+  <meta property="og:description" content="Offline batch checksum validation for EU VAT formats, Belgian KBO Mod-97, Peppol 0208/9925 IDs, and ISO 13616 IBANs with instant CSV export.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jimenemy.github.io/novabuild-tools/eu-vat-kbo-iban-validator/">
+  <link rel="canonical" href="https://jimenemy.github.io/novabuild-tools/eu-vat-kbo-iban-validator/">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "NovaBuild Bulk EU VAT, Belgian KBO & IBAN Validator",
+        "url": "https://jimenemy.github.io/novabuild-tools/eu-vat-kbo-iban-validator/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "creator": { "@type": "Organization", "name": "NovaBuild Studio", "email": "novabuildstudio@outlook.com" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does Belgian KBO Mod-97 checksum validation work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A 10-digit Belgian enterprise number (KBO/BCE) satisfies 97 - (first 8 digits mod 97) = last 2 digits. This browser tool verifies the checksum offline and automatically generates the matching Peppol 0208 and 9925 participant IDs."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../" style="text-decoration:none;color:inherit">
+        <span class="brand-mark" aria-hidden="true">NB</span>
+        <div>
+          <strong>NovaBuild Tools</strong>
+          <span class="sub">100% Private In-Browser E-Commerce &amp; EU Compliance Utilities</span>
+        </div>
+      </a>
+      <div class="top-cta">
+        <a class="btn btn-gold" href="https://apify.com/novabuild-studio/eu-peppol-directory-checker" target="_blank" rel="noopener noreferrer">Live Peppol Directory API</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Free Bulk EU VAT, Belgian KBO (Mod-97), Peppol ID &amp; IBAN Checker</h1>
+      <p class="lead">Paste up to 500 identifiers (one per line). Runs <strong>100% offline in your browser</strong> with instant format/checksum verification, Belgian Peppol <code>0208:</code> / <code>9925:</code> conversion, and CSV export.</p>
+      <nav class="tabs" aria-label="All NovaBuild Free Tools">
+        <a class="tab" href="../shopify-csv-fixer/">1. Shopify CSV Fixer</a>
+        <a class="tab" href="../peppol-xml-validator/">2. Peppol XML Validator</a>
+        <a class="tab active" href="./">3. Bulk EU VAT / KBO / IBAN</a>
+        <a class="tab" href="../llms-txt-generator/">4. llms.txt Generator</a>
+        <a class="tab" href="../spf-dmarc-generator/">5. SPF &amp; DMARC Generator</a>
+      </nav>
+    </section>
+
+    <section id="panel-vat" class="panel active">
+      <div class="panel-head">
+        <div>
+          <h2>Batch-Validate EU VAT, Belgian KBO &amp; IBAN Lists</h2>
+          <p class="muted">Offline syntax and mathematical checksum checks (Mod-97 for Belgian KBO and ISO 13616 IBANs). Export clean normalized rows straight to CSV.</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-outline" type="button" id="vat-sample">Load Sample List</button>
+        </div>
+      </div>
+
+      <textarea id="vat-input" class="codebox" rows="8" placeholder="BE 0403.170.701&#10;BE1045563790&#10;NL802465602B01&#10;BE68539007547034"></textarea>
+
+      <div class="actions">
+        <button class="btn btn-gold" type="button" id="vat-run">Validate Batch</button>
+        <button class="btn btn-green" type="button" id="vat-export" disabled>Export Clean CSV</button>
+        <span class="muted small" id="vat-status"></span>
+      </div>
+
+      <div id="vat-results" class="results hidden"></div>
+
+      <div class="cta-strip">
+        <div>
+          <strong>Need to verify live public Peppol Directory registrations across hundreds of companies?</strong>
+          <p class="muted small">This browser tool checks formats and checksums offline. For live OpenPeppol Directory BIS Billing 3.0 checks via API, n8n, or CSV export, use our zero-proxy Apify Actor.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-gold" href="https://apify.com/novabuild-studio/eu-peppol-directory-checker" target="_blank" rel="noopener noreferrer">Open Peppol Directory Checker (Apify)</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="api-showcase" aria-label="EU VAT and KBO FAQ">
+      <h2>Format &amp; Checksum Reference</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>How does Belgian KBO Mod-97 validation work?</summary>
+          <p class="muted small">Belgian 10-digit enterprise numbers satisfy <code>97 - (first 8 digits mod 97) = last 2 digits</code>. Valid entries automatically generate ready-to-use Peppol <code>0208:</code> and <code>9925:</code> identifiers.</p>
+        </details>
+        <details>
+          <summary>Also validating Peppol UBL XML invoices?</summary>
+          <p class="muted small">Open our <a href="../peppol-xml-validator/">Belgian &amp; EU Peppol BIS 3.0 UBL XML Validator</a> to inspect invoice fields and totals locally in your browser.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p><strong>NovaBuild Studio</strong> (Balen, Belgium) · Enterprise No. <code>BE 1045.563.790</code> · <a href="../">All 5 Free Tools</a></p>
+      <p class="muted small">Email-only support: <a href="mailto:novabuildstudio@outlook.com">novabuildstudio@outlook.com</a> · <a href="https://apify.com/novabuild-studio" target="_blank" rel="noopener noreferrer">Bulk Automation APIs (Apify Store)</a> · <a href="https://ixhysp-b1.myshopify.com/pages/free-product-check" target="_blank" rel="noopener noreferrer">Free Live Shopify Store Scan</a> · <a href="https://ixhysp-b1.myshopify.com/pages/contact" target="_blank" rel="noopener noreferrer">Company details and contact</a></p>
+      <p class="muted small" id="privacy">Privacy: what you paste or open here stays in your browser. This page has no cookies and no analytics. GitHub hosts it and logs visitors’ IP addresses for security, see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub privacy statement</a>.</p>
+    </div>
+  </footer>
+
+  <script src="../app.js" defer></script>
+</body>
+</html>

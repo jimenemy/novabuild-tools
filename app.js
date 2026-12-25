@@ -4,6 +4,7 @@
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const on = (sel, ev, fn) => { const el = $(sel); if (el) el.addEventListener(ev, fn); };
 
 function esc(str) {
   return String(str ?? '')
@@ -37,7 +38,7 @@ function activateTab(id) {
   $$('.panel').forEach((p) => p.classList.toggle('active', p.id === 'panel-' + id));
 }
 
-$$('.tab').forEach((btn) => {
+$$('button.tab').forEach((btn) => {
   btn.addEventListener('click', () => {
     const id = btn.dataset.tab;
     activateTab(id);
@@ -45,7 +46,7 @@ $$('.tab').forEach((btn) => {
   });
 });
 
-if (location.hash) activateTab(location.hash.replace(/^#/, ''));
+if (location.hash && $('button.tab')) activateTab(location.hash.replace(/^#/, ''));
 
 /* ---------------------------------------------------------------- RFC-4180 CSV parser/writer */
 
@@ -101,7 +102,7 @@ ceramic-dripper,Ceramic Pour-Over Dripper,,Demo Coffee,active,,Default Title,SKU
 
 let cleanedCsvText = '';
 
-$('#csv-file').addEventListener('change', (e) => {
+on('#csv-file', 'change', (e) => {
   const f = e.target.files?.[0];
   if (!f) return;
   const reader = new FileReader();
@@ -112,7 +113,7 @@ $('#csv-file').addEventListener('change', (e) => {
   reader.readAsText(f, 'utf-8');
 });
 
-$('#csv-sample').addEventListener('click', () => {
+on('#csv-sample', 'click', () => {
   $('#csv-input').value = SAMPLE_CSV;
   $('#csv-status').textContent = 'Loaded sample broken Shopify CSV (3 rows, multiple common defects).';
   runShopifyAudit();
@@ -297,8 +298,8 @@ function runShopifyAudit() {
   $('#csv-status').textContent = `Audited ${rows.length - 1} rows (${issues.length} issues found).`;
 }
 
-$('#csv-run').addEventListener('click', runShopifyAudit);
-$('#csv-download').addEventListener('click', () => {
+on('#csv-run', 'click', runShopifyAudit);
+on('#csv-download', 'click', () => {
   if (cleanedCsvText) downloadFile('shopify-safely-cleaned.csv', cleanedCsvText, 'text/csv;charset=utf-8');
 });
 
@@ -351,7 +352,7 @@ const SAMPLE_XML = `<?xml version="1.0" encoding="UTF-8"?>
   </cac:InvoiceLine>
 </Invoice>`;
 
-$('#xml-file').addEventListener('change', (e) => {
+on('#xml-file', 'change', (e) => {
   const f = e.target.files?.[0];
   if (!f) return;
   const reader = new FileReader();
@@ -362,7 +363,7 @@ $('#xml-file').addEventListener('change', (e) => {
   reader.readAsText(f, 'utf-8');
 });
 
-$('#xml-sample').addEventListener('click', () => {
+on('#xml-sample', 'click', () => {
   $('#xml-input').value = SAMPLE_XML;
   $('#xml-status').textContent = 'Loaded sample Belgian Peppol BIS 3.0 UBL invoice.';
   runPeppolValidation();
@@ -492,7 +493,7 @@ function runPeppolValidation() {
   $('#xml-status').textContent = failed === 0 ? 'All 14 basic checks passed. This is not the full official Peppol validation.' : `${failed} issue(s) need attention before sending on Peppol.`;
 }
 
-$('#xml-run').addEventListener('click', runPeppolValidation);
+on('#xml-run', 'click', runPeppolValidation);
 
 /* ---------------------------------------------------------------- TOOL 3: BULK EU VAT / KBO / IBAN */
 
@@ -519,7 +520,7 @@ function checkIbanMod97(iban) {
 
 let vatCsvOut = '';
 
-$('#vat-sample').addEventListener('click', () => {
+on('#vat-sample', 'click', () => {
   $('#vat-input').value = [
     'BE 1999.999.943',
     'BE 1045.563.790',
@@ -626,14 +627,14 @@ function runVatBatch() {
   $('#vat-status').textContent = `Checked ${rows.length} entries (${validN} passed).`;
 }
 
-$('#vat-run').addEventListener('click', runVatBatch);
-$('#vat-export').addEventListener('click', () => {
+on('#vat-run', 'click', runVatBatch);
+on('#vat-export', 'click', () => {
   if (vatCsvOut) downloadFile('eu-vat-kbo-iban-validated.csv', vatCsvOut, 'text/csv;charset=utf-8');
 });
 
 /* ---------------------------------------------------------------- TOOL 4: LLMS.TXT & ROBOTS.TXT */
 
-$('#llms-sample').addEventListener('click', () => {
+on('#llms-sample', 'click', () => {
   $('#llms-brand').value = 'NovaBuild Studio';
   $('#llms-url').value = 'https://ixhysp-b1.myshopify.com';
   $('#llms-desc').value = 'Fixed-price Shopify product catalog audits, CSV cleanups, and EU e-commerce automation tools.';
@@ -692,15 +693,15 @@ function runLlmsGenerator() {
   $('#llms-results').classList.remove('hidden');
 }
 
-$('#llms-run').addEventListener('click', runLlmsGenerator);
-$('#copy-llms').addEventListener('click', () => navigator.clipboard?.writeText($('#out-llms').textContent));
-$('#copy-robots').addEventListener('click', () => navigator.clipboard?.writeText($('#out-robots').textContent));
-$('#dl-llms').addEventListener('click', () => downloadFile('llms.txt', $('#out-llms').textContent));
-$('#dl-robots').addEventListener('click', () => downloadFile('robots.txt', $('#out-robots').textContent));
+on('#llms-run', 'click', runLlmsGenerator);
+on('#copy-llms', 'click', () => navigator.clipboard?.writeText($('#out-llms').textContent));
+on('#copy-robots', 'click', () => navigator.clipboard?.writeText($('#out-robots').textContent));
+on('#dl-llms', 'click', () => downloadFile('llms.txt', $('#out-llms').textContent));
+on('#dl-robots', 'click', () => downloadFile('robots.txt', $('#out-robots').textContent));
 
 /* ---------------------------------------------------------------- TOOL 5: SPF & DMARC DNS GENERATOR */
 
-$('#dns-sample').addEventListener('click', () => {
+on('#dns-sample', 'click', () => {
   $('#dns-domain').value = 'yourcompany.eu';
   $('#dns-rua').value = 'dmarc@yourcompany.eu';
   $('#dns-spf-mode').value = '~all';
@@ -757,10 +758,10 @@ function runDnsGenerator() {
   $('#dns-status').textContent = warn;
 }
 
-$('#dns-run').addEventListener('click', runDnsGenerator);
-$('#copy-spf').addEventListener('click', () => navigator.clipboard?.writeText($('#out-spf').textContent));
-$('#copy-dmarc').addEventListener('click', () => navigator.clipboard?.writeText($('#out-dmarc').textContent));
-$('#dl-dns').addEventListener('click', () => {
+on('#dns-run', 'click', runDnsGenerator);
+on('#copy-spf', 'click', () => navigator.clipboard?.writeText($('#out-spf').textContent));
+on('#copy-dmarc', 'click', () => navigator.clipboard?.writeText($('#out-dmarc').textContent));
+on('#dl-dns', 'click', () => {
   const txt = `${$('#out-spf').textContent}\n\n---\n\n${$('#out-dmarc').textContent}\n`;
   downloadFile('spf-dmarc-dns-records.txt', txt);
 });

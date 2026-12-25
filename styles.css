@@ -39,7 +39,7 @@ code { background: var(--inset); border: 1px solid var(--line); padding: 1px 5px
 .hidden { display: none !important; }
 
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-.tab { padding: 10px 15px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 600 14px/1.2 var(--font-head); cursor: pointer; }
+.tab { padding: 10px 15px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 600 14px/1.2 var(--font-head); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
 .tab:hover { border-color: var(--muted); }
 .tab.active { background: var(--accent); border-color: var(--gold); color: #fff; }
 

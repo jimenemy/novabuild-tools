@@ -1,22 +1,23 @@
-# NovaBuild Free E-Commerce & EU Compliance Tools
+# NovaBuild Free E-Commerce, EU Compliance & DNS Tools
 
 > Free, 100% browser-private utilities by NovaBuild Studio (Belgium) for Shopify store owners, EU/Belgian SMBs, accountants, and agencies.
 
-## Included Tools
-- Shopify Product CSV Auditor & Safe Auto-Fixer: Detects Excel scientific-notation barcodes, invalid EAN/GTIN check digits, duplicated -copy handles, broken compare-at prices, missing Option Name/Value pairs, duplicate SKUs, missing weights, and Word CSS clutter.
-- EU / Belgian Peppol BIS 3.0 UBL XML Invoice Validator & Human Viewer: Checks 14 basic points of EN 16931 / Peppol BIS Billing 3.0 for Invoice (380) and CreditNote (381) XML documents. Not the full official Peppol validation.
-- Bulk EU VAT, Belgian KBO Mod-97, Peppol Endpoint & IBAN Validator: Offline batch checksum validation and CSV export for up to 500 identifiers. Does not tell whether a company is registered.
-- AI Search (GEO) llms.txt & AI Crawler robots.txt Generator: Builds valid /llms.txt and AI crawler policies for ChatGPT Search, Perplexity, Claude, and Google AI Overviews.
-- Email Deliverability SPF & DMARC DNS Record Generator: Generates RFC 7208 v=spf1 and v=DMARC1 TXT records with live 10-lookup limit checks for Google Workspace, Microsoft 365, Shopify Email, and more.
+## Free Browser-Private Tool Pages
+- [All-in-One Free Tools Hub](https://jimenemy.github.io/novabuild-tools/): All 5 tools in one fast tabbed interface.
+- [Shopify Product CSV Auditor & Safe Auto-Fixer](https://jimenemy.github.io/novabuild-tools/shopify-csv-fixer/): Detects Excel scientific-notation barcodes (5.41E+12), invalid EAN/GTIN check digits, duplicated -copy handles, broken compare-at prices, missing Option Name/Value pairs, duplicate SKUs, missing weights, and pasted Word CSS clutter.
+- [Belgian & EU Peppol BIS 3.0 UBL XML Invoice Validator & Viewer](https://jimenemy.github.io/novabuild-tools/peppol-xml-validator/): Checks 14 basic EN 16931 / Peppol BIS Billing 3.0 points for Invoice (380) and CreditNote (381) XML documents and renders a readable preview.
+- [Bulk EU VAT, Belgian KBO Mod-97, Peppol Endpoint & IBAN Checker](https://jimenemy.github.io/novabuild-tools/eu-vat-kbo-iban-validator/): Offline batch checksum validation, Peppol 0208/9925 ID conversion, and CSV export for up to 500 identifiers.
+- [AI Search (GEO) llms.txt & AI Crawler robots.txt Generator](https://jimenemy.github.io/novabuild-tools/llms-txt-generator/): Builds valid /llms.txt and AI crawler policies for ChatGPT Search, Perplexity, Claude, and Google AI Overviews.
+- [Email Deliverability SPF & DMARC DNS Record Generator](https://jimenemy.github.io/novabuild-tools/spf-dmarc-generator/): Generates RFC 7208 v=spf1 and v=DMARC1 TXT records with live 10-lookup limit estimates.
 
-## Bulk Automation APIs (Apify Store — Pay-Per-Event)
-- [Shopify Catalog Health, Tech Stack & Pixel Auditor](https://apify.com/novabuild-studio/shopify-catalog-health-auditor): Zero-proxy bulk Shopify store auditor detecting 23 pixels and apps, 12 kinds of catalog defects, and a 0-100 health score.
-- [EU Peppol Directory Checker](https://apify.com/novabuild-studio/eu-peppol-directory-checker): Looks up EU companies in bulk in the public Peppol Directory and shows which ones accept Peppol BIS Billing 3.0 invoices.
+## Bulk Automation APIs (Apify Store — Pay-Per-Event, Zero Proxies)
+- [Shopify Catalog Health, Tech Stack & Pixel Auditor](https://apify.com/novabuild-studio/shopify-catalog-health-auditor): Zero-proxy bulk Shopify store auditor detecting 23 marketing pixels and apps, 12 kinds of catalog defects, and a 0-100 health score.
+- [EU Peppol Directory Checker](https://apify.com/novabuild-studio/eu-peppol-directory-checker): Bulk EU lookup in the public Peppol Directory showing which companies accept Peppol BIS Billing 3.0 invoices and credit notes.
 - [AI Search (GEO) Readiness, llms.txt & AI Crawler Auditor](https://apify.com/novabuild-studio/ai-geo-llms-auditor): Bulk domain auditor checking 12 AI crawlers in robots.txt, /llms.txt, sitemap.xml, and JSON-LD with a 0-100 GEO score.
 - [EU Public Tenders (TED) Search & Procurement Enricher](https://apify.com/novabuild-studio/eu-public-tenders-ted-enricher): Live EU public procurement search via official TED API v3 extracting buyer names, cities, emails, CPV codes, deadlines, and PDF/HTML links.
-- [Website GDPR, Cookie Consent, Legal & Security Header Auditor](https://apify.com/novabuild-studio/website-gdpr-cookie-security-auditor): Bulk technical website check detecting 26 cookie banner tools, trackers in the page source, legal links, and 6 HTTP security headers. No legal advice.
+- [Website GDPR, Cookie Consent, Legal & Security Header Auditor](https://apify.com/novabuild-studio/website-gdpr-cookie-security-auditor): Bulk technical website check for 26 cookie banner tools, trackers in page source, legal links, and 6 HTTP security headers (technical check, no legal advice).
 
 ## Paid Service
-- [NovaBuild Studio €79 Shopify Product Catalog Cleanup (EN)](https://ixhysp-b1.myshopify.com/products/shopify-product-check): Fixed €79 for a report, a repaired CSV and a list of every change, up to 1,000 rows, no store login needed, no VAT charged (Belgian small-business exemption art. 56bis WBTW).
-- [NovaBuild Studio €79 Shopify Cataloguscontrole (NL)](https://ixhysp-b1.myshopify.com/nl/products/shopify-product-check): Nederlandstalige €79 productlijst-controle en herstel.
+- [NovaBuild Studio €79 Shopify Product Check (EN)](https://ixhysp-b1.myshopify.com/products/shopify-product-check): Fixed €79 audit and clean CSV up to 1,000 rows, no store login needed.
+- [NovaBuild Studio €79 Shopify Product Check (NL)](https://ixhysp-b1.myshopify.com/nl/products/shopify-product-check): Nederlandstalige €79 productlijst-controle en herstel.
 - Contact (email only): novabuildstudio@outlook.com

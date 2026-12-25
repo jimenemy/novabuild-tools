@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free SPF &amp; DMARC DNS Record Generator (RFC 7208)</title>
+  <meta name="description" content="Generate valid v=spf1 and v=DMARC1 DNS TXT records for Google Workspace, Microsoft 365 &amp; Shopify Email with live 10-lookup checks — 100% browser-private.">
+  <meta property="og:title" content="Free SPF &amp; DMARC DNS Record Generator — NovaBuild Tools">
+  <meta property="og:description" content="Create RFC 7208 SPF and DMARC DNS TXT records with live lookup-limit warnings for Gmail &amp; Yahoo bulk sender compliance.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jimenemy.github.io/novabuild-tools/spf-dmarc-generator/">
+  <link rel="canonical" href="https://jimenemy.github.io/novabuild-tools/spf-dmarc-generator/">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "NovaBuild Free SPF & DMARC DNS Record Generator",
+        "url": "https://jimenemy.github.io/novabuild-tools/spf-dmarc-generator/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "creator": { "@type": "Organization", "name": "NovaBuild Studio", "email": "novabuildstudio@outlook.com" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does an SPF record fail if it exceeds 10 DNS lookups?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "RFC 7208 limits SPF evaluation to 10 DNS lookup mechanisms (such as include, a, mx, and redirect). Exceeding 10 lookups causes an SPF PermError, hurting email deliverability to Gmail and Microsoft 365."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../" style="text-decoration:none;color:inherit">
+        <span class="brand-mark" aria-hidden="true">NB</span>
+        <div>
+          <strong>NovaBuild Tools</strong>
+          <span class="sub">100% Private In-Browser E-Commerce &amp; EU Compliance Utilities</span>
+        </div>
+      </a>
+      <div class="top-cta">
+        <a class="btn btn-gold" href="https://apify.com/novabuild-studio" target="_blank" rel="noopener noreferrer">Bulk Automation APIs (Apify)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Free Email Deliverability <code>SPF</code> &amp; <code>DMARC</code> DNS Record Generator</h1>
+      <p class="lead">Build clean RFC 7208 <code>v=spf1</code> and <code>v=DMARC1</code> DNS TXT records with live 10-lookup warnings. Runs <strong>100% locally in your browser</strong>.</p>
+      <nav class="tabs" aria-label="All NovaBuild Free Tools">
+        <a class="tab" href="../shopify-csv-fixer/">1. Shopify CSV Fixer</a>
+        <a class="tab" href="../peppol-xml-validator/">2. Peppol XML Validator</a>
+        <a class="tab" href="../eu-vat-kbo-iban-validator/">3. Bulk EU VAT / KBO / IBAN</a>
+        <a class="tab" href="../llms-txt-generator/">4. llms.txt Generator</a>
+        <a class="tab active" href="./">5. SPF &amp; DMARC Generator</a>
+      </nav>
+    </section>
+
+    <section id="panel-dns" class="panel active">
+      <div class="panel-head">
+        <div>
+          <h2>Configure Your Authorized Email Senders &amp; DMARC Policy</h2>
+          <p class="muted">Select every service that sends email using your domain, choose your SPF enforcement mode (<code>~all</code> or <code>-all</code>) and DMARC policy (<code>p=none</code>, <code>p=quarantine</code>, or <code>p=reject</code>), and copy ready-to-paste DNS TXT records.</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-outline" type="button" id="dns-sample">Fill Example Setup</button>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <label><span>Your Domain</span>
+          <input type="text" id="dns-domain" placeholder="e.g. yourcompany.com">
+        </label>
+        <label><span>DMARC Report Email (<code>rua</code>, optional)</span>
+          <input type="email" id="dns-rua" placeholder="e.g. dmarc@yourcompany.com">
+        </label>
+        <label><span>SPF Enforcement Mode</span>
+          <select id="dns-spf-mode">
+            <option value="~all">~all (SoftFail — recommended while testing)</option>
+            <option value="-all">-all (HardFail — strict anti-spoofing)</option>
+          </select>
+        </label>
+        <label><span>DMARC Policy (<code>p=</code>)</span>
+          <select id="dns-dmarc-policy">
+            <option value="quarantine">p=quarantine (Send spoofed mail to Spam)</option>
+            <option value="reject">p=reject (Block spoofed mail completely)</option>
+            <option value="none">p=none (Monitor reports only)</option>
+          </select>
+        </label>
+        <label class="full"><span>Custom Extra SPF Includes (comma-separated, optional)</span>
+          <input type="text" id="dns-custom" placeholder="e.g. spf.protection.outlook.com, _spf.mailprovider.eu">
+        </label>
+      </div>
+
+      <div class="bot-toggles" aria-label="Authorized email senders">
+        <label><input type="checkbox" class="spf-chk" value="_spf.google.com" data-lookups="3" checked> Google Workspace</label>
+        <label><input type="checkbox" class="spf-chk" value="spf.protection.outlook.com" data-lookups="2"> Microsoft 365</label>
+        <label><input type="checkbox" class="spf-chk" value="shops.shopify.com" data-lookups="1"> Shopify Email</label>
+        <label><input type="checkbox" class="spf-chk" value="servers.mcsv.net" data-lookups="2"> Mailchimp</label>
+        <label><input type="checkbox" class="spf-chk" value="sendgrid.net" data-lookups="1"> SendGrid</label>
+        <label><input type="checkbox" class="spf-chk" value="mailgun.org" data-lookups="1"> Mailgun</label>
+        <label><input type="checkbox" class="spf-chk" value="amazonses.com" data-lookups="1"> Amazon SES</label>
+        <label><input type="checkbox" class="spf-chk" value="zoho.eu" data-lookups="1"> Zoho Mail (EU)</label>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-gold" type="button" id="dns-run">Generate SPF &amp; DMARC Records</button>
+        <span class="muted small" id="dns-status"></span>
+      </div>
+
+      <div id="dns-results" class="results hidden">
+        <div class="split-out">
+          <div>
+            <div class="out-bar">
+              <strong>SPF TXT Record (Host: <code>@</code>)</strong>
+              <div class="actions">
+                <button class="btn btn-outline btn-sm" type="button" id="copy-spf">Copy SPF</button>
+              </div>
+            </div>
+            <pre id="out-spf" class="prebox"></pre>
+          </div>
+          <div>
+            <div class="out-bar">
+              <strong>DMARC TXT Record (Host: <code>_dmarc</code>)</strong>
+              <div class="actions">
+                <button class="btn btn-outline btn-sm" type="button" id="copy-dmarc">Copy DMARC</button>
+                <button class="btn btn-green btn-sm" type="button" id="dl-dns">Download DNS Pack</button>
+              </div>
+            </div>
+            <pre id="out-dmarc" class="prebox"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-strip">
+        <div>
+          <strong>Auditing dozens or hundreds of client domains via API, n8n, or Clay?</strong>
+          <p class="muted small">Explore all zero-proxy NovaBuild Studio automation APIs on the Apify Store for bulk catalog audits, Peppol Directory lookups, EU tenders, and technical website audits.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-gold" href="https://apify.com/novabuild-studio" target="_blank" rel="noopener noreferrer">Browse NovaBuild Apify Store</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="api-showcase" aria-label="SPF and DMARC FAQ">
+      <h2>Email Authentication Quick Reference</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>Should I start with <code>p=none</code>, <code>p=quarantine</code>, or <code>p=reject</code>?</summary>
+          <p class="muted small">Start with <code>p=none</code> + a <code>rua</code> address for 1–2 weeks to verify all legitimate senders pass SPF/DKIM, then tighten to <code>p=quarantine</code> and finally <code>p=reject</code> to block domain spoofing.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p><strong>NovaBuild Studio</strong> (Balen, Belgium) · Enterprise No. <code>BE 1045.563.790</code> · <a href="../">All 5 Free Tools</a></p>
+      <p class="muted small">Email-only support: <a href="mailto:novabuildstudio@outlook.com">novabuildstudio@outlook.com</a> · <a href="https://apify.com/novabuild-studio" target="_blank" rel="noopener noreferrer">Bulk Automation APIs (Apify Store)</a> · <a href="https://ixhysp-b1.myshopify.com/pages/free-product-check" target="_blank" rel="noopener noreferrer">Free Live Shopify Store Scan</a> · <a href="https://ixhysp-b1.myshopify.com/pages/contact" target="_blank" rel="noopener noreferrer">Company details and contact</a></p>
+      <p class="muted small" id="privacy">Privacy: what you paste or open here stays in your browser. This page has no cookies and no analytics. GitHub hosts it and logs visitors’ IP addresses for security, see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub privacy statement</a>.</p>
+    </div>
+  </footer>
+
+  <script src="../app.js" defer></script>
+</body>
+</html>
