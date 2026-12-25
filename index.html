@@ -86,12 +86,12 @@
 
       <div class="cta-strip">
         <div>
-          <strong>Have 100–1,000+ rows or messy handles needing Shopify redirects?</strong>
-          <p class="muted small">NovaBuild Studio delivers a full audited catalog cleanup, redirect file, and change log (up to 1,000 rows, no store login needed) for <strong>€79 flat</strong> (no VAT charged — Belgian small-business exemption art. 56bis WBTW).</p>
+          <strong>Too many rows to fix by hand, or product links that still say “copy”?</strong>
+          <p class="muted small">NovaBuild Studio checks and repairs your product list, up to 1,000 rows. You get a report, a repaired file that you import yourself, a suggested new link for every “copy” product and a list of every change. No store login needed. <strong>€79 flat</strong> (no VAT charged — Belgian small-business exemption art. 56bis WBTW).</p>
         </div>
         <div class="actions">
           <a class="btn btn-gold" href="https://ixhysp-b1.myshopify.com/products/shopify-product-check" target="_blank" rel="noopener noreferrer">Order Full Cleanup (€79 EN)</a>
-          <a class="btn btn-outline" href="https://ixhysp-b1.myshopify.com/products/shopify-cataloguscontrole-kleine-csv-pilot" target="_blank" rel="noopener noreferrer">Nederlands (€79)</a>
+          <a class="btn btn-outline" href="https://ixhysp-b1.myshopify.com/nl/products/shopify-product-check" target="_blank" rel="noopener noreferrer">Nederlands (€79)</a>
           <a class="btn btn-outline" href="https://apify.com/novabuild-studio/shopify-catalog-health-auditor" target="_blank" rel="noopener noreferrer">Bulk Store Auditor API (Apify)</a>
         </div>
       </div>
@@ -102,7 +102,7 @@
       <div class="panel-head">
         <div>
           <h2>EU / Belgian Peppol BIS 3.0 UBL XML Invoice Validator &amp; Viewer</h2>
-          <p class="muted">Mandatory for Belgian B2B e-invoicing since Jan 1, 2026. Validates 14 EN 16931 / Peppol BIS Billing 3.0 rules (Invoice <code>380</code> &amp; CreditNote <code>381</code>, <code>0208</code>/<code>9925</code> endpoints, VAT IDs, tax &amp; payable totals) and renders a readable invoice view.</p>
+          <p class="muted">Mandatory for Belgian B2B e-invoicing since Jan 1, 2026. Checks 14 basic points of EN 16931 / Peppol BIS Billing 3.0 (Invoice <code>380</code> &amp; CreditNote <code>381</code>, <code>0208</code>/<code>9925</code> endpoints, VAT IDs, tax &amp; payable totals) and shows the invoice in a readable form. This is not the full official Peppol validation, so run that as well before you send an invoice.</p>
         </div>
         <div class="actions">
           <label class="btn btn-outline file-label">Upload .XML <input type="file" id="xml-file" accept=".xml,text/xml,application/xml"></label>
@@ -122,10 +122,10 @@
       <div class="cta-strip">
         <div>
           <strong>Need to bulk-verify 500+ EU customer VAT &amp; Peppol registrations via API/n8n?</strong>
-          <p class="muted small">Run our live <strong>EU Peppol Directory + VIES VAT Enricher</strong> on Apify (pay-per-check, zero proxies) or email NovaBuild Studio for custom Shopify/WooCommerce Peppol XML pipelines.</p>
+          <p class="muted small">Look up many companies at once with our <strong>EU Peppol Directory Checker</strong> on Apify, or email NovaBuild Studio about Peppol invoices from Shopify or WooCommerce.</p>
         </div>
         <div class="actions">
-          <a class="btn btn-gold" href="https://apify.com/novabuild-studio/eu-peppol-vies-enricher" target="_blank" rel="noopener noreferrer">Open Peppol + VIES API (Apify)</a>
+          <a class="btn btn-gold" href="https://apify.com/novabuild-studio/eu-peppol-directory-checker" target="_blank" rel="noopener noreferrer">Open the Peppol checker (Apify)</a>
           <a class="btn btn-outline" href="mailto:novabuildstudio@outlook.com?subject=Peppol%20UBL%20Automation%20Inquiry">Email NovaBuild Studio</a>
         </div>
       </div>
@@ -136,14 +136,14 @@
       <div class="panel-head">
         <div>
           <h2>Bulk EU VAT, Belgian KBO (Mod-97), Peppol ID &amp; IBAN Validator</h2>
-          <p class="muted">Paste up to 500 VAT numbers, Belgian KBO enterprise numbers, or IBANs (one per line). Instant offline checksum validation, normalized EU formatting, Belgian Peppol <code>0208:</code> / <code>9925:</code> endpoint generation, and 1-click CSV export.</p>
+          <p class="muted">Paste up to 500 VAT numbers, Belgian KBO enterprise numbers, or IBANs (one per line). Instant offline checksum validation, normalized EU formatting, Belgian Peppol <code>0208:</code> / <code>9925:</code> endpoint generation, and 1-click CSV export. This checks the number itself. It does not tell you whether the company is registered.</p>
         </div>
         <div class="actions">
           <button class="btn btn-outline" type="button" id="vat-sample">Load Sample List</button>
         </div>
       </div>
 
-      <textarea id="vat-input" class="codebox" rows="7" placeholder="BE 0403.170.701&#10;BE1045563790&#10;NL802465602B01&#10;BE68539007547034"></textarea>
+      <textarea id="vat-input" class="codebox" rows="7" placeholder="BE 1999.999.943&#10;BE1045563790&#10;NL999999999B99&#10;BE68539007547034"></textarea>
 
       <div class="actions">
         <button class="btn btn-gold" type="button" id="vat-run">Validate Batch</button>
@@ -155,11 +155,11 @@
 
       <div class="cta-strip">
         <div>
-          <strong>Want live EU VIES company names &amp; official OpenPeppol BIS 3.0 registration checks?</strong>
-          <p class="muted small">This browser tool validates checksums offline. For live VIES + OpenPeppol Directory enrichment across hundreds of companies via API, n8n, or CSV export, use our Apify Actor.</p>
+          <strong>Want to know which companies can receive Peppol invoices?</strong>
+          <p class="muted small">This page only checks the number itself, inside your browser. Our Apify tool looks up hundreds of companies in the public Peppol Directory and gives you the result as a table, through an API or in n8n.</p>
         </div>
         <div class="actions">
-          <a class="btn btn-gold" href="https://apify.com/novabuild-studio/eu-peppol-vies-enricher" target="_blank" rel="noopener noreferrer">Run Live Peppol + VIES Enricher (Apify)</a>
+          <a class="btn btn-gold" href="https://apify.com/novabuild-studio/eu-peppol-directory-checker" target="_blank" rel="noopener noreferrer">Open the Peppol checker (Apify)</a>
         </div>
       </div>
     </section>
@@ -169,7 +169,7 @@
       <div class="panel-head">
         <div>
           <h2>AI Search (GEO) <code>llms.txt</code> &amp; AI Crawler <code>robots.txt</code> Generator</h2>
-          <p class="muted">Make your store or SaaS cleanly discoverable by ChatGPT Search, Perplexity, Claude, and Google AI Overviews — generates standard <code>/llms.txt</code> and AI crawler rules for <code>/robots.txt</code> in seconds.</p>
+          <p class="muted">Gives AI search tools a short, clear overview of your site: a <code>/llms.txt</code> file and AI crawler rules for <code>/robots.txt</code>. Each AI service decides for itself whether it uses them.</p>
         </div>
         <div class="actions">
           <button class="btn btn-outline" type="button" id="llms-sample">Fill Example</button>
@@ -232,7 +232,7 @@
       <div class="cta-strip">
         <div>
           <strong>Auditing dozens or hundreds of client domains for ChatGPT, Perplexity &amp; Claude readiness?</strong>
-          <p class="muted small">Run our zero-proxy <strong>AI Search (GEO) &amp; llms.txt Auditor</strong> on Apify to score domains (0–100), check 10 AI crawlers in <code>robots.txt</code>, and export fixes as JSON/CSV.</p>
+          <p class="muted small">Run our zero-proxy <strong>AI Search (GEO) &amp; llms.txt Auditor</strong> on Apify to score domains (0–100), check 12 AI crawlers in <code>robots.txt</code>, and export fixes as JSON/CSV.</p>
         </div>
         <div class="actions">
           <a class="btn btn-gold" href="https://apify.com/novabuild-studio/ai-geo-llms-auditor" target="_blank" rel="noopener noreferrer">Run Bulk AI GEO Auditor (Apify)</a>
@@ -242,26 +242,26 @@
 
     <section class="api-showcase" aria-label="NovaBuild Studio Bulk Automation APIs on Apify Store">
       <h2>Bulk Automation APIs on Apify Store (Zero Proxies, Pay-Per-Event)</h2>
-      <p class="muted small">Need API, n8n, Make, Clay, or MCP bulk runs across hundreds of stores, VAT numbers, websites, or EU tenders? All NovaBuild Studio Actors run without proxy costs:</p>
+      <p class="muted small">Need API, n8n, Make, Clay, or MCP bulk runs across hundreds of stores, companies, websites, or EU tenders? All NovaBuild Studio Actors run without proxy costs:</p>
       <div class="api-grid">
         <article class="api-card">
           <div>
             <h3>1. Shopify Catalog Health &amp; Pixel Auditor</h3>
-            <p>Bulk-audit Shopify stores for 23+ marketing pixels/apps, 13 real catalog defects, and a 0–100 health score.</p>
+            <p>Bulk-audit Shopify stores for 23 marketing pixels and apps, 12 kinds of catalog defects, and a 0–100 health score.</p>
           </div>
           <a class="btn btn-outline btn-sm" href="https://apify.com/novabuild-studio/shopify-catalog-health-auditor" target="_blank" rel="noopener noreferrer">Open on Apify Store</a>
         </article>
         <article class="api-card">
           <div>
-            <h3>2. EU Peppol Directory + VIES VAT Enricher</h3>
-            <p>Verify EU companies in bulk against official OpenPeppol BIS Billing 3.0 Directory and EU VIES VAT APIs.</p>
+            <h3>2. EU Peppol Directory Checker</h3>
+            <p>Look up EU companies in bulk in the public Peppol Directory and see which ones accept Peppol BIS Billing 3.0 invoices.</p>
           </div>
-          <a class="btn btn-outline btn-sm" href="https://apify.com/novabuild-studio/eu-peppol-vies-enricher" target="_blank" rel="noopener noreferrer">Open on Apify Store</a>
+          <a class="btn btn-outline btn-sm" href="https://apify.com/novabuild-studio/eu-peppol-directory-checker" target="_blank" rel="noopener noreferrer">Open on Apify Store</a>
         </article>
         <article class="api-card">
           <div>
             <h3>3. AI Search (GEO) &amp; llms.txt Auditor</h3>
-            <p>Audit domains for 10 AI crawlers in robots.txt, /llms.txt quality, sitemap, JSON-LD, and 0–100 GEO score.</p>
+            <p>Audit domains for 12 AI crawlers in robots.txt, /llms.txt quality, sitemap, JSON-LD, and 0–100 GEO score.</p>
           </div>
           <a class="btn btn-outline btn-sm" href="https://apify.com/novabuild-studio/ai-geo-llms-auditor" target="_blank" rel="noopener noreferrer">Open on Apify Store</a>
         </article>
@@ -275,7 +275,7 @@
         <article class="api-card">
           <div>
             <h3>5. Website GDPR, Cookie CMP &amp; Security Auditor</h3>
-            <p>Check websites for 14 Cookie CMPs, pre-consent trackers, legal links, accessibility basics, and 6 security headers.</p>
+            <p>Check websites for 26 cookie banner tools, trackers in the page source, legal links, accessibility basics, and 6 security headers. A technical check, no legal advice.</p>
           </div>
           <a class="btn btn-outline btn-sm" href="https://apify.com/novabuild-studio/website-gdpr-cookie-security-auditor" target="_blank" rel="noopener noreferrer">Open on Apify Store</a>
         </article>
@@ -286,7 +286,8 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <p><strong>NovaBuild Studio</strong> (Balen, Belgium) · Enterprise No. <code>BE 1045.563.790</code> · Small-business VAT exemption (no VAT charged, art. 56bis WBTW)</p>
-      <p class="muted small">Email-only support: <a href="mailto:novabuildstudio@outlook.com">novabuildstudio@outlook.com</a> · <a href="https://apify.com/novabuild-studio" target="_blank" rel="noopener noreferrer">Bulk Automation APIs (Apify Store)</a> · <a href="https://ixhysp-b1.myshopify.com/pages/gratis-productcontrole" target="_blank" rel="noopener noreferrer">Free Live Shopify Store Scan</a> · <a href="https://ixhysp-b1.myshopify.com/products/shopify-product-check" target="_blank" rel="noopener noreferrer">€79 Full Catalog Fix</a></p>
+      <p class="muted small">Email-only support: <a href="mailto:novabuildstudio@outlook.com">novabuildstudio@outlook.com</a> · <a href="https://apify.com/novabuild-studio" target="_blank" rel="noopener noreferrer">Bulk Automation APIs (Apify Store)</a> · <a href="https://ixhysp-b1.myshopify.com/pages/free-product-check" target="_blank" rel="noopener noreferrer">Free Live Shopify Store Scan</a> · <a href="https://ixhysp-b1.myshopify.com/products/shopify-product-check" target="_blank" rel="noopener noreferrer">€79 Full Catalog Fix</a> · <a href="https://ixhysp-b1.myshopify.com/pages/contact" target="_blank" rel="noopener noreferrer">Company details and contact</a></p>
+      <p class="muted small" id="privacy">Privacy: what you paste or open here stays in your browser. This page has no cookies and no analytics. GitHub hosts it and logs visitors’ IP addresses for security, see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub privacy statement</a>.</p>
     </div>
   </footer>
 

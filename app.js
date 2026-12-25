@@ -86,9 +86,9 @@ function isValidGtin(code) {
 /* ---------------------------------------------------------------- TOOL 1: SHOPIFY CSV */
 
 const SAMPLE_CSV = `Handle,Title,Body (HTML),Vendor,Status,Option1 Name,Option1 Value,Variant SKU,Variant Grams,Variant Price,Variant Compare At Price,Variant Barcode,Variant Inventory Qty,Image Src
-espresso-grinder-kopie,"  Espresso Grinder  Pro ",<p style="font-family: Calibri; mso-spacerun:yes">Fast burr grinder</p>,WayCoffee,active,Color,Black,SKU-001,0,249.00,199.00,5.41E+12,12,https://example.com/grinder.jpg
+espresso-grinder-kopie,"  Espresso Grinder  Pro ","<p style=""font-family: Calibri; mso-spacerun:yes"">Fast burr grinder</p>",Demo Coffee,active,Color,Black,SKU-001,0,249.00,199.00,5.41E+12,12,https://example.com/grinder.jpg
 espresso-grinder-kopie,,,,,Color,Silver,SKU-001,0,249.00,249.00,5412345678901,5,
-ceramic-dripper,Ceramic Pour-Over Dripper,,WayCoffee,active,,Default Title,SKU-002,350,0.00,,,8,`;
+ceramic-dripper,Ceramic Pour-Over Dripper,,Demo Coffee,active,,Default Title,SKU-002,350,0.00,,,8,`;
 
 let cleanedCsvText = '';
 
@@ -108,6 +108,16 @@ $('#csv-sample').addEventListener('click', () => {
   $('#csv-status').textContent = 'Loaded sample broken Shopify CSV (3 rows, multiple common defects).';
   runShopifyAudit();
 });
+
+// Drops only font-family and mso-* from style="..." or style='...', and keeps everything else in it.
+function dropPastedFonts(html) {
+  return html.replace(/\sstyle=(["'])(.*?)\1/gis, (whole, quote, css) => {
+    const parts = css.replace(/&(#?\w+);/g, '&$1\u0001').split(';').map((p) => p.trim()).filter(Boolean);
+    const keep = parts.filter((p) => !/^(font-family|mso-[\w-]*)\s*:/i.test(p));
+    if (keep.length === parts.length) return whole;
+    return keep.length ? ` style=${quote}${keep.join('; ').replace(/\u0001/g, ';')}${quote}` : '';
+  });
+}
 
 function runShopifyAudit() {
   const raw = $('#csv-input').value.trim();
@@ -143,6 +153,9 @@ function runShopifyAudit() {
   const cOpt1N = col('Option1 name', 'Option1 Name');
   const cOpt1V = col('Option1 value', 'Option1 Value');
   const cInv = col('Inventory quantity', 'Variant Inventory Qty');
+  const cShip = col('Requires shipping', 'Variant Requires Shipping');
+  const cOpt2V = col('Option2 value', 'Option2 Value');
+  const cOpt3V = col('Option3 value', 'Option3 Value');
 
   if (cHandle < 0) {
     $('#csv-status').textContent = 'Missing required Shopify column "Handle" or "URL handle".';
@@ -179,6 +192,11 @@ function runShopifyAudit() {
     const opt1N = cOpt1N >= 0 ? line[cOpt1N].trim() : '';
     const opt1V = cOpt1V >= 0 ? line[cOpt1V].trim() : '';
 
+    // Shopify exports every extra photo on a row of its own, with only the handle and the image filled in. That is not a variant.
+    const filled = (c) => c >= 0 && (line[c] || '').trim() !== '';
+    const isVariantRow = isFirstRow || [cSku, cBarcode, cPrice, cOpt1V, cOpt2V, cOpt3V, cGrams].some(filled);
+    const needsShipping = !(cShip >= 0 && /^false$/i.test((line[cShip] || '').trim()));
+
     if (isFirstRow && copyRe.test(handle)) {
       issues.push({ row: rowNum, handle, severity: 'warn', type: 'Copy handle', detail: `Handle "${handle}" contains copy/kopie artifact (needs redirect before changing).` });
     }
@@ -191,9 +209,14 @@ function runShopifyAudit() {
       issues.push({ row: rowNum, handle, severity: 'bad', type: 'Missing description', detail: 'Empty product description hurts conversion & SEO.' });
     }
     if (isFirstRow && fontRe.test(body)) {
-      issues.push({ row: rowNum, handle, severity: 'warn', type: 'Pasted Word/font CSS (auto-fixed)', detail: 'Removed inline font-family / mso-* styling clutter.' });
-      line[cBody] = body.replace(/\sstyle="[^"]*(?:font-family|mso-)[^"]*"/gi, '');
-      safeFixes++;
+      const tidy = dropPastedFonts(body);
+      if (tidy !== body) {
+        issues.push({ row: rowNum, handle, severity: 'warn', type: 'Pasted Word/font CSS (auto-fixed)', detail: 'Removed font-family and mso-* styling. Colours, sizes and other styling stay as they are.' });
+        line[cBody] = tidy;
+        safeFixes++;
+      } else {
+        issues.push({ row: rowNum, handle, severity: 'warn', type: 'Pasted Word/font code', detail: 'The description contains code pasted from Word or an old editor. Left as it is.' });
+      }
     }
     if (isFirstRow && cImg >= 0 && !img) {
       issues.push({ row: rowNum, handle, severity: 'bad', type: 'Missing image', detail: 'Product row has no Image Src URL.' });
@@ -201,7 +224,7 @@ function runShopifyAudit() {
     if (cOpt1V >= 0 && opt1V && cOpt1N >= 0 && !opt1N && isFirstRow) {
       issues.push({ row: rowNum, handle, severity: 'bad', type: 'Missing Option1 Name', detail: `Option1 Value "${opt1V}" set without Option1 Name (causes Shopify import error).` });
     }
-    if (cPrice >= 0 && (!Number.isFinite(price) || price <= 0)) {
+    if (isVariantRow && cPrice >= 0 && (!Number.isFinite(price) || price <= 0)) {
       issues.push({ row: rowNum, handle, severity: 'bad', type: 'Zero/missing price', detail: `Variant price is "${line[cPrice] || '(empty)'}".` });
     }
     if (Number.isFinite(compare) && Number.isFinite(price) && compare <= price) {
@@ -209,7 +232,7 @@ function runShopifyAudit() {
       line[cCompare] = '';
       safeFixes++;
     }
-    if (cGrams >= 0 && (!Number.isFinite(grams) || grams <= 0)) {
+    if (isVariantRow && needsShipping && cGrams >= 0 && (!Number.isFinite(grams) || grams <= 0)) {
       issues.push({ row: rowNum, handle, severity: 'warn', type: 'Missing weight (0g)', detail: 'Weight is 0g — weight-based shipping rates may miscalculate.' });
     }
     if (sku) {
@@ -235,14 +258,15 @@ function runShopifyAudit() {
   cleanedCsvText = toCsv(cleanedRows);
   $('#csv-download').disabled = false;
 
-  const badCount = issues.filter((i) => i.severity === 'bad').length;
-  const score = Math.max(0, Math.min(100, Math.round(100 - badCount * 9 - (issues.length - badCount) * 4)));
+  const bad = new Set(issues.filter((i) => i.severity === 'bad').map((i) => i.handle));
+  const warn = new Set(issues.filter((i) => i.severity !== 'bad' && !bad.has(i.handle)).map((i) => i.handle));
+  const score = Math.max(0, Math.round(100 - (100 * (bad.size + warn.size / 2)) / Math.max(1, productsSeen.size)));
   const scoreCls = score >= 85 ? 'ok' : score >= 60 ? 'warn' : 'bad';
 
   out.classList.remove('hidden');
   out.innerHTML = `
     <div class="kpi-row">
-      <div class="kpi ${scoreCls}"><span>Catalog Score</span><b>${score} / 100</b></div>
+      <div class="kpi ${scoreCls}" title="Based on how many of your products have at least one issue"><span>Catalog Score</span><b>${score} / 100</b></div>
       <div class="kpi"><span>Rows / Products</span><b>${rows.length - 1} / ${productsSeen.size}</b></div>
       <div class="kpi ${issues.length ? 'bad' : 'ok'}"><span>Issues Found</span><b>${issues.length}</b></div>
       <div class="kpi ok"><span>Safe Auto-Fixes Applied</span><b>${safeFixes}${cInv >= 0 ? ' (+stock guard)' : ''}</b></div>
@@ -284,16 +308,16 @@ const SAMPLE_XML = `<?xml version="1.0" encoding="UTF-8"?>
   <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
   <cac:AccountingSupplierParty>
     <cac:Party>
-      <cbc:EndpointID schemeID="0208">0403170701</cbc:EndpointID>
+      <cbc:EndpointID schemeID="0208">1999999943</cbc:EndpointID>
       <cac:PartyName><cbc:Name>Demo Supplier BV</cbc:Name></cac:PartyName>
-      <cac:PartyTaxScheme><cbc:CompanyID>BE0403170701</cbc:CompanyID></cac:PartyTaxScheme>
+      <cac:PartyTaxScheme><cbc:CompanyID>BE1999999943</cbc:CompanyID></cac:PartyTaxScheme>
     </cac:Party>
   </cac:AccountingSupplierParty>
   <cac:AccountingCustomerParty>
     <cac:Party>
-      <cbc:EndpointID schemeID="0208">0402964823</cbc:EndpointID>
+      <cbc:EndpointID schemeID="0208">1999999844</cbc:EndpointID>
       <cac:PartyName><cbc:Name>Demo Customer NV</cbc:Name></cac:PartyName>
-      <cac:PartyTaxScheme><cbc:CompanyID>BE0402964823</cbc:CompanyID></cac:PartyTaxScheme>
+      <cac:PartyTaxScheme><cbc:CompanyID>BE1999999844</cbc:CompanyID></cac:PartyTaxScheme>
     </cac:Party>
   </cac:AccountingCustomerParty>
   <cac:PaymentMeans>
@@ -425,7 +449,7 @@ function runPeppolValidation() {
   out.classList.remove('hidden');
   out.innerHTML = `
     <div class="kpi-row">
-      <div class="kpi ${failed === 0 ? 'ok' : 'bad'}"><span>Peppol BIS 3.0 Checks</span><b>${passed} / ${checks.length} PASS</b></div>
+      <div class="kpi ${failed === 0 ? 'ok' : 'bad'}"><span>Basic checks</span><b>${passed} / ${checks.length} PASS</b></div>
       <div class="kpi"><span>Document</span><b>${esc(rootName)} #${esc(invId || '?')}</b></div>
       <div class="kpi"><span>Payable Total</span><b>${esc(currency || 'EUR')} ${Number.isFinite(payable) ? payable.toFixed(2) : '?'}</b></div>
     </div>
@@ -456,7 +480,7 @@ function runPeppolValidation() {
       </tbody>
     </table></div>
   `;
-  $('#xml-status').textContent = failed === 0 ? 'All 14 Peppol BIS 3.0 structural checks passed.' : `${failed} issue(s) need attention before sending on Peppol.`;
+  $('#xml-status').textContent = failed === 0 ? 'All 14 basic checks passed. This is not the full official Peppol validation.' : `${failed} issue(s) need attention before sending on Peppol.`;
 }
 
 $('#xml-run').addEventListener('click', runPeppolValidation);
@@ -488,11 +512,11 @@ let vatCsvOut = '';
 
 $('#vat-sample').addEventListener('click', () => {
   $('#vat-input').value = [
-    'BE 0403.170.701',
+    'BE 1999.999.943',
     'BE 1045.563.790',
-    'BE 0403.170.799',
-    'NL802465602B01',
-    'DE129273398',
+    'BE 1999.999.999',
+    'NL999999999B99',
+    'DE999999999',
     'BE68 5390 0754 7034',
     'BE68 5390 0754 7035',
   ].join('\n');
@@ -573,8 +597,8 @@ function runVatBatch() {
   out.innerHTML = `
     <div class="kpi-row">
       <div class="kpi"><span>Checked</span><b>${rows.length}</b></div>
-      <div class="kpi ok"><span>Valid</span><b>${validN}</b></div>
-      <div class="kpi ${rows.length - validN ? 'bad' : 'ok'}"><span>Invalid</span><b>${rows.length - validN}</b></div>
+      <div class="kpi ok"><span>Passed</span><b>${validN}</b></div>
+      <div class="kpi ${rows.length - validN ? 'bad' : 'ok'}"><span>Failed</span><b>${rows.length - validN}</b></div>
     </div>
     <div class="table-wrap"><table>
       <thead><tr><th>Input</th><th>Type</th><th>Normalized</th><th>Status</th><th>Peppol Endpoint</th><th>Note</th></tr></thead>
@@ -583,14 +607,14 @@ function runVatBatch() {
           <td><code>${esc(r.input)}</code></td>
           <td>${esc(r.kind)}</td>
           <td><code>${esc(r.normalized)}</code></td>
-          <td><span class="pill ${r.valid ? 'ok' : 'bad'}">${r.valid ? 'VALID' : 'INVALID'}</span></td>
+          <td><span class="pill ${r.valid ? 'ok' : 'bad'}">${r.valid ? 'PASSED' : 'FAILED'}</span></td>
           <td><code>${esc(r.peppolId)}</code></td>
           <td>${esc(r.note)}</td>
         </tr>`).join('')}
       </tbody>
     </table></div>
   `;
-  $('#vat-status').textContent = `Validated ${rows.length} entries (${validN} valid).`;
+  $('#vat-status').textContent = `Checked ${rows.length} entries (${validN} passed).`;
 }
 
 $('#vat-run').addEventListener('click', runVatBatch);
@@ -606,7 +630,7 @@ $('#llms-sample').addEventListener('click', () => {
   $('#llms-desc').value = 'Fixed-price Shopify product catalog audits, CSV cleanups, and EU e-commerce automation tools.';
   $('#llms-pages').value = [
     'Shopify Product Check (€79) | https://ixhysp-b1.myshopify.com/products/shopify-product-check | Full audit and clean CSV up to 1,000 rows, no store login needed',
-    'Free Public Store Check | https://ixhysp-b1.myshopify.com/pages/gratis-productcontrole | Instant free scan of public Shopify product catalogs',
+    'Free Public Store Check | https://ixhysp-b1.myshopify.com/pages/free-product-check | Instant free scan of public Shopify product catalogs',
   ].join('\n');
   runLlmsGenerator();
 });

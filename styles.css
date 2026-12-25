@@ -25,7 +25,7 @@ code { background: var(--inset); border: 1px solid var(--line); padding: 1px 5px
 
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 .topbar { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
-.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; flex-wrap: wrap; }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 20px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand-mark { width: 38px; height: 38px; border-radius: 8px; background: var(--accent); border: 1px solid var(--gold); color: var(--gold); display: grid; place-items: center; font: 800 16px/1 var(--font-head); }
 .brand strong { display: block; font: 700 17px/1.15 var(--font-head); }

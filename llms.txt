@@ -4,18 +4,18 @@
 
 ## Included Tools
 - Shopify Product CSV Auditor & Safe Auto-Fixer: Detects Excel scientific-notation barcodes, invalid EAN/GTIN check digits, duplicated -copy handles, broken compare-at prices, missing Option Name/Value pairs, duplicate SKUs, missing weights, and Word CSS clutter.
-- EU / Belgian Peppol BIS 3.0 UBL XML Invoice Validator & Human Viewer: Validates 14 EN 16931 / Peppol BIS Billing 3.0 rules for Invoice (380) and CreditNote (381) XML documents.
-- Bulk EU VAT, Belgian KBO Mod-97, Peppol Endpoint & IBAN Validator: Offline batch checksum validation and CSV export for up to 500 identifiers.
+- EU / Belgian Peppol BIS 3.0 UBL XML Invoice Validator & Human Viewer: Checks 14 basic points of EN 16931 / Peppol BIS Billing 3.0 for Invoice (380) and CreditNote (381) XML documents. Not the full official Peppol validation.
+- Bulk EU VAT, Belgian KBO Mod-97, Peppol Endpoint & IBAN Validator: Offline batch checksum validation and CSV export for up to 500 identifiers. Does not tell whether a company is registered.
 - AI Search (GEO) llms.txt & AI Crawler robots.txt Generator: Builds valid /llms.txt and AI crawler policies for ChatGPT Search, Perplexity, Claude, and Google AI Overviews.
 
 ## Bulk Automation APIs (Apify Store — Pay-Per-Event)
-- [Shopify Catalog Health, Tech Stack & Pixel Auditor](https://apify.com/novabuild-studio/shopify-catalog-health-auditor): Zero-proxy bulk Shopify store auditor detecting 23+ pixels/apps, 13 real catalog defects, and a 0-100 health score.
-- [EU Peppol Directory + VIES VAT & Website Compliance Enricher](https://apify.com/novabuild-studio/eu-peppol-vies-enricher): Bulk EU B2B e-invoicing readiness checker querying official OpenPeppol Directory BIS Billing 3.0 and EU VIES VAT APIs.
-- [AI Search (GEO) Readiness, llms.txt & AI Crawler Auditor](https://apify.com/novabuild-studio/ai-geo-llms-auditor): Bulk domain auditor checking 10 AI crawlers in robots.txt, /llms.txt, sitemap.xml, and JSON-LD with a 0-100 GEO score.
+- [Shopify Catalog Health, Tech Stack & Pixel Auditor](https://apify.com/novabuild-studio/shopify-catalog-health-auditor): Zero-proxy bulk Shopify store auditor detecting 23 pixels and apps, 12 kinds of catalog defects, and a 0-100 health score.
+- [EU Peppol Directory Checker](https://apify.com/novabuild-studio/eu-peppol-directory-checker): Looks up EU companies in bulk in the public Peppol Directory and shows which ones accept Peppol BIS Billing 3.0 invoices.
+- [AI Search (GEO) Readiness, llms.txt & AI Crawler Auditor](https://apify.com/novabuild-studio/ai-geo-llms-auditor): Bulk domain auditor checking 12 AI crawlers in robots.txt, /llms.txt, sitemap.xml, and JSON-LD with a 0-100 GEO score.
 - [EU Public Tenders (TED) Search & Procurement Enricher](https://apify.com/novabuild-studio/eu-public-tenders-ted-enricher): Live EU public procurement search via official TED API v3 extracting buyer names, cities, emails, CPV codes, deadlines, and PDF/HTML links.
-- [Website GDPR, Cookie Consent, Legal & Security Header Auditor](https://apify.com/novabuild-studio/website-gdpr-cookie-security-auditor): Bulk GDPR compliance & security checker detecting 14 Cookie CMPs, pre-consent trackers, legal links, and 6 HTTP security headers.
+- [Website GDPR, Cookie Consent, Legal & Security Header Auditor](https://apify.com/novabuild-studio/website-gdpr-cookie-security-auditor): Bulk technical website check detecting 26 cookie banner tools, trackers in the page source, legal links, and 6 HTTP security headers. No legal advice.
 
 ## Paid Service
-- [NovaBuild Studio €79 Shopify Product Catalog Cleanup (EN)](https://ixhysp-b1.myshopify.com/products/shopify-product-check): Fixed €79 audit and clean CSV up to 1,000 rows, no store login needed, no VAT charged (Belgian small-business exemption art. 56bis WBTW).
-- [NovaBuild Studio €79 Shopify Cataloguscontrole (NL)](https://ixhysp-b1.myshopify.com/products/shopify-cataloguscontrole-kleine-csv-pilot): Nederlandstalige €79 productlijst-controle en herstel.
+- [NovaBuild Studio €79 Shopify Product Catalog Cleanup (EN)](https://ixhysp-b1.myshopify.com/products/shopify-product-check): Fixed €79 for a report, a repaired CSV and a list of every change, up to 1,000 rows, no store login needed, no VAT charged (Belgian small-business exemption art. 56bis WBTW).
+- [NovaBuild Studio €79 Shopify Cataloguscontrole (NL)](https://ixhysp-b1.myshopify.com/nl/products/shopify-product-check): Nederlandstalige €79 productlijst-controle en herstel.
 - Contact (email only): novabuildstudio@outlook.com
