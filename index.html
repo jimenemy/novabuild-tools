@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NovaBuild Free Tools — Shopify CSV Auditor, Peppol UBL XML Validator, EU VAT/IBAN &amp; llms.txt Generator</title>
-  <meta name="description" content="Free, 100% browser-private e-commerce and EU compliance tools: Shopify Product CSV validator & auto-fixer, Belgian/EU Peppol BIS 3.0 UBL XML invoice checker, bulk EU VAT/KBO/IBAN validator, and AI Search llms.txt generator.">
-  <meta property="og:title" content="NovaBuild Free E-Commerce & EU Compliance Tools">
-  <meta property="og:description" content="Validate & fix Shopify CSVs, inspect Peppol BIS 3.0 UBL XML invoices, verify bulk EU VAT/KBO/IBANs, and generate llms.txt — 100% private in your browser.">
+  <title>NovaBuild Free Tools — Shopify CSV, Peppol XML &amp; EU VAT</title>
+  <meta name="description" content="Free browser-private Shopify CSV fixer, Belgian/EU Peppol BIS 3.0 UBL XML validator, bulk EU VAT/KBO/IBAN checker, llms.txt &amp; SPF/DMARC generator.">
+  <meta property="og:title" content="NovaBuild Free E-Commerce, EU Peppol &amp; DNS Tools">
+  <meta property="og:description" content="Fix Shopify CSVs, check Belgian/EU Peppol BIS 3.0 UBL XML invoices, verify bulk EU VAT/KBO/IBANs, and generate llms.txt &amp; SPF/DMARC — 100% private in your browser.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jimenemy.github.io/novabuild-tools/">
   <link rel="canonical" href="https://jimenemy.github.io/novabuild-tools/">
@@ -14,21 +14,65 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "NovaBuild Free E-Commerce & EU Compliance Tools",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "All",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-    "creator": {
-      "@type": "Organization",
-      "name": "NovaBuild Studio",
-      "email": "novabuildstudio@outlook.com"
-    },
-    "featureList": [
-      "Shopify Product CSV Validator and Auto-Fixer",
-      "EU and Belgian Peppol BIS 3.0 UBL XML Invoice Validator and Viewer",
-      "Bulk EU VAT, Belgian KBO Mod-97, Peppol Endpoint and IBAN Validator",
-      "AI Search llms.txt and AI Crawler robots.txt Generator"
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "NovaBuild Free E-Commerce, EU Compliance & DNS Tools",
+        "url": "https://jimenemy.github.io/novabuild-tools/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "creator": {
+          "@type": "Organization",
+          "name": "NovaBuild Studio",
+          "url": "https://apify.com/novabuild-studio",
+          "email": "novabuildstudio@outlook.com"
+        },
+        "featureList": [
+          "Shopify Product CSV Validator and Safe Auto-Fixer",
+          "EU and Belgian Peppol BIS 3.0 UBL XML Invoice Validator and Viewer",
+          "Bulk EU VAT, Belgian KBO Mod-97, Peppol Endpoint and IBAN Validator",
+          "AI Search llms.txt and AI Crawler robots.txt Generator",
+          "SPF and DMARC Email Authentication DNS Record Generator"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does NovaBuild Tools upload my Shopify CSV, Peppol XML invoice, or VAT list to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All 5 tools on this page run 100% locally inside your browser using JavaScript. Your CSV files, Peppol UBL XML invoices, and VAT/IBAN lists never leave your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I fix broken Excel scientific-notation barcodes (5.41E+12) and -copy handles in a Shopify product CSV?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Upload your Shopify product CSV into Tab 1 to detect Excel-corrupted barcodes, invalid EAN/GTIN digits, -copy handles, broken compare-at prices, duplicate SKUs, and pasted Word CSS clutter, then download a safely cleaned CSV. For catalogs up to 1,000 rows, NovaBuild Studio also offers a flat €79 cleanup."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I check a Belgian or EU Peppol BIS Billing 3.0 UBL XML invoice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Paste or upload your UBL 2.1 XML invoice or credit note in Tab 2 to check 14 basic EN 16931 and Peppol BIS Billing 3.0 points including 0208/9925 endpoints, VAT IDs, and payable totals, and preview the invoice in readable form."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I automate bulk Shopify audits, EU Peppol Directory lookups, or AI GEO checks via API or n8n?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. NovaBuild Studio publishes zero-proxy Pay-Per-Event APIs on the Apify Store for bulk Shopify catalog audits, public EU Peppol Directory lookups, AI Search (GEO) audits, EU TED public tenders, and website cookie/security header audits."
+            }
+          }
+        ]
+      }
     ]
   }
   </script>
@@ -58,6 +102,7 @@
         <button class="tab" role="tab" aria-selected="false" data-tab="peppol">2. Peppol UBL XML Validator</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="vat">3. Bulk EU VAT / KBO / IBAN</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="llms">4. AI Search llms.txt Generator</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="dns">5. SPF &amp; DMARC DNS Generator</button>
       </nav>
     </section>
 
@@ -240,6 +285,94 @@
       </div>
     </section>
 
+    <!-- TOOL 5: SPF & DMARC DNS RECORD GENERATOR -->
+    <section id="panel-dns" class="panel" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2>Email Deliverability <code>SPF</code> &amp; <code>DMARC</code> DNS Record Generator</h2>
+          <p class="muted">Build valid RFC 7208 <code>v=spf1</code> and <code>v=DMARC1</code> DNS TXT records in seconds for Gmail &amp; Yahoo bulk sender compliance, with live DNS lookup-limit estimates (max 10).</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-outline" type="button" id="dns-sample">Fill Example Setup</button>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <label>Your Domain
+          <input type="text" id="dns-domain" placeholder="e.g. yourcompany.com">
+        </label>
+        <label>DMARC Report Email (<code>rua</code>, optional)
+          <input type="email" id="dns-rua" placeholder="e.g. dmarc@yourcompany.com">
+        </label>
+        <label>SPF Enforcement Mode
+          <select id="dns-spf-mode">
+            <option value="~all">~all (SoftFail — recommended while testing)</option>
+            <option value="-all">-all (HardFail — strict anti-spoofing)</option>
+          </select>
+        </label>
+        <label>DMARC Policy (<code>p=</code>)
+          <select id="dns-dmarc-policy">
+            <option value="quarantine">p=quarantine (Send spoofed mail to Spam)</option>
+            <option value="reject">p=reject (Block spoofed mail completely)</option>
+            <option value="none">p=none (Monitor reports only)</option>
+          </select>
+        </label>
+        <label class="full">Custom Extra SPF Includes (comma-separated, optional)
+          <input type="text" id="dns-custom" placeholder="e.g. spf.protection.outlook.com, _spf.mailprovider.eu">
+        </label>
+      </div>
+
+      <div class="bot-toggles" aria-label="Authorized email senders">
+        <label><input type="checkbox" class="spf-chk" value="_spf.google.com" data-lookups="3" checked> Google Workspace</label>
+        <label><input type="checkbox" class="spf-chk" value="spf.protection.outlook.com" data-lookups="2"> Microsoft 365</label>
+        <label><input type="checkbox" class="spf-chk" value="shops.shopify.com" data-lookups="1"> Shopify Email</label>
+        <label><input type="checkbox" class="spf-chk" value="servers.mcsv.net" data-lookups="2"> Mailchimp</label>
+        <label><input type="checkbox" class="spf-chk" value="sendgrid.net" data-lookups="1"> SendGrid</label>
+        <label><input type="checkbox" class="spf-chk" value="mailgun.org" data-lookups="1"> Mailgun</label>
+        <label><input type="checkbox" class="spf-chk" value="amazonses.com" data-lookups="1"> Amazon SES</label>
+        <label><input type="checkbox" class="spf-chk" value="zoho.eu" data-lookups="1"> Zoho Mail (EU)</label>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-gold" type="button" id="dns-run">Generate SPF &amp; DMARC Records</button>
+        <span class="muted small" id="dns-status"></span>
+      </div>
+
+      <div id="dns-results" class="results hidden">
+        <div class="split-out">
+          <div>
+            <div class="out-bar">
+              <strong>SPF TXT Record (Host: <code>@</code>)</strong>
+              <div class="actions">
+                <button class="btn btn-outline btn-sm" type="button" id="copy-spf">Copy SPF</button>
+              </div>
+            </div>
+            <pre id="out-spf" class="prebox"></pre>
+          </div>
+          <div>
+            <div class="out-bar">
+              <strong>DMARC TXT Record (Host: <code>_dmarc</code>)</strong>
+              <div class="actions">
+                <button class="btn btn-outline btn-sm" type="button" id="copy-dmarc">Copy DMARC</button>
+                <button class="btn btn-green btn-sm" type="button" id="dl-dns">Download DNS Pack</button>
+              </div>
+            </div>
+            <pre id="out-dmarc" class="prebox"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-strip">
+        <div>
+          <strong>Auditing dozens or hundreds of client domains via API, n8n, or Clay?</strong>
+          <p class="muted small">Explore all zero-proxy NovaBuild Studio automation APIs on the Apify Store for bulk catalog audits, Peppol lookups, EU tenders, and technical checks.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-gold" href="https://apify.com/novabuild-studio" target="_blank" rel="noopener noreferrer">Browse NovaBuild Apify Store</a>
+        </div>
+      </div>
+    </section>
+
     <section class="api-showcase" aria-label="NovaBuild Studio Bulk Automation APIs on Apify Store">
       <h2>Bulk Automation APIs on Apify Store (Zero Proxies, Pay-Per-Event)</h2>
       <p class="muted small">Need API, n8n, Make, Clay, or MCP bulk runs across hundreds of stores, companies, websites, or EU tenders? All NovaBuild Studio Actors run without proxy costs:</p>
@@ -279,6 +412,24 @@
           </div>
           <a class="btn btn-outline btn-sm" href="https://apify.com/novabuild-studio/website-gdpr-cookie-security-auditor" target="_blank" rel="noopener noreferrer">Open on Apify Store</a>
         </article>
+      </div>
+    </section>
+
+    <section class="api-showcase" aria-label="Frequently Asked Questions">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>Does NovaBuild Tools upload my Shopify CSV, Peppol XML invoice, or VAT list to a server?</summary>
+          <p class="muted small">No. All 5 tools run 100% locally in your browser. Zero files or customer identifiers are uploaded, logged, or tracked.</p>
+        </details>
+        <details>
+          <summary>How do I fix Excel scientific-notation barcodes (<code>5.41E+12</code>) and <code>-copy</code> handles in Shopify?</summary>
+          <p class="muted small">Load your product CSV in Tab 1 to highlight corrupted barcodes, invalid GTIN digits, duplicated handles, broken compare-at prices, duplicate SKUs, and pasted Word CSS clutter, then download a safely cleaned CSV. Need up to 1,000 rows fixed cleanly? <a href="https://ixhysp-b1.myshopify.com/products/shopify-product-check" target="_blank" rel="noopener noreferrer">Order the flat €79 cleanup</a>.</p>
+        </details>
+        <details>
+          <summary>Does the Peppol UBL XML checker support Belgian 2026 B2B e-invoicing (BIS Billing 3.0)?</summary>
+          <p class="muted small">Tab 2 checks 14 basic EN 16931 / Peppol BIS Billing 3.0 points including Invoice (<code>380</code>) &amp; CreditNote (<code>381</code>), Belgian <code>0208</code>/<code>9925</code> endpoints, VAT IDs, and payable totals (always run official Peppol validation too before sending). For bulk public Peppol Directory lookups via API, use our <a href="https://apify.com/novabuild-studio/eu-peppol-directory-checker" target="_blank" rel="noopener noreferrer">EU Peppol Directory Checker on Apify</a>.</p>
+        </details>
       </div>
     </section>
   </main>

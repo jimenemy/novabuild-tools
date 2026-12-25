@@ -7,6 +7,7 @@
 - EU / Belgian Peppol BIS 3.0 UBL XML Invoice Validator & Human Viewer: Checks 14 basic points of EN 16931 / Peppol BIS Billing 3.0 for Invoice (380) and CreditNote (381) XML documents. Not the full official Peppol validation.
 - Bulk EU VAT, Belgian KBO Mod-97, Peppol Endpoint & IBAN Validator: Offline batch checksum validation and CSV export for up to 500 identifiers. Does not tell whether a company is registered.
 - AI Search (GEO) llms.txt & AI Crawler robots.txt Generator: Builds valid /llms.txt and AI crawler policies for ChatGPT Search, Perplexity, Claude, and Google AI Overviews.
+- Email Deliverability SPF & DMARC DNS Record Generator: Generates RFC 7208 v=spf1 and v=DMARC1 TXT records with live 10-lookup limit checks for Google Workspace, Microsoft 365, Shopify Email, and more.
 
 ## Bulk Automation APIs (Apify Store — Pay-Per-Event)
 - [Shopify Catalog Health, Tech Stack & Pixel Auditor](https://apify.com/novabuild-studio/shopify-catalog-health-auditor): Zero-proxy bulk Shopify store auditor detecting 23 pixels and apps, 12 kinds of catalog defects, and a 0-100 health score.

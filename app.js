@@ -25,18 +25,27 @@ function downloadFile(filename, content, mime = 'text/plain;charset=utf-8') {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-/* Tabs */
+/* Tabs + URL hash deep-linking */
+function activateTab(id) {
+  const valid = $$('.tab').some((b) => b.dataset.tab === id);
+  if (!valid) return;
+  $$('.tab').forEach((b) => {
+    const on = b.dataset.tab === id;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', String(on));
+  });
+  $$('.panel').forEach((p) => p.classList.toggle('active', p.id === 'panel-' + id));
+}
+
 $$('.tab').forEach((btn) => {
   btn.addEventListener('click', () => {
     const id = btn.dataset.tab;
-    $$('.tab').forEach((b) => {
-      const on = b.dataset.tab === id;
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-selected', String(on));
-    });
-    $$('.panel').forEach((p) => p.classList.toggle('active', p.id === 'panel-' + id));
+    activateTab(id);
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
   });
 });
+
+if (location.hash) activateTab(location.hash.replace(/^#/, ''));
 
 /* ---------------------------------------------------------------- RFC-4180 CSV parser/writer */
 
@@ -688,3 +697,70 @@ $('#copy-llms').addEventListener('click', () => navigator.clipboard?.writeText($
 $('#copy-robots').addEventListener('click', () => navigator.clipboard?.writeText($('#out-robots').textContent));
 $('#dl-llms').addEventListener('click', () => downloadFile('llms.txt', $('#out-llms').textContent));
 $('#dl-robots').addEventListener('click', () => downloadFile('robots.txt', $('#out-robots').textContent));
+
+/* ---------------------------------------------------------------- TOOL 5: SPF & DMARC DNS GENERATOR */
+
+$('#dns-sample').addEventListener('click', () => {
+  $('#dns-domain').value = 'yourcompany.eu';
+  $('#dns-rua').value = 'dmarc@yourcompany.eu';
+  $('#dns-spf-mode').value = '~all';
+  $('#dns-dmarc-policy').value = 'quarantine';
+  $('#dns-custom').value = '';
+  $$('.spf-chk').forEach((c) => {
+    c.checked = ['_spf.google.com', 'shops.shopify.com'].includes(c.value);
+  });
+  runDnsGenerator();
+});
+
+function runDnsGenerator() {
+  const domain = ($('#dns-domain').value || 'example.com')
+    .trim()
+    .toLowerCase()
+    .replace(/^https?:\/\//, '')
+    .replace(/^www\./, '')
+    .replace(/[/?#].*$/, '');
+  const rua = ($('#dns-rua').value || '').trim();
+  const spfMode = $('#dns-spf-mode').value || '~all';
+  const dmarcPolicy = $('#dns-dmarc-policy').value || 'quarantine';
+
+  const includes = [];
+  let estLookups = 0;
+
+  $$('.spf-chk').forEach((chk) => {
+    if (chk.checked) {
+      includes.push(`include:${chk.value}`);
+      estLookups += Number(chk.dataset.lookups || 1);
+    }
+  });
+
+  const customRaw = ($('#dns-custom').value || '').split(/[,\s]+/).map((s) => s.trim()).filter(Boolean);
+  customRaw.forEach((inc) => {
+    const clean = inc.replace(/^include:/i, '');
+    if (clean && !includes.includes(`include:${clean}`)) {
+      includes.push(`include:${clean}`);
+      estLookups += 1;
+    }
+  });
+
+  const spfRecord = `v=spf1 ${includes.join(' ')} ${spfMode}`.replace(/\s+/g, ' ').trim();
+  const dmarcParts = ['v=DMARC1', `p=${dmarcPolicy}`, 'adkim=r', 'aspf=r', 'pct=100'];
+  if (rua && rua.includes('@')) dmarcParts.push(`rua=mailto:${rua}`);
+  const dmarcRecord = dmarcParts.join('; ');
+
+  $('#out-spf').textContent = `Host / Name: @ (or ${domain})\nType: TXT\nValue:\n${spfRecord}`;
+  $('#out-dmarc').textContent = `Host / Name: _dmarc.${domain}\nType: TXT\nValue:\n${dmarcRecord}`;
+  $('#dns-results').classList.remove('hidden');
+
+  const warn = estLookups > 10
+    ? `WARNING: ~${estLookups} estimated DNS lookups (exceeds RFC 7208 max of 10 — remove unused senders!).`
+    : `Estimated SPF DNS lookups: ~${estLookups}/10 (within RFC 7208 limit).`;
+  $('#dns-status').textContent = warn;
+}
+
+$('#dns-run').addEventListener('click', runDnsGenerator);
+$('#copy-spf').addEventListener('click', () => navigator.clipboard?.writeText($('#out-spf').textContent));
+$('#copy-dmarc').addEventListener('click', () => navigator.clipboard?.writeText($('#out-dmarc').textContent));
+$('#dl-dns').addEventListener('click', () => {
+  const txt = `${$('#out-spf').textContent}\n\n---\n\n${$('#out-dmarc').textContent}\n`;
+  downloadFile('spf-dmarc-dns-records.txt', txt);
+});
