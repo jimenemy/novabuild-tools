@@ -100,5 +100,12 @@ th { background: var(--inset); font: 700 13px/1.2 var(--font-head); white-space:
 .inv-preview h3 { margin: 0 0 6px; font: 700 14px/1.2 var(--font-head); color: var(--gold); }
 .inv-preview p { margin: 2px 0; font-size: 13.5px; }
 
+.api-showcase { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; margin-bottom: 24px; }
+.api-showcase h2 { margin: 0 0 6px; font: 750 19px/1.2 var(--font-head); }
+.api-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 14px; }
+.api-card { background: var(--inset); border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+.api-card h3 { margin: 0 0 4px; font: 700 15px/1.25 var(--font-head); color: var(--ink); }
+.api-card p { margin: 0; font-size: 13px; color: var(--muted); }
+
 .footer { border-top: 1px solid var(--line); padding: 18px 0 28px; color: var(--muted); }
 .footer-inner p { margin: 4px 0; }

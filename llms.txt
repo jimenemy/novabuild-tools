@@ -12,6 +12,8 @@
 - [Shopify Catalog Health, Tech Stack & Pixel Auditor](https://apify.com/novabuild-studio/shopify-catalog-health-auditor): Zero-proxy bulk Shopify store auditor detecting 23+ pixels/apps, 13 real catalog defects, and a 0-100 health score.
 - [EU Peppol Directory + VIES VAT & Website Compliance Enricher](https://apify.com/novabuild-studio/eu-peppol-vies-enricher): Bulk EU B2B e-invoicing readiness checker querying official OpenPeppol Directory BIS Billing 3.0 and EU VIES VAT APIs.
 - [AI Search (GEO) Readiness, llms.txt & AI Crawler Auditor](https://apify.com/novabuild-studio/ai-geo-llms-auditor): Bulk domain auditor checking 10 AI crawlers in robots.txt, /llms.txt, sitemap.xml, and JSON-LD with a 0-100 GEO score.
+- [EU Public Tenders (TED) Search & Procurement Enricher](https://apify.com/novabuild-studio/eu-public-tenders-ted-enricher): Live EU public procurement search via official TED API v3 extracting buyer names, cities, emails, CPV codes, deadlines, and PDF/HTML links.
+- [Website GDPR, Cookie Consent, Legal & Security Header Auditor](https://apify.com/novabuild-studio/website-gdpr-cookie-security-auditor): Bulk GDPR compliance & security checker detecting 14 Cookie CMPs, pre-consent trackers, legal links, and 6 HTTP security headers.
 
 ## Paid Service
 - [NovaBuild Studio €79 Shopify Product Catalog Cleanup (EN)](https://ixhysp-b1.myshopify.com/products/shopify-product-check): Fixed €79 audit and clean CSV up to 1,000 rows, no store login needed, no VAT charged (Belgian small-business exemption art. 56bis WBTW).
