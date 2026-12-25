@@ -1,0 +1,14 @@
+# NovaBuild Free E-Commerce & EU Compliance Tools
+
+> Free, 100% browser-private utilities by NovaBuild Studio (Belgium) for Shopify store owners, EU/Belgian SMBs, accountants, and agencies.
+
+## Included Tools
+- Shopify Product CSV Auditor & Safe Auto-Fixer: Detects Excel scientific-notation barcodes, invalid EAN/GTIN check digits, duplicated -copy handles, broken compare-at prices, missing Option Name/Value pairs, duplicate SKUs, missing weights, and Word CSS clutter.
+- EU / Belgian Peppol BIS 3.0 UBL XML Invoice Validator & Human Viewer: Validates 14 EN 16931 / Peppol BIS Billing 3.0 rules for Invoice (380) and CreditNote (381) XML documents.
+- Bulk EU VAT, Belgian KBO Mod-97, Peppol Endpoint & IBAN Validator: Offline batch checksum validation and CSV export for up to 500 identifiers.
+- AI Search (GEO) llms.txt & AI Crawler robots.txt Generator: Builds valid /llms.txt and AI crawler policies for ChatGPT Search, Perplexity, Claude, and Google AI Overviews.
+
+## Paid Service
+- [NovaBuild Studio €79 Shopify Product Catalog Cleanup (EN)](https://ixhysp-b1.myshopify.com/products/shopify-product-check): Fixed €79 audit and clean CSV up to 1,000 rows, no store login needed, no VAT charged (Belgian small-business exemption art. 56bis WBTW).
+- [NovaBuild Studio €79 Shopify Cataloguscontrole (NL)](https://ixhysp-b1.myshopify.com/products/shopify-cataloguscontrole-kleine-csv-pilot): Nederlandstalige €79 productlijst-controle en herstel.
+- Contact (email only): novabuildstudio@outlook.com

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NovaBuild Free Tools — Shopify CSV Auditor, Peppol UBL XML Validator, EU VAT/IBAN &amp; llms.txt Generator</title>
+  <meta name="description" content="Free, 100% browser-private e-commerce and EU compliance tools: Shopify Product CSV validator & auto-fixer, Belgian/EU Peppol BIS 3.0 UBL XML invoice checker, bulk EU VAT/KBO/IBAN validator, and AI Search llms.txt generator.">
+  <meta property="og:title" content="NovaBuild Free E-Commerce & EU Compliance Tools">
+  <meta property="og:description" content="Validate & fix Shopify CSVs, inspect Peppol BIS 3.0 UBL XML invoices, verify bulk EU VAT/KBO/IBANs, and generate llms.txt — 100% private in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jimenemy.github.io/novabuild-tools/">
+  <link rel="canonical" href="https://jimenemy.github.io/novabuild-tools/">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "NovaBuild Free E-Commerce & EU Compliance Tools",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "creator": {
+      "@type": "Organization",
+      "name": "NovaBuild Studio",
+      "email": "novabuildstudio@outlook.com"
+    },
+    "featureList": [
+      "Shopify Product CSV Validator and Auto-Fixer",
+      "EU and Belgian Peppol BIS 3.0 UBL XML Invoice Validator and Viewer",
+      "Bulk EU VAT, Belgian KBO Mod-97, Peppol Endpoint and IBAN Validator",
+      "AI Search llms.txt and AI Crawler robots.txt Generator"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">NB</span>
+        <div>
+          <strong>NovaBuild Tools</strong>
+          <span class="sub">100% Private In-Browser E-Commerce &amp; EU Compliance Utilities</span>
+        </div>
+      </div>
+      <div class="top-cta">
+        <a class="btn btn-gold" href="https://ixhysp-b1.myshopify.com/products/shopify-product-check" target="_blank" rel="noopener noreferrer">Full Shopify CSV Fix — €79</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Free Shopify CSV, Peppol UBL XML, EU VAT &amp; AI Search Tools</h1>
+      <p class="lead">Everything runs <strong>100% locally in your browser</strong> — your CSVs, invoices, and VAT lists never leave your device. Zero sign-up, zero tracking.</p>
+      <nav class="tabs" role="tablist" aria-label="Choose a tool">
+        <button class="tab active" role="tab" aria-selected="true" data-tab="shopify">1. Shopify CSV Auditor &amp; Fixer</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="peppol">2. Peppol UBL XML Validator</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="vat">3. Bulk EU VAT / KBO / IBAN</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="llms">4. AI Search llms.txt Generator</button>
+      </nav>
+    </section>
+
+    <!-- TOOL 1: SHOPIFY CSV AUDITOR & FIXER -->
+    <section id="panel-shopify" class="panel active" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2>Shopify Product CSV Auditor &amp; Safe Auto-Fixer</h2>
+          <p class="muted">Detects Excel scientific-notation barcodes (<code>5.41E+12</code>), invalid GTIN/EAN digits, <code>-copy</code> handles, broken compare-at prices, missing Option Name/Value pairs, duplicate SKUs, missing weights, and Word CSS clutter.</p>
+        </div>
+        <div class="actions">
+          <label class="btn btn-outline file-label">Upload .CSV <input type="file" id="csv-file" accept=".csv,text/csv"></label>
+          <button class="btn btn-outline" type="button" id="csv-sample">Load Sample Broken CSV</button>
+        </div>
+      </div>
+
+      <textarea id="csv-input" class="codebox" rows="7" placeholder="Paste your Shopify product CSV here or upload a .csv file above..."></textarea>
+
+      <div class="actions">
+        <button class="btn btn-gold" type="button" id="csv-run">Audit Shopify CSV</button>
+        <button class="btn btn-green" type="button" id="csv-download" disabled>Download Safely Cleaned CSV</button>
+        <span class="muted small" id="csv-status"></span>
+      </div>
+
+      <div id="csv-results" class="results hidden"></div>
+
+      <div class="cta-strip">
+        <div>
+          <strong>Have 100–1,000+ rows or messy handles needing Shopify redirects?</strong>
+          <p class="muted small">NovaBuild Studio delivers a full audited catalog cleanup, redirect file, and change log (up to 1,000 rows, no store login needed) for <strong>€79 flat</strong> (no VAT charged — Belgian small-business exemption art. 56bis WBTW).</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-gold" href="https://ixhysp-b1.myshopify.com/products/shopify-product-check" target="_blank" rel="noopener noreferrer">Order Full Cleanup (€79 EN)</a>
+          <a class="btn btn-outline" href="https://ixhysp-b1.myshopify.com/products/shopify-cataloguscontrole-kleine-csv-pilot" target="_blank" rel="noopener noreferrer">Nederlands (€79)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 2: PEPPOL BIS 3.0 UBL XML VALIDATOR & VIEWER -->
+    <section id="panel-peppol" class="panel" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2>EU / Belgian Peppol BIS 3.0 UBL XML Invoice Validator &amp; Viewer</h2>
+          <p class="muted">Mandatory for Belgian B2B e-invoicing since Jan 1, 2026. Validates 14 EN 16931 / Peppol BIS Billing 3.0 rules (Invoice <code>380</code> &amp; CreditNote <code>381</code>, <code>0208</code>/<code>9925</code> endpoints, VAT IDs, tax &amp; payable totals) and renders a readable invoice view.</p>
+        </div>
+        <div class="actions">
+          <label class="btn btn-outline file-label">Upload .XML <input type="file" id="xml-file" accept=".xml,text/xml,application/xml"></label>
+          <button class="btn btn-outline" type="button" id="xml-sample">Load Sample Belgian Peppol XML</button>
+        </div>
+      </div>
+
+      <textarea id="xml-input" class="codebox" rows="8" placeholder="Paste your UBL 2.1 Peppol BIS 3.0 XML invoice or credit note here..."></textarea>
+
+      <div class="actions">
+        <button class="btn btn-gold" type="button" id="xml-run">Validate &amp; Preview UBL XML</button>
+        <span class="muted small" id="xml-status"></span>
+      </div>
+
+      <div id="xml-results" class="results hidden"></div>
+
+      <div class="cta-strip">
+        <div>
+          <strong>Need to bulk-verify 500+ EU customer VAT &amp; Peppol registrations via API/n8n?</strong>
+          <p class="muted small">Use our automated <strong>EU Peppol Directory + VIES VAT Enricher</strong> workflow or contact NovaBuild Studio via email for custom Shopify/WooCommerce Peppol XML pipelines.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-outline" href="mailto:novabuildstudio@outlook.com?subject=Peppol%20UBL%20Automation%20Inquiry">Email NovaBuild Studio</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 3: BULK EU VAT / BELGIAN KBO / PEPPOL / IBAN VALIDATOR -->
+    <section id="panel-vat" class="panel" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2>Bulk EU VAT, Belgian KBO (Mod-97), Peppol ID &amp; IBAN Validator</h2>
+          <p class="muted">Paste up to 500 VAT numbers, Belgian KBO enterprise numbers, or IBANs (one per line). Instant offline checksum validation, normalized EU formatting, Belgian Peppol <code>0208:</code> / <code>9925:</code> endpoint generation, and 1-click CSV export.</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-outline" type="button" id="vat-sample">Load Sample List</button>
+        </div>
+      </div>
+
+      <textarea id="vat-input" class="codebox" rows="7" placeholder="BE 0403.170.701&#10;BE1045563790&#10;NL802465602B01&#10;BE68539007547034"></textarea>
+
+      <div class="actions">
+        <button class="btn btn-gold" type="button" id="vat-run">Validate Batch</button>
+        <button class="btn btn-green" type="button" id="vat-export" disabled>Export Clean CSV</button>
+        <span class="muted small" id="vat-status"></span>
+      </div>
+
+      <div id="vat-results" class="results hidden"></div>
+    </section>
+
+    <!-- TOOL 4: AI SEARCH LLMS.TXT & ROBOTS.TXT GENERATOR -->
+    <section id="panel-llms" class="panel" role="tabpanel">
+      <div class="panel-head">
+        <div>
+          <h2>AI Search (GEO) <code>llms.txt</code> &amp; AI Crawler <code>robots.txt</code> Generator</h2>
+          <p class="muted">Make your store or SaaS cleanly discoverable by ChatGPT Search, Perplexity, Claude, and Google AI Overviews — generates standard <code>/llms.txt</code> and AI crawler rules for <code>/robots.txt</code> in seconds.</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-outline" type="button" id="llms-sample">Fill Example</button>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <label>Brand / Site Name
+          <input type="text" id="llms-brand" placeholder="e.g. NovaBuild Studio">
+        </label>
+        <label>Website URL
+          <input type="url" id="llms-url" placeholder="https://example.com">
+        </label>
+        <label class="full">One-Sentence Summary (What you do, who you serve, pricing)
+          <input type="text" id="llms-desc" placeholder="e.g. Shopify product catalog cleanup and EU automation tools for e-commerce brands.">
+        </label>
+        <label class="full">Key Pages (one per line: <code>Title | URL | Short description</code>)
+          <textarea id="llms-pages" rows="5" placeholder="Pricing | https://example.com/pricing | Fixed €79 Shopify CSV audit and cleanup&#10;Free Check | https://example.com/free-check | Instant catalog health scan"></textarea>
+        </label>
+      </div>
+
+      <div class="bot-toggles" aria-label="AI crawler permissions">
+        <label><input type="checkbox" class="bot-chk" value="OAI-SearchBot" checked> Allow OAI-SearchBot (ChatGPT Search)</label>
+        <label><input type="checkbox" class="bot-chk" value="ChatGPT-User" checked> Allow ChatGPT-User</label>
+        <label><input type="checkbox" class="bot-chk" value="PerplexityBot" checked> Allow PerplexityBot</label>
+        <label><input type="checkbox" class="bot-chk" value="ClaudeBot" checked> Allow ClaudeBot</label>
+        <label><input type="checkbox" class="bot-chk" value="GPTBot" checked> Allow GPTBot (OpenAI training)</label>
+        <label><input type="checkbox" class="bot-chk" value="Google-Extended" checked> Allow Google-Extended (Gemini)</label>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-gold" type="button" id="llms-run">Generate llms.txt &amp; robots.txt</button>
+      </div>
+
+      <div id="llms-results" class="results hidden">
+        <div class="split-out">
+          <div>
+            <div class="out-bar">
+              <strong>/llms.txt</strong>
+              <div class="actions">
+                <button class="btn btn-outline btn-sm" type="button" id="copy-llms">Copy</button>
+                <button class="btn btn-green btn-sm" type="button" id="dl-llms">Download llms.txt</button>
+              </div>
+            </div>
+            <pre id="out-llms" class="prebox"></pre>
+          </div>
+          <div>
+            <div class="out-bar">
+              <strong>/robots.txt (AI Crawler Policy)</strong>
+              <div class="actions">
+                <button class="btn btn-outline btn-sm" type="button" id="copy-robots">Copy</button>
+                <button class="btn btn-green btn-sm" type="button" id="dl-robots">Download robots.txt</button>
+              </div>
+            </div>
+            <pre id="out-robots" class="prebox"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p><strong>NovaBuild Studio</strong> (Balen, Belgium) · Enterprise No. <code>BE 1045.563.790</code> · Small-business VAT exemption (no VAT charged, art. 56bis WBTW)</p>
+      <p class="muted small">Email-only support: <a href="mailto:novabuildstudio@outlook.com">novabuildstudio@outlook.com</a> · <a href="https://ixhysp-b1.myshopify.com/pages/gratis-productcontrole" target="_blank" rel="noopener noreferrer">Free Live Shopify Store Scan</a> · <a href="https://ixhysp-b1.myshopify.com/products/shopify-product-check" target="_blank" rel="noopener noreferrer">€79 Full Catalog Fix</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
