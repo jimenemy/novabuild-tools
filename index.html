@@ -298,26 +298,26 @@
       </div>
 
       <div class="form-grid">
-        <label>Your Domain
+        <label><span>Your Domain</span>
           <input type="text" id="dns-domain" placeholder="e.g. yourcompany.com">
         </label>
-        <label>DMARC Report Email (<code>rua</code>, optional)
+        <label><span>DMARC Report Email (<code>rua</code>, optional)</span>
           <input type="email" id="dns-rua" placeholder="e.g. dmarc@yourcompany.com">
         </label>
-        <label>SPF Enforcement Mode
+        <label><span>SPF Enforcement Mode</span>
           <select id="dns-spf-mode">
             <option value="~all">~all (SoftFail — recommended while testing)</option>
             <option value="-all">-all (HardFail — strict anti-spoofing)</option>
           </select>
         </label>
-        <label>DMARC Policy (<code>p=</code>)
+        <label><span>DMARC Policy (<code>p=</code>)</span>
           <select id="dns-dmarc-policy">
             <option value="quarantine">p=quarantine (Send spoofed mail to Spam)</option>
             <option value="reject">p=reject (Block spoofed mail completely)</option>
             <option value="none">p=none (Monitor reports only)</option>
           </select>
         </label>
-        <label class="full">Custom Extra SPF Includes (comma-separated, optional)
+        <label class="full"><span>Custom Extra SPF Includes (comma-separated, optional)</span>
           <input type="text" id="dns-custom" placeholder="e.g. spf.protection.outlook.com, _spf.mailprovider.eu">
         </label>
       </div>
