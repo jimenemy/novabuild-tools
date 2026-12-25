@@ -1,15 +1,22 @@
-# NovaBuild Free E-Commerce & EU Compliance Tools
+# NovaBuild Free E-Commerce, EU Compliance & DNS Tools
 
-Live public web app: **https://jimenemy.github.io/novabuild-tools/**
+Live public web app (**6 SEO-optimized pages, 100/100 technical SEO, zero tracking, 100% browser-private**):
 
-Zero-backend, zero-CDN, 100% client-side interactive micro-tools hub built by **NovaBuild Studio** (Balen, Belgium) with links to:
+- **All-in-One Hub:** https://jimenemy.github.io/novabuild-tools/
+- **Shopify Product CSV Auditor & Auto-Fixer:** https://jimenemy.github.io/novabuild-tools/shopify-csv-fixer/
+- **Belgian & EU Peppol BIS 3.0 UBL XML Validator & Viewer:** https://jimenemy.github.io/novabuild-tools/peppol-xml-validator/
+- **Bulk EU VAT, Belgian KBO Mod-97 & IBAN Checker:** https://jimenemy.github.io/novabuild-tools/eu-vat-kbo-iban-validator/
+- **AI Search (GEO) `llms.txt` & AI Crawler `robots.txt` Generator:** https://jimenemy.github.io/novabuild-tools/llms-txt-generator/
+- **Email Deliverability `SPF` & `DMARC` DNS Record Generator:** https://jimenemy.github.io/novabuild-tools/spf-dmarc-generator/
 
-1. **NovaBuild Studio's Paid Bulk Automation APIs on Apify Store (Pay-Per-Event, zero proxies):**
-   - [Shopify Catalog Health, Tech Stack & Pixel Auditor](https://apify.com/novabuild-studio/shopify-catalog-health-auditor)
-   - [EU Peppol Directory Checker](https://apify.com/novabuild-studio/eu-peppol-directory-checker)
-   - [AI Search (GEO) Readiness, llms.txt & AI Crawler Auditor](https://apify.com/novabuild-studio/ai-geo-llms-auditor)
-   - [EU Public Tenders (TED) Search & Procurement Enricher](https://apify.com/novabuild-studio/eu-public-tenders-ted-enricher)
-   - [Website GDPR, Cookie Consent, Legal & Security Header Auditor](https://apify.com/novabuild-studio/website-gdpr-cookie-security-auditor)
-   - Full Apify Store profile: https://apify.com/novabuild-studio
-2. **NovaBuild Studio's Fixed €79 Shopify Product Check** (`https://ixhysp-b1.myshopify.com/products/shopify-product-check` EN / `/nl/products/shopify-product-check` NL — small-business VAT exemption art. 56bis WBTW)
-3. **Email inquiries:** `novabuildstudio@outlook.com`
+## Paid Bulk Automation APIs on Apify Store (Pay-Per-Event, Zero Proxies)
+- [Shopify Catalog Health, Tech Stack & Pixel Auditor](https://apify.com/novabuild-studio/shopify-catalog-health-auditor)
+- [EU Peppol Directory Checker](https://apify.com/novabuild-studio/eu-peppol-directory-checker)
+- [AI Search (GEO) Readiness, llms.txt & AI Crawler Auditor](https://apify.com/novabuild-studio/ai-geo-llms-auditor)
+- [EU Public Tenders (TED) Search & Procurement Enricher](https://apify.com/novabuild-studio/eu-public-tenders-ted-enricher)
+- [Website GDPR, Cookie Consent, Legal & Security Header Auditor](https://apify.com/novabuild-studio/website-gdpr-cookie-security-auditor)
+- Full Apify Store profile: https://apify.com/novabuild-studio
+
+## Paid Service
+- **NovaBuild Studio Fixed €79 Shopify Product Check:** https://ixhysp-b1.myshopify.com/products/shopify-product-check (EN) · https://ixhysp-b1.myshopify.com/nl/products/shopify-product-check (NL)
+- **Email-only support:** `novabuildstudio@outlook.com`
