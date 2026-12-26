@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Barcode &amp; GTIN Checker (EAN-8, UPC-A, EAN-13)</title>
+  <meta name="description" content="Free browser-based barcode checker for online stores: validate EAN-8, UPC-A, EAN-13 &amp; GTIN-14 check digits, spot duplicates, and fix Excel zeros.">
+  <link rel="canonical" href="https://jimenemy.github.io/novabuild-tools/barcode-checker/">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --err-bg: #fee2e2;
+      --err-text: #991b1b;
+      --dup-bg: #ede9fe;
+      --dup-text: #5b21b6;
+      --muted-bg: #e2e8f0;
+      --muted-text: #475569;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --ok-bg: #064e3b;
+      --ok-text: #a7f3d0;
+      --warn-bg: #78350f;
+      --warn-text: #fde68a;
+      --err-bg: #7f1d1d;
+      --err-text: #fecaca;
+      --dup-bg: #4c1d95;
+      --dup-text: #ddd6fe;
+      --muted-bg: #334155;
+      --muted-text: #cbd5e1;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    h1 { margin: 0 0 6px; font-size: 1.5rem; line-height: 1.25; }
+    .subtitle { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+
+    .privacy-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) { background: var(--surface-alt); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 16px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 155px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      resize: vertical;
+    }
+
+    textarea:focus, select:focus, .dropzone:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .dropzone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 155px;
+      padding: 16px;
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .dropzone.dragover { border-color: var(--primary); background: var(--surface-alt); }
+    .dropzone strong { font-size: 0.92rem; margin-bottom: 4px; }
+    .dropzone span { font-size: 0.8rem; color: var(--text-muted); }
+
+    .csv-bar, .export-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+
+    .csv-bar.visible, .export-bar.visible { display: flex; }
+
+    .option-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .option-group label {
+      font-weight: 600;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    select {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.85rem;
+      max-width: 100%;
+    }
+
+    .export-hint {
+      width: 100%;
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .export-hint strong { color: var(--text); }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-value { font-size: 1.4rem; font-weight: 700; line-height: 1.2; }
+    .stat-label { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+    .stat-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .filter-btn {
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+
+    th, td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+    }
+
+    tr.row-empty td { color: var(--text-muted); }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      word-break: break-all;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 999px;
+      margin: 0 4px 4px 0;
+      white-space: nowrap;
+    }
+
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-err { background: var(--err-bg); color: var(--err-text); }
+    .badge-dup { background: var(--dup-bg); color: var(--dup-text); }
+    .badge-muted { background: var(--muted-bg); color: var(--muted-text); }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .toast { font-size: 0.82rem; color: var(--ok-text); font-weight: 600; margin-left: 4px; }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 780px) {
+      .input-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      header { flex-direction: column; }
+      table, thead, tbody, th, td, tr { display: block; }
+      thead { display: none; }
+      tr {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        margin-bottom: 10px;
+        padding: 10px;
+        background: var(--bg);
+      }
+      td {
+        border: none;
+        padding: 4px 0;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--text-muted);
+        font-size: 0.78rem;
+        flex-shrink: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Barcode &amp; GTIN Checker</h1>
+        <p class="subtitle">Validate EAN-8, UPC-A, EAN-13 &amp; GTIN-14 check digits, spot duplicates, handle Shopify CSV exports, and restore leading zeros stripped by Excel.</p>
+        <span class="privacy-pill">100% browser-based &mdash; nothing is uploaded or sent</span>
+      </div>
+      <button id="themeToggle" class="btn" type="button" aria-label="Toggle color theme">Dark mode</button>
+    </header>
+
+    <section class="card">
+      <div class="input-grid">
+        <div>
+          <label class="field-label" for="barcodeInput">Paste barcodes (one per line, or comma/semicolon/tab separated)</label>
+          <textarea id="barcodeInput" placeholder="96385074&#10;'036000291452&#10;6291041500213&#10;10012345678902&#10;5901234123450&#10;36000291452" spellcheck="false"></textarea>
+        </div>
+        <div>
+          <span class="field-label">Or load a CSV file</span>
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose or drop a CSV file">
+            <strong>Choose CSV file</strong>
+            <span>or drag &amp; drop here<br>(Shopify apostrophes &amp; empty image rows supported)</span>
+            <input id="fileInput" type="file" accept=".csv,.txt,text/csv,text/plain" hidden>
+          </div>
+        </div>
+      </div>
+
+      <div id="csvBar" class="csv-bar">
+        <strong id="csvFileName"></strong>
+        <div class="option-group">
+          <label for="columnSelect">Barcode column:</label>
+          <select id="columnSelect"></select>
+        </div>
+        <button id="clearCsvBtn" class="btn" type="button">Exit CSV mode</button>
+      </div>
+
+      <div class="actions">
+        <button id="checkBtn" class="btn btn-primary" type="button">Check Barcodes</button>
+        <button id="sampleBtn" class="btn" type="button">Load Sample</button>
+        <button id="clearBtn" class="btn" type="button">Clear</button>
+        <button id="downloadCsvBtn" class="btn" type="button" disabled>Download CSV</button>
+        <button id="copyBtn" class="btn" type="button" disabled>Copy Suggested Codes</button>
+        <span id="statusToast" class="toast" aria-live="polite"></span>
+      </div>
+
+      <div id="exportBar" class="export-bar">
+        <div class="option-group">
+          <label for="delimiterSelect">CSV delimiter:</label>
+          <select id="delimiterSelect">
+            <option value=",">Comma (,) &mdash; Shopify / US</option>
+            <option value=";">Semicolon (;) &mdash; EU / NL Excel</option>
+          </select>
+        </div>
+
+        <div class="option-group">
+          <label for="excelModeSelect">Leading zeros:</label>
+          <select id="excelModeSelect">
+            <option value="excel">Excel-safe text (="0...")</option>
+            <option value="plain">Plain digits (for Shopify import)</option>
+          </select>
+        </div>
+
+        <div class="option-group" id="csvFixModeWrap" hidden>
+          <label for="csvFixModeSelect">Original barcode column:</label>
+          <select id="csvFixModeSelect">
+            <option value="keep">Keep unchanged (put fixes in Suggested_Barcode)</option>
+            <option value="zeros">Apply verified leading zeros only</option>
+            <option value="all">Apply all suggestions (review check digits first)</option>
+          </select>
+        </div>
+
+        <p id="exportHint" class="export-hint"></p>
+      </div>
+    </section>
+
+    <section id="resultsSection" hidden>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-value" id="statTotal">0</div>
+          <div class="stat-label">Barcodes Checked</div>
+          <div class="stat-sub" id="statEmptyNote"></div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="statValid">0</div>
+          <div class="stat-label">Valid</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="statBadCheck">0</div>
+          <div class="stat-label">Wrong Check Digit</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="statLeadingZero">0</div>
+          <div class="stat-label">Missing Leading 0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="statDuplicates">0</div>
+          <div class="stat-label">Duplicates</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <div class="filters" id="filterBar">
+            <button class="filter-btn active" data-filter="all" type="button">All</button>
+            <button class="filter-btn" data-filter="issues" type="button">Issues Only</button>
+            <button class="filter-btn" data-filter="check" type="button">Wrong Check Digit</button>
+            <button class="filter-btn" data-filter="zero" type="button">Missing Leading 0</button>
+            <button class="filter-btn" data-filter="duplicate" type="button">Duplicates</button>
+            <button class="filter-btn" data-filter="valid" type="button">Valid Only</button>
+            <button class="filter-btn" data-filter="empty" type="button" id="emptyFilterBtn" hidden>Empty</button>
+          </div>
+          <span id="shownCount" style="font-size:0.84rem;color:var(--text-muted);"></span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Original</th>
+                <th>Format</th>
+                <th>Status</th>
+                <th>Check Digit</th>
+                <th>Suggested Barcode</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody"></tbody>
+          </table>
+        </div>
+        <div id="emptyFilter" class="empty-state" hidden>No rows match this filter.</div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Need a full catalog check for your Shopify store? <a href="https://ixhysp-b1.myshopify.com/products/shopify-product-check" target="_blank" rel="noopener noreferrer">NovaBuild Studio Product Check (€79)</a></span>
+      <span>More free store tools: <a href="../">All Free Tools (novabuild-tools)</a></span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const FORMAT_BY_LENGTH = {
+        8: 'EAN-8',
+        12: 'UPC-A',
+        13: 'EAN-13',
+        14: 'GTIN-14'
+      };
+
+      const SAMPLE_CODES = [
+        '96385074',
+        "'036000291452",
+        '6291041500213',
+        '10012345678902',
+        '5901234123450',
+        '36000291452'
+      ];
+
+      const els = {
+        themeToggle: document.getElementById('themeToggle'),
+        barcodeInput: document.getElementById('barcodeInput'),
+        dropzone: document.getElementById('dropzone'),
+        fileInput: document.getElementById('fileInput'),
+        csvBar: document.getElementById('csvBar'),
+        csvFileName: document.getElementById('csvFileName'),
+        columnSelect: document.getElementById('columnSelect'),
+        clearCsvBtn: document.getElementById('clearCsvBtn'),
+        checkBtn: document.getElementById('checkBtn'),
+        sampleBtn: document.getElementById('sampleBtn'),
+        clearBtn: document.getElementById('clearBtn'),
+        downloadCsvBtn: document.getElementById('downloadCsvBtn'),
+        copyBtn: document.getElementById('copyBtn'),
+        statusToast: document.getElementById('statusToast'),
+        exportBar: document.getElementById('exportBar'),
+        delimiterSelect: document.getElementById('delimiterSelect'),
+        excelModeSelect: document.getElementById('excelModeSelect'),
+        csvFixModeWrap: document.getElementById('csvFixModeWrap'),
+        csvFixModeSelect: document.getElementById('csvFixModeSelect'),
+        exportHint: document.getElementById('exportHint'),
+        resultsSection: document.getElementById('resultsSection'),
+        statTotal: document.getElementById('statTotal'),
+        statEmptyNote: document.getElementById('statEmptyNote'),
+        statValid: document.getElementById('statValid'),
+        statBadCheck: document.getElementById('statBadCheck'),
+        statLeadingZero: document.getElementById('statLeadingZero'),
+        statDuplicates: document.getElementById('statDuplicates'),
+        filterBar: document.getElementById('filterBar'),
+        emptyFilterBtn: document.getElementById('emptyFilterBtn'),
+        shownCount: document.getElementById('shownCount'),
+        resultsBody: document.getElementById('resultsBody'),
+        emptyFilter: document.getElementById('emptyFilter')
+      };
+
+      let csvState = null; // { fileName, delimiter, headers, rows, colIndex }
+      let lastResults = [];
+      let activeFilter = 'all';
+
+      // --- Theme handling ---
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        els.themeToggle.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+        try {
+          localStorage.setItem('nb-barcode-theme', theme);
+        } catch (e) {}
+      }
+
+      function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem('nb-barcode-theme');
+        } catch (e) {}
+        if (saved === 'dark' || saved === 'light') {
+          applyTheme(saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          applyTheme('dark');
+        } else {
+          applyTheme('light');
+        }
+      }
+
+      els.themeToggle.addEventListener('click', function () {
+        const current = document.documentElement.getAttribute('data-theme');
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+
+      // --- GS1 Modulo-10 Check Digit ---
+      function computeCheckDigit(payload) {
+        let sum = 0;
+        let weight = 3;
+        for (let i = payload.length - 1; i >= 0; i--) {
+          sum += (payload.charCodeAt(i) - 48) * weight;
+          weight = weight === 3 ? 1 : 3;
+        }
+        return (10 - (sum % 10)) % 10;
+      }
+
+      function isValidGtin(code) {
+        if (!FORMAT_BY_LENGTH[code.length]) return false;
+        const expected = computeCheckDigit(code.slice(0, -1));
+        return expected === (code.charCodeAt(code.length - 1) - 48);
+      }
+
+      function analyzeBarcode(rawValue, rowNumber) {
+        const raw = String(rawValue == null ? '' : rawValue).trim();
+
+        const result = {
+          row: rowNumber,
+          original: raw,
+          format: '-',
+          empty: false,
+          valid: false,
+          wrongCheck: false,
+          missingZero: false,
+          verifiedZeroFix: false,
+          invalidFormat: false,
+          duplicate: false,
+          duplicateCount: 1,
+          givenCheck: '-',
+          expectedCheck: '-',
+          suggested: '',
+          notes: []
+        };
+
+        // Empty cells (e.g. extra image rows in Shopify exports) are neutral, not errors
+        if (!raw) {
+          result.empty = true;
+          result.notes.push('Empty cell (skipped)');
+          return result;
+        }
+
+        let working = raw;
+        let hadApostrophe = false;
+        let hadExcelFormula = false;
+
+        // Strip leading Shopify/Excel text apostrophe (e.g. '036000291452)
+        if (/^['’]/.test(working)) {
+          working = working.replace(/^['’]+/, '').trim();
+          hadApostrophe = true;
+        }
+
+        // Unwrap Excel-safe formula text if re-checking an exported file (e.g. ="036000291452")
+        const excelMatch = working.match(/^="\s*([^"]+)\s*"$/);
+        if (excelMatch) {
+          working = excelMatch[1].trim();
+          hadExcelFormula = true;
+        }
+
+        const cleaned = working.replace(/[\s-]+/g, '');
+
+        if (!cleaned) {
+          result.empty = true;
+          result.notes.push('Empty cell (skipped)');
+          return result;
+        }
+
+        if (/^\d+[.,]\d+e[+-]?\d+$/i.test(cleaned)) {
+          result.invalidFormat = true;
+          result.notes.push('Scientific notation from Excel (precision lost — re-export as text)');
+          return result;
+        }
+
+        if (!/^\d+$/.test(cleaned)) {
+          result.invalidFormat = true;
+          result.notes.push('Contains non-numeric characters');
+          return result;
+        }
+
+        const len = cleaned.length;
+
+        // Standard GTIN length (8, 12, 13, 14)
+        if (FORMAT_BY_LENGTH[len]) {
+          const payload = cleaned.slice(0, -1);
+          const given = Number(cleaned.slice(-1));
+          const expected = computeCheckDigit(payload);
+          result.format = FORMAT_BY_LENGTH[len];
+          result.givenCheck = String(given);
+          result.expectedCheck = String(expected);
+
+          if (given === expected) {
+            result.valid = true;
+            result.suggested = cleaned;
+            result.notes.push('Valid ' + result.format);
+          } else {
+            result.wrongCheck = true;
+            result.suggested = payload + String(expected);
+            result.notes.push('Wrong check digit (got ' + given + ', expected ' + expected + ' — check for typos before replacing)');
+          }
+
+          if (hadApostrophe) result.notes.push('Stripped leading Shopify apostrophe');
+          if (hadExcelFormula) result.notes.push('Unwrapped Excel text formula');
+          return result;
+        }
+
+        // Check for missing leading zeros stripped by Excel (verified against check digit)
+        const candidateTargets = [];
+        if (len === 6 || len === 7) candidateTargets.push(8);
+        if (len >= 9 && len <= 11) candidateTargets.push(12, 13, 14);
+
+        for (let i = 0; i < candidateTargets.length; i++) {
+          const targetLen = candidateTargets[i];
+          const padded = cleaned.padStart(targetLen, '0');
+          if (isValidGtin(padded)) {
+            const zerosAdded = targetLen - len;
+            const cd = padded.slice(-1);
+            result.format = FORMAT_BY_LENGTH[targetLen];
+            result.missingZero = true;
+            result.verifiedZeroFix = true;
+            result.givenCheck = cd;
+            result.expectedCheck = cd;
+            result.suggested = padded;
+            result.notes.push(
+              'Missing ' + zerosAdded + ' leading zero' + (zerosAdded > 1 ? 's' : '') + ' (Excel stripped; check digit verified)'
+            );
+            if (hadApostrophe) result.notes.push('Stripped leading Shopify apostrophe');
+            return result;
+          }
+        }
+
+        // 7 or 11 digits where padding 1 zero still fails the check digit: flag both, do not treat as verified
+        if (len === 7 || len === 11) {
+          const targetLen = len + 1;
+          const padded = cleaned.padStart(targetLen, '0');
+          const payload = padded.slice(0, -1);
+          const given = Number(padded.slice(-1));
+          const expected = computeCheckDigit(payload);
+          result.format = FORMAT_BY_LENGTH[targetLen];
+          result.missingZero = true;
+          result.verifiedZeroFix = false;
+          result.wrongCheck = true;
+          result.givenCheck = String(given);
+          result.expectedCheck = String(expected);
+          result.suggested = payload + String(expected);
+          result.notes.push(
+            'Possible missing leading zero & wrong check digit (got ' + given + ', expected ' + expected + ' — verify manually)'
+          );
+          if (hadApostrophe) result.notes.push('Stripped leading Shopify apostrophe');
+          return result;
+        }
+
+        result.invalidFormat = true;
+        result.notes.push('Unsupported length (' + len + ' digits; expected 8, 12, 13, or 14)');
+        return result;
+      }
+
+      function markDuplicates(results) {
+        const counts = Object.create(null);
+        for (let i = 0; i < results.length; i++) {
+          const r = results[i];
+          if (r.empty) continue;
+          const key = r.suggested || r.original;
+          if (!key) continue;
+          counts[key] = (counts[key] || 0) + 1;
+        }
+        for (let i = 0; i < results.length; i++) {
+          const r = results[i];
+          if (r.empty) continue;
+          const key = r.suggested || r.original;
+          if (key && counts[key] > 1) {
+            r.duplicate = true;
+            r.duplicateCount = counts[key];
+            r.notes.push('Appears ' + counts[key] + ' times in list');
+          }
+        }
+      }
+
+      // --- CSV Parser & Safe Generator ---
+      function detectDelimiter(text) {
+        const firstLine = (text.split(/\r?\n/)[0] || '');
+        const commas = (firstLine.match(/,/g) || []).length;
+        const semis = (firstLine.match(/;/g) || []).length;
+        const tabs = (firstLine.match(/\t/g) || []).length;
+        if (tabs > commas && tabs > semis) return '\t';
+        if (semis > commas) return ';';
+        return ',';
+      }
+
+      function parseCsv(text, delimiter) {
+        const rows = [];
+        let row = [];
+        let field = '';
+        let inQuotes = false;
+
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          const next = text[i + 1];
+
+          if (inQuotes) {
+            if (ch === '"' && next === '"') {
+              field += '"';
+              i++;
+            } else if (ch === '"') {
+              inQuotes = false;
+            } else {
+              field += ch;
+            }
+          } else {
+            if (ch === '"') {
+              inQuotes = true;
+            } else if (ch === delimiter) {
+              row.push(field);
+              field = '';
+            } else if (ch === '\r' && next === '\n') {
+              row.push(field);
+              rows.push(row);
+              row = [];
+              field = '';
+              i++;
+            } else if (ch === '\n' || ch === '\r') {
+              row.push(field);
+              rows.push(row);
+              row = [];
+              field = '';
+            } else {
+              field += ch;
+            }
+          }
+        }
+
+        if (field.length > 0 || row.length > 0) {
+          row.push(field);
+          rows.push(row);
+        }
+
+        while (rows.length > 0 && rows[rows.length - 1].every(function (c) { return c.trim() === ''; })) {
+          rows.pop();
+        }
+        return rows;
+      }
+
+      function guessBarcodeColumn(headers) {
+        const patterns = [
+          /variant\s*barcode/i,
+          /barcode/i,
+          /gtin/i,
+          /\bean\b/i,
+          /\bupc\b/i,
+          /isbn/i
+        ];
+        for (let p = 0; p < patterns.length; p++) {
+          for (let i = 0; i < headers.length; i++) {
+            if (patterns[p].test(headers[i])) return i;
+          }
+        }
+        return 0;
+      }
+
+      function escapeCsvRaw(str, delimiter) {
+        if (
+          str.indexOf('"') !== -1 ||
+          str.indexOf(delimiter) !== -1 ||
+          str.indexOf('\n') !== -1 ||
+          str.indexOf('\r') !== -1
+        ) {
+          return '"' + str.replace(/"/g, '""') + '"';
+        }
+        return str;
+      }
+
+      // Prevents CSV formula injection (=, +, -, @, tab, CR) on untrusted cells,
+      // while allowing strict digit-only Excel-safe wrappers (="036000291452") when chosen.
+      function formatCsvCell(value, delimiter, excelSafeBarcode) {
+        let str = String(value == null ? '' : value);
+
+        if (excelSafeBarcode && /^\d+$/.test(str) && (str.charAt(0) === '0' || str.length >= 12)) {
+          str = '="' + str + '"';
+          return escapeCsvRaw(str, delimiter);
+        }
+
+        if (/^[=+\-@\t\r]/.test(str) || /^\s+[=+\-@]/.test(str)) {
+          str = "'" + str;
+        }
+
+        return escapeCsvRaw(str, delimiter);
+      }
+
+      function parsePastedCodes(text) {
+        return text
+          .split(/[\r\n,;\t]+/)
+          .map(function (s) { return s.trim(); })
+          .filter(function (s) { return s.length > 0; });
+      }
+
+      function updateExportHint() {
+        const excelMode = els.excelModeSelect.value;
+        const delim = els.delimiterSelect.value === ';' ? 'semicolon (;)' : 'comma (,)';
+        const parts = [];
+
+        if (excelMode === 'excel') {
+          parts.push('Codes starting with 0 or 12+ digits are written as ="036000291452" so Excel keeps leading zeros and avoids scientific notation.');
+        } else {
+          parts.push('Warning: plain-digit CSVs are ready for direct Shopify import, but double-clicking and re-saving in Excel will strip leading zeros again (use Excel Data -> From Text/CSV instead).');
+        }
+
+        if (csvState) {
+          const fixMode = els.csvFixModeSelect.value;
+          if (fixMode === 'keep') {
+            parts.push('Your original barcode column stays untouched; suggestions are added in Suggested_Barcode.');
+          } else if (fixMode === 'zeros') {
+            parts.push('Only verified leading-zero fixes are written to the barcode column; wrong check digits stay untouched.');
+          } else {
+            parts.push('Caution: all suggested barcodes (including recalculated check digits) will overwrite the barcode column.');
+          }
+        }
+
+        parts.push('Export uses ' + delim + ' delimiter and neutralizes unsafe leading = + - @ cells.');
+        els.exportHint.textContent = parts.join(' ');
+      }
+
+      // --- Run Check & Render ---
+      function runCheck() {
+        let items = [];
+        if (csvState) {
+          const col = csvState.colIndex;
+          for (let i = 0; i < csvState.rows.length; i++) {
+            const val = csvState.rows[i][col] || '';
+            items.push({ value: val, row: i + 2 });
+          }
+        } else {
+          const list = parsePastedCodes(els.barcodeInput.value);
+          for (let i = 0; i < list.length; i++) {
+            items.push({ value: list[i], row: i + 1 });
+          }
+        }
+
+        if (items.length === 0) {
+          lastResults = [];
+          els.resultsSection.hidden = true;
+          els.exportBar.classList.remove('visible');
+          els.downloadCsvBtn.disabled = true;
+          els.copyBtn.disabled = true;
+          showToast('Paste barcodes or load a CSV file first.');
+          return;
+        }
+
+        const results = items.map(function (item) {
+          return analyzeBarcode(item.value, item.row);
+        });
+        markDuplicates(results);
+        lastResults = results;
+
+        updateStats(results);
+        renderTable();
+        els.resultsSection.hidden = false;
+        els.csvFixModeWrap.hidden = !csvState;
+        els.exportBar.classList.add('visible');
+        updateExportHint();
+        els.downloadCsvBtn.disabled = false;
+        els.copyBtn.disabled = false;
+
+        const nonEmpty = results.filter(function (r) { return !r.empty; }).length;
+        showToast('Checked ' + nonEmpty + ' barcode' + (nonEmpty === 1 ? '' : 's') + '.');
+      }
+
+      function updateStats(results) {
+        let nonEmpty = 0;
+        let emptyCount = 0;
+        let valid = 0;
+        let badCheck = 0;
+        let missingZero = 0;
+        let duplicates = 0;
+
+        for (let i = 0; i < results.length; i++) {
+          const r = results[i];
+          if (r.empty) {
+            emptyCount++;
+            continue;
+          }
+          nonEmpty++;
+          if (r.valid && !r.duplicate) valid++;
+          if (r.wrongCheck) badCheck++;
+          if (r.missingZero) missingZero++;
+          if (r.duplicate) duplicates++;
+        }
+
+        els.statTotal.textContent = String(nonEmpty);
+        els.statEmptyNote.textContent = emptyCount > 0 ? ('+ ' + emptyCount + ' empty skipped') : '';
+        els.statValid.textContent = String(valid);
+        els.statBadCheck.textContent = String(badCheck);
+        els.statLeadingZero.textContent = String(missingZero);
+        els.statDuplicates.textContent = String(duplicates);
+        els.emptyFilterBtn.hidden = emptyCount === 0;
+      }
+
+      function matchesFilter(r, filter) {
+        if (filter === 'all') return true;
+        if (filter === 'empty') return r.empty;
+        if (r.empty) return false;
+        if (filter === 'valid') return r.valid && !r.duplicate;
+        if (filter === 'issues') return !r.valid || r.duplicate;
+        if (filter === 'check') return r.wrongCheck;
+        if (filter === 'zero') return r.missingZero;
+        if (filter === 'duplicate') return r.duplicate;
+        return true;
+      }
+
+      function makeBadge(text, cls) {
+        const span = document.createElement('span');
+        span.className = 'badge ' + cls;
+        span.textContent = text;
+        return span;
+      }
+
+      function renderTable() {
+        const filtered = lastResults.filter(function (r) {
+          return matchesFilter(r, activeFilter);
+        });
+
+        els.shownCount.textContent = 'Showing ' + filtered.length + ' of ' + lastResults.length + ' rows';
+        els.resultsBody.textContent = '';
+
+        if (filtered.length === 0) {
+          els.emptyFilter.hidden = false;
+          return;
+        }
+        els.emptyFilter.hidden = true;
+
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < filtered.length; i++) {
+          const r = filtered[i];
+          const tr = document.createElement('tr');
+          if (r.empty) tr.className = 'row-empty';
+
+          const tdRow = document.createElement('td');
+          tdRow.setAttribute('data-label', '#');
+          tdRow.textContent = String(r.row);
+
+          const tdOrig = document.createElement('td');
+          tdOrig.setAttribute('data-label', 'Original');
+          tdOrig.className = 'mono';
+          tdOrig.textContent = r.empty ? '(empty)' : r.original;
+
+          const tdFmt = document.createElement('td');
+          tdFmt.setAttribute('data-label', 'Format');
+          tdFmt.textContent = r.format;
+
+          const tdStatus = document.createElement('td');
+          tdStatus.setAttribute('data-label', 'Status');
+          if (r.empty) {
+            tdStatus.appendChild(makeBadge('Empty', 'badge-muted'));
+          } else if (r.valid && !r.duplicate) {
+            tdStatus.appendChild(makeBadge('Valid', 'badge-ok'));
+          } else {
+            if (r.valid) tdStatus.appendChild(makeBadge('Valid', 'badge-ok'));
+            if (r.missingZero) tdStatus.appendChild(makeBadge('Missing 0', 'badge-warn'));
+            if (r.wrongCheck) tdStatus.appendChild(makeBadge('Wrong Check', 'badge-err'));
+            if (r.invalidFormat) tdStatus.appendChild(makeBadge('Invalid', 'badge-err'));
+            if (r.duplicate) tdStatus.appendChild(makeBadge('Duplicate', 'badge-dup'));
+          }
+
+          const tdCheck = document.createElement('td');
+          tdCheck.setAttribute('data-label', 'Check Digit');
+          tdCheck.className = 'mono';
+          if (r.empty || r.invalidFormat) {
+            tdCheck.textContent = '-';
+          } else if (r.wrongCheck) {
+            tdCheck.textContent = r.givenCheck + ' -> ' + r.expectedCheck;
+          } else {
+            tdCheck.textContent = r.expectedCheck + ' (OK)';
+          }
+
+          const tdSuggested = document.createElement('td');
+          tdSuggested.setAttribute('data-label', 'Suggested Barcode');
+          tdSuggested.className = 'mono';
+          tdSuggested.textContent = (r.empty || r.invalidFormat) ? '-' : r.suggested;
+
+          const tdNotes = document.createElement('td');
+          tdNotes.setAttribute('data-label', 'Notes');
+          tdNotes.textContent = r.notes.join('; ');
+
+          tr.appendChild(tdRow);
+          tr.appendChild(tdOrig);
+          tr.appendChild(tdFmt);
+          tr.appendChild(tdStatus);
+          tr.appendChild(tdCheck);
+          tr.appendChild(tdSuggested);
+          tr.appendChild(tdNotes);
+          frag.appendChild(tr);
+        }
+
+        els.resultsBody.appendChild(frag);
+      }
+
+      // --- CSV File Loading ---
+      function handleFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const text = String(e.target.result || '').replace(/^\uFEFF/, '');
+          const delimiter = detectDelimiter(text);
+          const parsed = parseCsv(text, delimiter);
+          if (parsed.length < 2) {
+            showToast('CSV needs a header row and at least one data row.');
+            return;
+          }
+
+          const headers = parsed[0];
+          const rows = parsed.slice(1);
+          const guessedCol = guessBarcodeColumn(headers);
+
+          csvState = {
+            fileName: file.name,
+            delimiter: delimiter,
+            headers: headers,
+            rows: rows,
+            colIndex: guessedCol
+          };
+
+          if (delimiter === ';' || delimiter === ',') {
+            els.delimiterSelect.value = delimiter;
+          }
+
+          els.csvFileName.textContent = file.name + ' (' + rows.length + ' rows)';
+          els.columnSelect.textContent = '';
+          headers.forEach(function (h, idx) {
+            const opt = document.createElement('option');
+            opt.value = String(idx);
+            opt.textContent = h.trim() || ('Column ' + (idx + 1));
+            if (idx === guessedCol) opt.selected = true;
+            els.columnSelect.appendChild(opt);
+          });
+
+          els.csvBar.classList.add('visible');
+          runCheck();
+        };
+        reader.readAsText(file);
+      }
+
+      function exitCsvMode() {
+        csvState = null;
+        els.fileInput.value = '';
+        els.csvBar.classList.remove('visible');
+        els.csvFixModeWrap.hidden = true;
+        updateExportHint();
+      }
+
+      // --- Export & Copy ---
+      function statusSummary(r) {
+        if (r.empty) return 'Empty';
+        const parts = [];
+        if (r.valid) parts.push('Valid');
+        if (r.missingZero) parts.push('Missing Leading Zero');
+        if (r.wrongCheck) parts.push('Wrong Check Digit');
+        if (r.invalidFormat) parts.push('Invalid');
+        if (r.duplicate) parts.push('Duplicate');
+        return parts.join(' | ');
+      }
+
+      function downloadCsv() {
+        if (!lastResults.length) return;
+        const delim = els.delimiterSelect.value;
+        const excelSafe = els.excelModeSelect.value === 'excel';
+        const fixMode = els.csvFixModeSelect.value;
+        const lines = [];
+
+        if (csvState) {
+          const outHeaders = csvState.headers.concat([
+            'Suggested_Barcode',
+            'Barcode_Check_Status',
+            'Barcode_Check_Notes'
+          ]);
+          lines.push(outHeaders.map(function (c) { return formatCsvCell(c, delim, false); }).join(delim));
+
+          for (let i = 0; i < csvState.rows.length; i++) {
+            const rowCopy = csvState.rows[i].slice();
+            while (rowCopy.length < csvState.headers.length) rowCopy.push('');
+            const r = lastResults[i];
+            let barcodeWrittenAsSuggested = false;
+
+            if (r && !r.empty && !r.invalidFormat) {
+              if (fixMode === 'zeros' && r.missingZero && r.verifiedZeroFix && !r.wrongCheck) {
+                rowCopy[csvState.colIndex] = r.suggested;
+                barcodeWrittenAsSuggested = true;
+              } else if (fixMode === 'all') {
+                rowCopy[csvState.colIndex] = r.suggested;
+                barcodeWrittenAsSuggested = true;
+              }
+            }
+
+            const formattedRow = rowCopy.map(function (cell, colIdx) {
+              const useExcelBarcode = excelSafe && colIdx === csvState.colIndex && barcodeWrittenAsSuggested;
+              return formatCsvCell(cell, delim, useExcelBarcode);
+            });
+
+            const suggestedVal = (r && !r.empty && !r.invalidFormat) ? r.suggested : '';
+            formattedRow.push(formatCsvCell(suggestedVal, delim, excelSafe));
+            formattedRow.push(formatCsvCell(r ? statusSummary(r) : '', delim, false));
+            formattedRow.push(formatCsvCell(r ? r.notes.join('; ') : '', delim, false));
+            lines.push(formattedRow.join(delim));
+          }
+        } else {
+          const headers = [
+            'Row',
+            'Original',
+            'Format',
+            'Status',
+            'Expected_Check_Digit',
+            'Suggested_Barcode',
+            'Duplicate',
+            'Notes'
+          ];
+          lines.push(headers.join(delim));
+
+          for (let i = 0; i < lastResults.length; i++) {
+            const r = lastResults[i];
+            const suggestedVal = (r.empty || r.invalidFormat) ? '' : r.suggested;
+            const cells = [
+              formatCsvCell(r.row, delim, false),
+              formatCsvCell(r.original, delim, false),
+              formatCsvCell(r.format, delim, false),
+              formatCsvCell(statusSummary(r), delim, false),
+              formatCsvCell((r.empty || r.invalidFormat) ? '' : r.expectedCheck, delim, false),
+              formatCsvCell(suggestedVal, delim, excelSafe),
+              formatCsvCell(r.duplicate ? 'Yes' : 'No', delim, false),
+              formatCsvCell(r.notes.join('; '), delim, false)
+            ];
+            lines.push(cells.join(delim));
+          }
+        }
+
+        const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = csvState
+          ? csvState.fileName.replace(/\.csv$/i, '') + '-checked.csv'
+          : 'barcodes-checked.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('CSV downloaded.');
+      }
+
+      function copySuggestedCodes() {
+        if (!lastResults.length) return;
+        const text = lastResults
+          .filter(function (r) { return !r.empty; })
+          .map(function (r) { return r.invalidFormat ? r.original : r.suggested; })
+          .join('\n');
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('Suggested barcodes copied to clipboard.');
+          }, function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Suggested barcodes copied to clipboard.');
+        } catch (e) {
+          showToast('Could not copy automatically.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        els.statusToast.textContent = msg;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          els.statusToast.textContent = '';
+        }, 3500);
+      }
+
+      // --- Event Listeners ---
+      els.checkBtn.addEventListener('click', runCheck);
+
+      els.sampleBtn.addEventListener('click', function () {
+        exitCsvMode();
+        els.barcodeInput.value = SAMPLE_CODES.join('\n');
+        runCheck();
+      });
+
+      els.clearBtn.addEventListener('click', function () {
+        exitCsvMode();
+        els.barcodeInput.value = '';
+        lastResults = [];
+        els.resultsSection.hidden = true;
+        els.exportBar.classList.remove('visible');
+        els.downloadCsvBtn.disabled = true;
+        els.copyBtn.disabled = true;
+        showToast('Cleared.');
+      });
+
+      els.clearCsvBtn.addEventListener('click', function () {
+        exitCsvMode();
+        showToast('Switched back to paste mode.');
+      });
+
+      els.columnSelect.addEventListener('change', function () {
+        if (!csvState) return;
+        csvState.colIndex = Number(els.columnSelect.value);
+        runCheck();
+      });
+
+      els.delimiterSelect.addEventListener('change', updateExportHint);
+      els.excelModeSelect.addEventListener('change', updateExportHint);
+      els.csvFixModeSelect.addEventListener('change', updateExportHint);
+
+      els.downloadCsvBtn.addEventListener('click', downloadCsv);
+      els.copyBtn.addEventListener('click', copySuggestedCodes);
+
+      els.dropzone.addEventListener('click', function () {
+        els.fileInput.click();
+      });
+
+      els.dropzone.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          els.fileInput.click();
+        }
+      });
+
+      els.fileInput.addEventListener('change', function () {
+        if (els.fileInput.files && els.fileInput.files[0]) {
+          handleFile(els.fileInput.files[0]);
+        }
+      });
+
+      ['dragenter', 'dragover'].forEach(function (ev) {
+        els.dropzone.addEventListener(ev, function (e) {
+          e.preventDefault();
+          els.dropzone.classList.add('dragover');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach(function (ev) {
+        els.dropzone.addEventListener(ev, function (e) {
+          e.preventDefault();
+          els.dropzone.classList.remove('dragover');
+        });
+      });
+
+      els.dropzone.addEventListener('drop', function (e) {
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      els.filterBar.addEventListener('click', function (e) {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        activeFilter = btn.getAttribute('data-filter');
+        const allBtns = els.filterBar.querySelectorAll('.filter-btn');
+        for (let i = 0; i < allBtns.length; i++) {
+          allBtns[i].classList.toggle('active', allBtns[i] === btn);
+        }
+        renderTable();
+      });
+
+      initTheme();
+      updateExportHint();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fix Shopify Duplicate &amp; Blank SKU Errors (CSV Guide)</title>
+  <meta name="description" content="Seeing SKU can't be blank or a duplicate SKU warning in Shopify? Learn why it happens, what breaks, and how to fix your product CSV step by step.">
+  <meta property="og:title" content="Fix Shopify Duplicate &amp; Blank SKU Errors (CSV Guide)">
+  <meta property="og:description" content="Learn what Shopify duplicate SKU warnings and SKU can't be blank errors mean, what breaks in inventory and fulfillment, and how to clean your CSV safely.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jimenemy.github.io/novabuild-tools/shopify-sku-errors/">
+  <link rel="canonical" href="https://jimenemy.github.io/novabuild-tools/shopify-sku-errors/">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Fix Shopify Duplicate and Blank SKU Errors in Your Product CSV",
+    "description": "Seeing SKU can't be blank or a duplicate SKU warning in Shopify? Learn why it happens, what breaks, and how to fix your product CSV step by step.",
+    "url": "https://jimenemy.github.io/novabuild-tools/shopify-sku-errors/",
+    "mainEntityOfPage": "https://jimenemy.github.io/novabuild-tools/shopify-sku-errors/",
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "author": {
+      "@type": "Organization",
+      "name": "NovaBuild Studio",
+      "url": "https://jimenemy.github.io/novabuild-tools/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "NovaBuild Studio",
+      "url": "https://jimenemy.github.io/novabuild-tools/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../" style="text-decoration:none;color:inherit">
+        <span class="brand-mark" aria-hidden="true">NB</span>
+        <div>
+          <strong>NovaBuild Tools</strong>
+          <span class="sub">100% Private In-Browser E-Commerce &amp; EU Compliance Utilities</span>
+        </div>
+      </a>
+      <div class="top-cta">
+        <a class="btn btn-gold" href="https://ixhysp-b1.myshopify.com/products/shopify-product-check" target="_blank" rel="noopener noreferrer">Full Shopify CSV Fix — €79</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>How to Fix Shopify Duplicate and Blank SKU Errors in Your Product CSV</h1>
+      <p class="lead">If Shopify shows <strong>"SKU can't be blank"</strong> (often <em>"There is 1 error with this product: SKU can't be blank"</em>) when you save a product—or displays a duplicate SKU warning inside a variant's <strong>Inventory</strong> section—your catalog has a SKU issue worth cleaning up before it disrupts inventory sync or fulfillment.</p>
+      <nav class="tabs" aria-label="NovaBuild Free Shopify Tools">
+        <a class="tab" href="../">All Free Tools</a>
+        <a class="tab" href="../shopify-csv-fixer/">Shopify CSV Fixer</a>
+        <a class="tab" href="../barcode-checker/">Barcode &amp; GTIN Checker</a>
+        <a class="tab" href="../shopify-csv-image-errors/">Image Src Guide</a>
+        <a class="tab active" href="./">Duplicate &amp; Blank SKU Guide</a>
+      </nav>
+    </section>
+
+    <article class="panel active">
+      <p>This guide explains what each Shopify message means, what breaks when SKUs collide or stay empty, and how to clean your product CSV safely.</p>
+
+      <h2>What Shopify's SKU Messages Mean</h2>
+      <p>A SKU (Stock Keeping Unit) is the internal code that uniquely identifies one product variant, such as a black mug versus a white mug.</p>
+      <ul>
+        <li><strong>Duplicate SKU warning (Inventory section):</strong> When editing a variant on desktop, Shopify warns you if another variant already uses that SKU. The warning is informational—you can still save—and it does not trigger when two SKUs differ only in capitalization (<code>MUG-01</code> vs <code>mug-01</code>).</li>
+        <li><strong>"SKU can't be blank" (product form):</strong> Shopify itself does not require a SKU for manual fulfillment. This blocking error is triggered by a connected third-party app or a fulfillment requirement—such as a custom fulfillment service or Shopify Fulfillment Network—that expects every variant to carry a SKU.</li>
+        <li><strong>CSV imports:</strong> Standard Shopify product CSV imports allow blank or duplicated <code>SKU</code> values (<code>Variant SKU</code> in older exports). However, per Shopify's CSV documentation, <code>SKU</code> cannot be blank when <code>Fulfillment service</code> (<code>Variant Fulfillment Service</code>) is set to a custom fulfillment service handle instead of <code>manual</code>.</li>
+      </ul>
+
+      <h2>Why SKU Errors Build Up</h2>
+      <ul>
+        <li><strong>Duplicating products in Admin:</strong> Clicking <strong>Duplicate</strong> copies the existing SKU onto the new product.</li>
+        <li><strong>Reusing one parent code across sizes or colors:</strong> Giving every variant row the same SKU instead of distinct variant codes.</li>
+        <li><strong>Archived or draft products:</strong> Old products often still hold SKUs you think are free.</li>
+        <li><strong>Spreadsheet traps:</strong> Trailing spaces (<code>"MUG-01 "</code>), mixed letter case, or Excel stripping leading zeros (<code>00145</code> turning into <code>145</code>).</li>
+      </ul>
+
+      <h2>What Breaks When SKUs Are Duplicated or Blank</h2>
+      <ul>
+        <li><strong>Inventory sync updates the wrong item:</strong> ERP tools, multi-location sync apps, and stock feeds match stock counts by SKU, causing overselling when two variants share one code.</li>
+        <li><strong>Fulfillment and 3PL apps stall or mis-ship:</strong> Warehouses, shipping tools, custom fulfillment services, and Shopify Fulfillment Network rely on unique SKUs to pick and pack the right variant.</li>
+        <li><strong>Shopping feed alignment issues:</strong> Shopify's native <strong>Google &amp; YouTube</strong> channel constructs feed IDs as <code>shopify_{country}_{product-id}_{variant-id}</code> and reads GTINs from the <strong>Barcode</strong> field rather than the SKU. Still, third-party Google Shopping feed apps, supplemental feeds, and ad tools frequently map products or MPNs by SKU—so duplicate or blank SKUs can cause mapping conflicts or feed rejections depending on your setup.</li>
+      </ul>
+
+      <h2>Step-by-Step: Fix Duplicate and Blank SKUs Safely</h2>
+      <p>Current Shopify exports use <code>URL handle</code>, <code>SKU</code>, <code>Price</code>, <code>Fulfillment service</code>, and <code>Inventory quantity</code> (older exports use <code>Handle</code>, <code>Variant SKU</code>, <code>Variant Price</code>, <code>Variant Fulfillment Service</code>, and <code>Variant Inventory Qty</code>).</p>
+      <ol>
+        <li><strong>Export your full catalog:</strong> Go to <strong>Products &gt; Export</strong>, choose <strong>All products</strong>, and export as CSV so archived and draft items are included.</li>
+        <li><strong>Open safely without breaking formats:</strong> Open in Google Sheets, or in Excel via <strong>Data &gt; From Text/CSV</strong> with the <code>SKU</code> column formatted as <strong>Text</strong>. Never sort rows—sorting breaks Shopify's multi-row variant and image grouping.</li>
+        <li><strong>Spot duplicates:</strong> Highlight duplicates in the <code>SKU</code> column or add a temporary formula column <code>=COUNTIF(N:N, N2)&gt;1</code> (adjust <code>N</code> to your <code>SKU</code> column). <code>COUNTIF</code> is case-insensitive, catching <code>MUG-01</code> vs <code>mug-01</code>.</li>
+        <li><strong>Fill blank variant SKUs:</strong> Filter <code>SKU</code> for <strong>(Blanks)</strong> and assign unique codes to real variant rows (leave extra image-only rows blank). To fix a single product directly in Shopify Admin, open the product page, click <strong>Edit variants</strong>, and select <strong>Open bulk editor</strong>.</li>
+        <li><strong>Trim spaces and remove helper columns:</strong> Clean stray spaces with <code>TRIM()</code>, clear SKUs on archived items if reusing them, and delete temporary formula columns.</li>
+        <li><strong>Protect live inventory and re-import:</strong> Before importing with <strong>Overwrite products with matching handles</strong>, remember that keeping the <code>Inventory quantity</code> column (<code>Variant Inventory Qty</code>) overwrites your current stock levels with the older numbers in the spreadsheet (it does not erase past orders, but it can make live stock counts inaccurate if sales occurred since export). Remove the <code>Inventory quantity</code> column before saving as <strong>CSV UTF-8 (Comma delimited)</strong>, then upload via <strong>Products &gt; Import</strong>.</li>
+      </ol>
+
+      <h2>Before and After CSV Example</h2>
+      <p><strong>Before (duplicate and blank SKU):</strong></p>
+      <pre class="prebox">URL handle,Title,Option1 name,Option1 value,SKU,Price,Fulfillment service
+ceramic-mug,Ceramic Coffee Mug,Color,Black,MUG-100,14.95,manual
+ceramic-mug,,Color,White,MUG-100,14.95,manual
+ceramic-mug,,Color,Blue,,14.95,manual</pre>
+
+      <p><strong>After (unique SKU per variant):</strong></p>
+      <pre class="prebox">URL handle,Title,Option1 name,Option1 value,SKU,Price,Fulfillment service
+ceramic-mug,Ceramic Coffee Mug,Color,Black,MUG-100-BLK,14.95,manual
+ceramic-mug,,Color,White,MUG-100-WHT,14.95,manual
+ceramic-mug,,Color,Blue,MUG-100-BLU,14.95,manual</pre>
+
+      <h2>Want Your Full Shopify Product CSV Checked and Repaired?</h2>
+      <p>If your catalog has hundreds of rows and you want duplicate SKUs, broken barcodes, <code>-copy</code> handles, and formatting clutter cleaned safely without giving store login access, <strong>NovaBuild Studio</strong> checks and repairs up to 1,000 rows for a flat <strong>€79</strong>.</p>
+
+      <div class="cta-strip">
+        <div>
+          <strong>Get your entire Shopify product CSV audited and repaired — €79 flat</strong>
+          <p class="muted small">NovaBuild Studio delivers a full report, repaired import CSV, suggested clean links for “copy” handles, and change log — no store login needed. Or pre-check your file in your browser for free.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-gold" href="https://ixhysp-b1.myshopify.com/products/shopify-product-check" target="_blank" rel="noopener noreferrer">Order Full Cleanup (€79 EN)</a>
+          <a class="btn btn-outline" href="https://ixhysp-b1.myshopify.com/nl/products/shopify-product-check" target="_blank" rel="noopener noreferrer">Nederlands (€79)</a>
+          <a class="btn btn-green" href="../shopify-csv-fixer/">Try Free CSV Fixer</a>
+          <a class="btn btn-outline" href="../barcode-checker/">Barcode &amp; GTIN Checker</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p><strong>NovaBuild Studio</strong> (Balen, Belgium) · Enterprise No. <code>BE 1045.563.790</code> · <a href="../">All Free Tools</a></p>
+      <p class="muted small">Email-only support: <a href="mailto:novabuildstudio@outlook.com">novabuildstudio@outlook.com</a> · <a href="https://apify.com/novabuild-studio" target="_blank" rel="noopener noreferrer">Bulk Automation APIs (Apify Store)</a> · <a href="https://ixhysp-b1.myshopify.com/pages/free-product-check" target="_blank" rel="noopener noreferrer">Free Live Shopify Store Scan</a> · <a href="https://ixhysp-b1.myshopify.com/pages/contact" target="_blank" rel="noopener noreferrer">Company details and contact</a></p>
+      <p class="muted small" id="privacy">Privacy: what you paste or open here stays in your browser. This page has no cookies and no analytics. GitHub hosts it and logs visitors’ IP addresses for security, see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub privacy statement</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
