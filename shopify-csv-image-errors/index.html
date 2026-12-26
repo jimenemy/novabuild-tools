@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fix Shopify CSV Image Download Errors (Image Src Guide)</title>
+  <meta name="description" content="Shopify CSV rejecting image URLs? Fix An error occurred while trying to download the image, getaddrinfo, and Src cannot be blank in 6 clear steps.">
+  <meta property="og:title" content="Fix Shopify CSV Image Download Errors (Image Src Guide)">
+  <meta property="og:description" content="Fix Shopify CSV Image Src errors: An error occurred while trying to download the image, getaddrinfo, and Src cannot be blank in 6 clear steps.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jimenemy.github.io/novabuild-tools/shopify-csv-image-errors/">
+  <link rel="canonical" href="https://jimenemy.github.io/novabuild-tools/shopify-csv-image-errors/">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Fix Shopify CSV Image Download Errors",
+    "description": "Shopify CSV rejecting image URLs? Fix An error occurred while trying to download the image, getaddrinfo, and Src cannot be blank in 6 clear steps.",
+    "url": "https://jimenemy.github.io/novabuild-tools/shopify-csv-image-errors/",
+    "mainEntityOfPage": "https://jimenemy.github.io/novabuild-tools/shopify-csv-image-errors/",
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "author": {
+      "@type": "Organization",
+      "name": "NovaBuild Studio",
+      "url": "https://jimenemy.github.io/novabuild-tools/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "NovaBuild Studio",
+      "url": "https://jimenemy.github.io/novabuild-tools/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../" style="text-decoration:none;color:inherit">
+        <span class="brand-mark" aria-hidden="true">NB</span>
+        <div>
+          <strong>NovaBuild Tools</strong>
+          <span class="sub">100% Private In-Browser E-Commerce &amp; EU Compliance Utilities</span>
+        </div>
+      </a>
+      <div class="top-cta">
+        <a class="btn btn-gold" href="https://ixhysp-b1.myshopify.com/products/shopify-product-check" target="_blank" rel="noopener noreferrer">Full Shopify CSV Fix — €79</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>How to Fix Shopify CSV Image Download Errors</h1>
+      <p class="lead">You uploaded your product CSV to Shopify, waited for the confirmation email, and got an error report instead. Here is what each <code>Image Src</code> error means, why it happens, and how to fix your file in 6 clear steps.</p>
+      <nav class="tabs" aria-label="NovaBuild Free Shopify Tools">
+        <a class="tab" href="../">All Free Tools</a>
+        <a class="tab" href="../shopify-csv-fixer/">Shopify CSV Fixer</a>
+        <a class="tab" href="../google-shopping-csv-checker/">Google Shopping Checker</a>
+        <a class="tab" href="../shopify-seo-csv-checker/">Shopify SEO Checker</a>
+        <a class="tab active" href="./">Image Src Error Guide</a>
+      </nav>
+    </section>
+
+    <article class="panel active">
+      <p>Next to one or more rows in your import report, Shopify prints a message like:</p>
+      <ul>
+        <li><code>Validation failed: An error occurred while trying to download the image</code></li>
+        <li><code>Validation failed: getaddrinfo: nodename nor servname provided, or not known</code></li>
+        <li><code>Line 4: Src cannot be blank</code></li>
+      </ul>
+      <p>All of these point to the same area of your spreadsheet: the <code>Image Src</code> column (or <code>Variant Image</code> if you assign photos to specific variants). Below is what each message means, why it happens, and how to fix your file so every product photo imports cleanly.</p>
+
+      <h2>What These Error Messages Mean</h2>
+      <p>During a CSV import, Shopify does not upload image files from your computer. Instead, it reads the web address in the <code>Image Src</code> column and sends its own server to download the image from that URL.</p>
+      <p>Each message tells you where that process broke down:</p>
+      <ul>
+        <li><strong><code>Validation failed: An error occurred while trying to download the image</code></strong> means Shopify tried to fetch the file from your URL, but the image was missing, blocked, or not a direct image file.</li>
+        <li><strong><code>Validation failed: getaddrinfo: nodename nor servname provided, or not known</code></strong> means Shopify could not resolve the server address at all—typically due to a typo in the domain name or a missing <code>https://</code>.</li>
+        <li><strong><code>Line N: Src cannot be blank</code></strong> means a row has a value in <code>Image Position</code> or <code>Image Alt Text</code>, while the <code>Image Src</code> cell on that same row is empty.</li>
+      </ul>
+      <p>When a download error happens, Shopify often still imports the product itself and simply leaves the image out. That means your catalog can end up published with missing photos unless you fix the links and re-import.</p>
+
+      <h2>Why Shopify Rejects Your Image Links</h2>
+      <p>Most Shopify CSV image errors come down to one of six causes:</p>
+      <ol>
+        <li><strong>Missing <code>https://</code>, relative links, or local file paths.</strong> Paths like <code>C:\Users\Shop\mug.jpg</code>, <code>//cdn.example.com/mug.jpg</code>, or <code>www.example.com/mug.jpg</code> will fail. Every URL must start with <code>https://</code> or <code>http://</code>.</li>
+        <li><strong>Cloud storage share links.</strong> Links from Google Drive, Dropbox, or OneDrive usually open an HTML preview webpage rather than the raw image file. Shopify cannot extract a photo from a preview page.</li>
+        <li><strong>Dead, private, or blocked URLs.</strong> If the image returns a 404 error, sits on a password-protected staging store, or lives on a supplier server that blocks automated requests, Shopify cannot download it.</li>
+        <li><strong>Typos or hidden spaces.</strong> A misspelled domain triggers the <code>getaddrinfo</code> error, and a single leading or trailing space in an Excel or Google Sheets cell can break the URL.</li>
+        <li><strong>Multiple URLs in one cell.</strong> Putting two or three links into a single <code>Image Src</code> cell separated by commas or semicolons is not supported. Each extra image needs its own row.</li>
+        <li><strong>Leftover image metadata on blank rows.</strong> Dragging down numbers in <code>Image Position</code> or text in <code>Image Alt Text</code> onto rows where <code>Image Src</code> is empty causes <code>Line N: Src cannot be blank</code>.</li>
+      </ol>
+
+      <h2>How to Fix the Error Step by Step</h2>
+      <ol>
+        <li><strong>Find the exact failing row.</strong> Open your CSV in Google Sheets or Excel and match the line number from Shopify's error email. Row 1 is the header row, so Line 2 is your first product row.</li>
+        <li><strong>Test the URL in an Incognito window.</strong> Copy the link from <code>Image Src</code> and paste it into a private browser window. If the raw image loads immediately without a login screen or preview page, the link is publicly reachable. If you see a 404 error, sign-in prompt, or webpage, replace the link.</li>
+        <li><strong>Clean up the URL format.</strong> Make sure every link begins with <code>https://</code>, has no domain typos, and points directly to a supported file format (<code>.jpg</code>, <code>.jpeg</code>, <code>.png</code>, or <code>.webp</code>). In Excel or Google Sheets, run <code>=TRIM(cell)</code> on the column to strip hidden leading or trailing spaces.</li>
+        <li><strong>Host stubborn images directly in Shopify.</strong> If your photos are on your computer, Google Drive, or a supplier server that blocks downloads, go to <strong>Shopify Admin &gt; Content &gt; Files</strong>, upload the images in bulk, and paste the generated <code>https://cdn.shopify.com/...</code> URLs into <code>Image Src</code>.</li>
+        <li><strong>Split multiple images onto separate rows.</strong> Keep the first photo on the main product row with <code>Image Position</code> set to <code>1</code>. For each extra photo, add a row directly underneath with the exact same <code>Handle</code>, leave <code>Title</code>, <code>Body (HTML)</code>, and price fields blank, enter the next URL in <code>Image Src</code>, and set <code>Image Position</code> to <code>2</code>, <code>3</code>, and so on.</li>
+        <li><strong>Clear orphan metadata and re-import as UTF-8.</strong> Delete any stray values in <code>Image Position</code> or <code>Image Alt Text</code> on rows where <code>Image Src</code> is empty. Save the file as <strong>CSV UTF-8 (Comma delimited)</strong> and import it again—if the products already imported without their photos, check the option to overwrite products with matching handles.</li>
+      </ol>
+
+      <h2>CSV Example: Before and After</h2>
+      <p><strong>Before (triggers image errors):</strong></p>
+      <pre class="prebox">Handle,Title,Variant Price,Image Src,Image Position
+ceramic-mug,Ceramic Coffee Mug,18.00,www.example.com/mug-front.jpg,1
+ceramic-mug,,,https://drive.google.com/file/d/1AbC2dEf3GhI/view?usp=sharing,2
+ceramic-mug,,,,3</pre>
+      <p class="muted small">Why this fails: row 2 is missing <code>https://</code> (causing a <code>getaddrinfo</code> error), row 3 points to a Google Drive preview page instead of a direct file (causing a download error), and row 4 has <code>Image Position</code> set to <code>3</code> with a blank <code>Image Src</code> (causing <code>Line 4: Src cannot be blank</code>).</p>
+
+      <p><strong>After (imports cleanly):</strong></p>
+      <pre class="prebox">Handle,Title,Variant Price,Image Src,Image Position
+ceramic-mug,Ceramic Coffee Mug,18.00,https://cdn.shopify.com/s/files/1/0000/0001/files/mug-front.jpg,1
+ceramic-mug,,,https://cdn.shopify.com/s/files/1/0000/0001/files/mug-side.jpg,2</pre>
+      <p class="muted small">Every URL starts with <code>https://</code>, links directly to a public <code>.jpg</code> file, and has no orphan <code>Image Position</code> values.</p>
+
+      <h2>Need Your Product CSV Checked and Fixed?</h2>
+      <p>Fixing two or three broken links takes a minute. Cleaning up a supplier catalog with hundreds of products, mixed variant rows, and failing image URLs can take all afternoon.</p>
+
+      <div class="cta-strip">
+        <div>
+          <strong>Get your entire Shopify product CSV audited and repaired — €79 flat</strong>
+          <p class="muted small">NovaBuild Studio inspects your file up to 1,000 rows, fixes formatting, barcode, SKU, and handle errors, and delivers a ready-to-import CSV — no store login needed. Or pre-check your file right now in your browser for free.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-gold" href="https://ixhysp-b1.myshopify.com/products/shopify-product-check" target="_blank" rel="noopener noreferrer">Order Full Cleanup (€79 EN)</a>
+          <a class="btn btn-outline" href="https://ixhysp-b1.myshopify.com/nl/products/shopify-product-check" target="_blank" rel="noopener noreferrer">Nederlands (€79)</a>
+          <a class="btn btn-green" href="../shopify-csv-fixer/">Try Free CSV Fixer</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p><strong>NovaBuild Studio</strong> (Balen, Belgium) · Enterprise No. <code>BE 1045.563.790</code> · <a href="../">All Free Tools</a></p>
+      <p class="muted small">Email-only support: <a href="mailto:novabuildstudio@outlook.com">novabuildstudio@outlook.com</a> · <a href="https://apify.com/novabuild-studio" target="_blank" rel="noopener noreferrer">Bulk Automation APIs (Apify Store)</a> · <a href="https://ixhysp-b1.myshopify.com/pages/free-product-check" target="_blank" rel="noopener noreferrer">Free Live Shopify Store Scan</a> · <a href="https://ixhysp-b1.myshopify.com/pages/contact" target="_blank" rel="noopener noreferrer">Company details and contact</a></p>
+      <p class="muted small" id="privacy">Privacy: what you paste or open here stays in your browser. This page has no cookies and no analytics. GitHub hosts it and logs visitors’ IP addresses for security, see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub privacy statement</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

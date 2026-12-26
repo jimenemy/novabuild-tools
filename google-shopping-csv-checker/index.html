@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Google Shopping CSV Checker for Shopify</title>
+  <meta name="description" content="Audit your Shopify product CSV locally in your browser for Google Shopping disapprovals: GTINs, prices, images, categories, and variant errors.">
+  <link rel="canonical" href="https://jimenemy.github.io/novabuild-tools/google-shopping-csv-checker/">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --error: #b91c1c;
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-border: #bbf7d0;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--text);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      box-shadow: var(--shadow);
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--text); color: #fff; }
+    .hero { margin-bottom: 24px; }
+    .privacy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ok);
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+    .subtitle { margin: 0; color: var(--text-muted); max-width: 760px; font-size: 1rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .upload-zone {
+      padding: 34px 24px;
+      text-align: center;
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .upload-zone.dragover { border-color: var(--accent); background: var(--accent-soft); }
+    .upload-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 12px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .upload-title { font-size: 1.05rem; font-weight: 600; margin: 0 0 6px; }
+    .upload-hint { font-size: 0.88rem; color: var(--text-subtle); margin: 0 0 18px; }
+    .btn-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+    .btn-secondary:hover { background: var(--surface-alt); }
+    .checks-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .check-chip {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .alert-box {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: var(--error);
+      font-size: 0.9rem;
+    }
+    .alert-box.visible { display: block; }
+    #results-section { display: none; margin-top: 28px; }
+    #results-section.visible { display: block; }
+    .file-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .file-meta { font-size: 0.9rem; color: var(--text-muted); }
+    .file-meta strong { color: var(--text); }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      padding: 16px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+    .stat-value { font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
+    .stat-value.is-error { color: var(--error); }
+    .stat-value.is-warn { color: var(--warn); }
+    .stat-value.is-ok { color: var(--ok); }
+    .breakdown-card { padding: 16px 18px; margin-bottom: 18px; }
+    .breakdown-title { font-size: 0.9rem; font-weight: 700; margin: 0 0 10px; }
+    .breakdown-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .breakdown-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .breakdown-pill:hover, .breakdown-pill.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .breakdown-count { font-weight: 700; }
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .toolbar-left { display: flex; gap: 10px; flex-wrap: wrap; flex: 1; }
+    .input, .select {
+      font-family: inherit;
+      font-size: 0.88rem;
+      padding: 8px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .input { min-width: 200px; flex: 1; max-width: 340px; }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: left; }
+    thead th {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tbody tr:last-child td { border-bottom: none; }
+    .col-row { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--text-subtle); font-weight: 600; }
+    .product-title { font-weight: 600; color: var(--text); word-break: break-word; max-width: 280px; }
+    .row-kind {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 6px;
+      vertical-align: middle;
+    }
+    .product-meta { font-size: 0.78rem; color: var(--text-subtle); margin-top: 2px; word-break: break-word; }
+    .issue-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+    .issue-item { display: flex; align-items: flex-start; gap: 8px; line-height: 1.4; }
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      margin-top: 1px;
+    }
+    .badge-error { background: var(--error-bg); color: var(--error); border: 1px solid var(--error-border); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+    .empty-state { padding: 32px 20px; text-align: center; color: var(--text-muted); }
+    .audit-note {
+      margin-top: 36px;
+      padding: 22px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .audit-note-text { max-width: 680px; }
+    .audit-note h2 { margin: 0 0 6px; font-size: 1.02rem; font-weight: 700; }
+    .audit-note p { margin: 0; font-size: 0.9rem; color: var(--text-muted); }
+    footer {
+      margin-top: 24px;
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    footer a { color: var(--text-muted); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 640px) {
+      .container { padding: 18px 14px 48px; }
+      .upload-zone { padding: 24px 16px; }
+      .audit-note { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="https://jimenemy.github.io/novabuild-tools/" rel="noopener">
+        <span class="brand-mark">NB</span>
+        <span>NovaBuild Tools</span>
+      </a>
+      <div class="lang-switch" id="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="nl">NL</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="privacy-pill" data-i18n="privacyBadge">100% in your browser — no upload, no storage</div>
+      <h1 data-i18n="heading">Google Shopping CSV Checker for Shopify</h1>
+      <p class="subtitle" data-i18n="subtitle">
+        Drop your Shopify product export CSV to catch the most common reasons Google Merchant Center disapproves products, before you sync your feed.
+      </p>
+    </section>
+
+    <section>
+      <div id="drop-zone" class="upload-zone" tabindex="0" role="button" aria-label="Upload CSV file">
+        <input type="file" id="file-input" accept=".csv,text/csv" hidden>
+        <div class="upload-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+        </div>
+        <p class="upload-title" data-i18n="dropTitle">Drop your Shopify product CSV here</p>
+        <p class="upload-hint" data-i18n="dropHint">Your file stays on your device. Supports standard Shopify CSV exports (comma or semicolon separated).</p>
+        <div class="btn-row">
+          <button type="button" id="choose-file-btn" class="btn btn-primary" data-i18n="chooseFile">Choose CSV file</button>
+          <button type="button" id="sample-btn" class="btn btn-secondary" data-i18n="loadSample">Try sample CSV</button>
+        </div>
+      </div>
+
+      <div class="checks-strip" id="checks-strip"></div>
+      <div id="error-box" class="alert-box" role="alert"></div>
+    </section>
+
+    <section id="results-section" aria-live="polite">
+      <div class="file-bar">
+        <div class="file-meta" id="file-meta"></div>
+        <div class="btn-row">
+          <button type="button" id="download-btn" class="btn btn-primary" data-i18n="downloadCsv">Download report (CSV)</button>
+          <button type="button" id="reset-btn" class="btn btn-secondary" data-i18n="checkAnother">Check another file</button>
+        </div>
+      </div>
+
+      <div class="summary-grid" id="summary-grid"></div>
+
+      <div class="card breakdown-card">
+        <h2 class="breakdown-title" data-i18n="breakdownTitle">Issues by type (click to filter)</h2>
+        <div class="breakdown-list" id="breakdown-list"></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <input type="search" id="search-input" class="input" placeholder="Search by title, handle, or SKU...">
+          <select id="status-filter" class="select" aria-label="Filter by status">
+            <option value="issues" data-i18n="filterIssuesOnly">Rows with issues only</option>
+            <option value="all" data-i18n="filterAllRows">All product rows</option>
+            <option value="clean" data-i18n="filterCleanOnly">Clean rows only</option>
+          </select>
+        </div>
+        <div class="file-meta" id="shown-count"></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="colRow">CSV Line</th>
+              <th data-i18n="colProduct">Product</th>
+              <th data-i18n="colStatus">Status</th>
+              <th data-i18n="colIssues">Detected issues</th>
+            </tr>
+          </thead>
+          <tbody id="results-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside class="audit-note">
+      <div class="audit-note-text">
+        <h2 data-i18n="auditTitle">Want a full one-time product check?</h2>
+        <p data-i18n="auditText">
+          This free tool checks your Shopify CSV locally for common Google Shopping feed issues. For the full one-time product check for your Shopify store (€79, one-time), visit NovaBuild Studio.
+        </p>
+      </div>
+      <a class="btn btn-secondary" href="https://ixhysp-b1.myshopify.com" target="_blank" rel="noopener" data-i18n="auditCta">View full product check (€79)</a>
+    </aside>
+
+    <footer>
+      <span data-i18n="footerPrivacy">Processed locally in your browser. Zero tracking, zero data uploaded.</span>
+      <a href="https://jimenemy.github.io/novabuild-tools/" rel="noopener">novabuild-tools</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var I18N = {
+        en: {
+          pageTitle: 'Free Google Shopping CSV Checker for Shopify | NovaBuild Studio',
+          ariaLangSwitch: 'Language switcher',
+          ariaUploadZone: 'Upload CSV file',
+          ariaStatusFilter: 'Filter by status',
+          privacyBadge: '100% in your browser — no upload, no storage',
+          heading: 'Google Shopping CSV Checker for Shopify',
+          subtitle: 'Drop your Shopify product export CSV to catch the most common reasons Google Merchant Center disapproves products, before you sync your feed.',
+          dropTitle: 'Drop your Shopify product CSV here',
+          dropHint: 'Your file stays on your device. Supports standard Shopify CSV exports (comma or semicolon separated).',
+          chooseFile: 'Choose CSV file',
+          loadSample: 'Try sample CSV',
+          downloadCsv: 'Download report (CSV)',
+          checkAnother: 'Check another file',
+          breakdownTitle: 'Issues by type (click to filter)',
+          filterIssuesOnly: 'Rows with issues only',
+          filterAllRows: 'All product rows',
+          filterCleanOnly: 'Clean rows only',
+          searchPlaceholder: 'Search by title, handle, or SKU...',
+          colRow: 'CSV Line',
+          colProduct: 'Product',
+          colStatus: 'Status',
+          colIssues: 'Detected issues',
+          metaHandle: 'Handle',
+          metaSku: 'SKU',
+          metaVariant: 'Variant',
+          rowKindVariant: 'Variant row',
+          rowKindImage: 'Image row',
+          auditTitle: 'Want a full one-time product check?',
+          auditText: 'This free tool checks your Shopify CSV locally for common Google Shopping feed issues. For the full one-time product check for your Shopify store (€79, one-time), visit NovaBuild Studio.',
+          auditCta: 'View full product check (€79)',
+          footerPrivacy: 'Processed locally in your browser. Zero tracking, zero data uploaded.',
+          statTotalRows: 'Rows checked',
+          statRowsIssues: 'Rows with issues',
+          statTotalIssues: 'Total issues',
+          statCleanRows: 'Clean rows',
+          badgeError: 'Error',
+          badgeWarn: 'Warning',
+          badgeOk: 'Clean',
+          allIssuesPill: 'All issues',
+          noIssuesFound: 'No Google Shopping issues detected in this CSV.',
+          noMatchRows: 'No rows match your current filter.',
+          showingRows: 'Showing {shown} of {total} rows',
+          fileMeta: 'File: <strong>{name}</strong> · Delimiter: <strong>{delim}</strong>',
+          delimComma: 'comma (,)',
+          delimSemicolon: 'semicolon (;)',
+          untitledRow: '(Untitled row)',
+          errEmptyFile: 'The CSV file appears to be empty or has no data rows.',
+          errInvalidCsv: 'Could not read recognizable product columns. Export your products from Shopify Admin → Products → Export.',
+          checks: {
+            title_long: 'Title > 150 chars',
+            title_caps: 'ALL CAPS title',
+            title_promo: 'Promo text in title',
+            missing_desc: 'Missing description',
+            missing_img: 'Missing image',
+            missing_alt: 'Missing image alt text',
+            missing_gtin: 'Missing GTIN / barcode',
+            missing_cat: 'Missing product category'
+          },
+          messages: {
+            title_long: 'Title is {len} characters (Google Shopping limit is 150).',
+            title_caps: 'Title is written in ALL CAPS, which violates Google Shopping editorial guidelines.',
+            title_promo_error: 'Title contains promotional text ("{match}"), which is not allowed in Google Shopping titles.',
+            title_promo_warn: 'Warning only: title contains promotional wording ("{match}") that may trigger a Google Shopping review — check if it belongs in the product name.',
+            missing_desc: 'Product description (Body HTML) is empty.',
+            missing_img: 'Product has no main image URL on any row for this handle (Image Src is empty).',
+            missing_alt: 'Image is missing alt text (Image Alt Text is empty).',
+            missing_gtin: 'Missing GTIN / barcode on this variant row (Variant Barcode is empty).',
+            missing_cat: 'Missing product category (Product Category / Google Product Category is empty).'
+          },
+          csvHeaders: ['CSV Line', 'Handle', 'Title', 'SKU', 'Severity', 'Issue Type', 'Details'],
+          csvFilePrefix: 'google-shopping-check-'
+        },
+        nl: {
+          pageTitle: 'Gratis Google Shopping CSV-controle voor Shopify | NovaBuild Studio',
+          ariaLangSwitch: 'Taalkeuze',
+          ariaUploadZone: 'CSV-bestand uploaden',
+          ariaStatusFilter: 'Filter op status',
+          privacyBadge: '100% in je browser — geen upload, geen opslag',
+          heading: 'Google Shopping CSV-controle voor Shopify',
+          subtitle: 'Sleep je Shopify product-CSV hierin om direct de belangrijkste redenen te vinden waarom Google Merchant Center producten afkeurt, voordat je je feed synchroniseert.',
+          dropTitle: 'Sleep je Shopify product-CSV hierheen',
+          dropHint: 'Je bestand blijft op je eigen apparaat. Werkt met standaard Shopify CSV-exports (komma- of puntkommagescheiden).',
+          chooseFile: 'Kies CSV-bestand',
+          loadSample: 'Probeer voorbeeld-CSV',
+          downloadCsv: 'Download rapport (CSV)',
+          checkAnother: 'Ander bestand controleren',
+          breakdownTitle: 'Fouten per type (klik om te filteren)',
+          filterIssuesOnly: 'Alleen rijen met fouten',
+          filterAllRows: 'Alle productrijen',
+          filterCleanOnly: 'Alleen foutloze rijen',
+          searchPlaceholder: 'Zoek op titel, handle of artikelnummer...',
+          colRow: 'CSV-regel',
+          colProduct: 'Product',
+          colStatus: 'Status',
+          colIssues: 'Gevonden punten',
+          metaHandle: 'Product-handle',
+          metaSku: 'Artikelnummer',
+          metaVariant: 'Variant',
+          rowKindVariant: 'Variantrij',
+          rowKindImage: 'Afbeeldingsrij',
+          auditTitle: 'Liever een volledige eenmalige productcontrole?',
+          auditText: 'Deze gratis tool controleert je Shopify-CSV lokaal op veelvoorkomende Google Shopping-fouten. Voor de volledige eenmalige productcontrole voor je Shopify-winkel (€79, eenmalig) kun je terecht bij NovaBuild Studio.',
+          auditCta: 'Bekijk volledige productcontrole (€79)',
+          footerPrivacy: 'Volledig lokaal verwerkt in je browser. Geen tracking, geen gegevens verstuurd.',
+          statTotalRows: 'Gecontroleerde rijen',
+          statRowsIssues: 'Rijen met fouten',
+          statTotalIssues: 'Totaal aantal punten',
+          statCleanRows: 'Foutloze rijen',
+          badgeError: 'Fout',
+          badgeWarn: 'Let op',
+          badgeOk: 'In orde',
+          allIssuesPill: 'Alle punten',
+          noIssuesFound: 'Geen Google Shopping-fouten gevonden in deze CSV.',
+          noMatchRows: 'Geen rijen gevonden voor dit filter.',
+          showingRows: '{shown} van {total} rijen getoond',
+          fileMeta: 'Bestand: <strong>{name}</strong> · Scheidingsteken: <strong>{delim}</strong>',
+          delimComma: 'komma (,)',
+          delimSemicolon: 'puntkomma (;)',
+          untitledRow: '(Rij zonder titel)',
+          errEmptyFile: 'Het CSV-bestand lijkt leeg te zijn of bevat geen productrijen.',
+          errInvalidCsv: 'Geen herkenbare productkolommen gevonden. Exporteer je producten via Shopify-beheer → Producten → Exporteren.',
+          checks: {
+            title_long: 'Titel > 150 tekens',
+            title_caps: 'Titel in HOOFDLETTERS',
+            title_promo: 'Promotietekst in titel',
+            missing_desc: 'Ontbrekende beschrijving',
+            missing_img: 'Ontbrekende afbeelding',
+            missing_alt: 'Ontbrekende alt-tekst',
+            missing_gtin: 'Ontbrekende GTIN / streepjescode',
+            missing_cat: 'Ontbrekende productcategorie'
+          },
+          messages: {
+            title_long: 'Titel is {len} tekens lang (limiet voor Google Shopping is 150).',
+            title_caps: 'Titel staat volledig in HOOFDLETTERS; Google Shopping keurt dit af.',
+            title_promo_error: 'Titel bevat promotietekst ("{match}"), wat niet is toegestaan in Google Shopping-titels.',
+            title_promo_warn: 'Alleen een waarschuwing: titel bevat mogelijk promotionele tekst ("{match}") — controleer of dit thuishoort in de productnaam.',
+            missing_desc: 'Productbeschrijving (Body HTML) ontbreekt.',
+            missing_img: 'Product heeft op geen enkele rij voor deze handle een hoofdafbeelding (Image Src is leeg).',
+            missing_alt: 'Afbeelding mist een alt-tekst (Image Alt Text is leeg).',
+            missing_gtin: 'GTIN of streepjescode ontbreekt op deze variantrij (Variant Barcode is leeg).',
+            missing_cat: 'Productcategorie ontbreekt (Product Category / Google Product Category is leeg).'
+          },
+          csvHeaders: ['CSV-regel', 'Product-handle', 'Titel', 'Artikelnummer', 'Ernst', 'Type punt', 'Toelichting'],
+          csvFilePrefix: 'google-shopping-controle-'
+        }
+      };
+
+      var CHECK_ORDER = [
+        'title_long',
+        'title_caps',
+        'title_promo',
+        'missing_desc',
+        'missing_img',
+        'missing_alt',
+        'missing_gtin',
+        'missing_cat'
+      ];
+
+      var SEVERITY = {
+        title_long: 'error',
+        title_caps: 'error',
+        missing_desc: 'error',
+        missing_img: 'error',
+        missing_alt: 'warn',
+        missing_gtin: 'warn',
+        missing_cat: 'error'
+      };
+
+      var PROMO_ERROR_PATTERNS = [
+        /\bfree\s+(?:shipping|delivery|returns?)\b/i,
+        /\bgratis\s+(?:verzending|verzendkosten|bezorging|retour)\b/i,
+        /\bsale\b/i,
+        /\buitverkoop\b/i,
+        /\bkorting\b/i,
+        /\bdiscount\b/i,
+        /\b\d+\s*%\s*(?:off|korting)\b/i,
+        /\bbuy\s+one\s+get\s+one\b/i,
+        /\b1\s*\+\s*1\s*gratis\b/i,
+        /\bblack\s+friday\b/i,
+        /\bcyber\s+monday\b/i
+      ];
+
+      var PROMO_WARN_PATTERNS = [
+        /\bspecial\s+offer\b/i,
+        /\blimited\s+time(?:\s+offer)?\b/i,
+        /\bflash\s+deal\b/i,
+        /\bbest\s*seller\b/i,
+        /\blowest\s+price\b/i,
+        /\baanbieding\b/i,
+        /\bactieprijs\b/i,
+        /\btijdelijke\s+actie\b/i,
+        /\blaagste\s+prijs\b/i,
+        /\bop\s*=\s*op\b/i,
+        /\bvoordeelpakket\b/i
+      ];
+
+      var SAMPLE_CSV = [
+        'Handle,Title,Body (HTML),Vendor,Product Category,Type,Tags,Published,Option1 Name,Option1 Value,Variant SKU,Variant Price,Variant Barcode,Image Src,Image Alt Text,Variant Image,Google Shopping / Google Product Category,Status',
+        'minimal-ceramic-mug,"MINIMAL CERAMIC COFFEE MUG - FREE SHIPPING","<p>Hand-glazed 320ml ceramic coffee mug in matte sand finish.</p>",Studio,Home & Garden > Kitchen & Dining > Tableware > Drinkware > Mugs,Mugs,kitchen,TRUE,Color,Sand,MUG-SAND-01,18.95,,https://example.com/images/mug-sand.jpg,,,Home & Garden > Kitchen & Dining > Tableware > Drinkware > Mugs,active',
+        'linen-apron,"Organic Washed Linen Kitchen Apron with Deep Front Pockets Adjustable Neck Strap and Extra Long Waist Ties for Cooking Baking Gardening and Studio Work in Charcoal Grey",,Studio,,Aprons,linen,TRUE,Size,One Size,APR-CHR-01,44.00,8719992001024,,,https://example.com/images/apron-variant-only.jpg,,active',
+        'oak-serving-board,"Solid Oak Serving Board 40cm","<p>Oiled European oak board for bread and tapas.</p>",Studio,Home & Garden > Kitchen & Dining > Tableware > Serving Platters,Boards,oak,TRUE,Size,40cm,BRD-OAK-40,32.50,8719992001055,https://example.com/images/oak-board.jpg,"Solid European oak serving board 40cm",,Home & Garden > Kitchen & Dining > Tableware > Serving Platters,active',
+        'oak-serving-board,"","","","","","","","", "", "", "", "",https://example.com/images/oak-board-detail.jpg,"Close-up of oiled oak grain","","",',
+        'oak-serving-board,"","","","","","","",Size,50cm,BRD-OAK-50,39.50,"","","","","",active',
+        'wool-throw-blanket,"Merino Wool Throw Blanket - Limited Time Offer","<p>Soft 100% merino wool blanket, 140x200cm.</p>",Studio,Home & Garden > Linens & Bedding > Bedding > Blankets,Blankets,wool,TRUE,Color,Oatmeal,THR-OAT-01,89.00,,https://example.com/images/throw.jpg,"Oatmeal merino wool throw blanket",,Home & Garden > Linens & Bedding > Bedding > Blankets,active'
+      ].join('\n');
+
+      var state = {
+        lang: 'en',
+        fileName: '',
+        delimiter: ',',
+        rows: [],
+        counts: {},
+        activeType: 'all',
+        statusFilter: 'issues',
+        search: '',
+        errorKey: null
+      };
+
+      var els = {
+        langSwitch: document.getElementById('lang-switch'),
+        dropZone: document.getElementById('drop-zone'),
+        fileInput: document.getElementById('file-input'),
+        chooseFileBtn: document.getElementById('choose-file-btn'),
+        sampleBtn: document.getElementById('sample-btn'),
+        checksStrip: document.getElementById('checks-strip'),
+        errorBox: document.getElementById('error-box'),
+        resultsSection: document.getElementById('results-section'),
+        fileMeta: document.getElementById('file-meta'),
+        downloadBtn: document.getElementById('download-btn'),
+        resetBtn: document.getElementById('reset-btn'),
+        summaryGrid: document.getElementById('summary-grid'),
+        breakdownList: document.getElementById('breakdown-list'),
+        searchInput: document.getElementById('search-input'),
+        statusFilter: document.getElementById('status-filter'),
+        shownCount: document.getElementById('shown-count'),
+        resultsBody: document.getElementById('results-body'),
+        langBtns: document.querySelectorAll('.lang-btn')
+      };
+
+      function t(key) {
+        return I18N[state.lang][key];
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function stripHtml(html) {
+        if (!html) return '';
+        return String(html)
+          .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+          .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+          .replace(/<[^>]+>/g, ' ')
+          .replace(/&nbsp;/gi, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function detectDelimiter(text) {
+        var firstLine = '';
+        var inQuotes = false;
+        for (var i = 0; i < text.length; i++) {
+          var ch = text[i];
+          if (ch === '"') inQuotes = !inQuotes;
+          if ((ch === '\n' || ch === '\r') && !inQuotes) break;
+          firstLine += ch;
+        }
+        var commas = 0;
+        var semis = 0;
+        inQuotes = false;
+        for (var j = 0; j < firstLine.length; j++) {
+          var c = firstLine[j];
+          if (c === '"') inQuotes = !inQuotes;
+          else if (!inQuotes) {
+            if (c === ',') commas++;
+            else if (c === ';') semis++;
+          }
+        }
+        return semis > commas ? ';' : ',';
+      }
+
+      function parseCsv(rawText) {
+        var text = rawText.replace(/^\uFEFF/, '');
+        var delimiter = detectDelimiter(text);
+        var rows = [];
+        var row = [];
+        var field = '';
+        var inQuotes = false;
+        var currentLine = 1;
+        var rowStartLine = 1;
+
+        for (var i = 0; i < text.length; i++) {
+          var ch = text[i];
+          var next = text[i + 1];
+
+          if (inQuotes) {
+            if (ch === '"' && next === '"') {
+              field += '"';
+              i++;
+            } else if (ch === '"') {
+              inQuotes = false;
+            } else if (ch === '\r' && next === '\n') {
+              field += '\r\n';
+              currentLine++;
+              i++;
+            } else if (ch === '\n' || ch === '\r') {
+              field += ch;
+              currentLine++;
+            } else {
+              field += ch;
+            }
+          } else {
+            if (ch === '"') {
+              inQuotes = true;
+            } else if (ch === delimiter) {
+              row.push(field);
+              field = '';
+            } else if (ch === '\r' && next === '\n') {
+              row.push(field);
+              rows.push({ line: rowStartLine, cells: row });
+              row = [];
+              field = '';
+              currentLine++;
+              rowStartLine = currentLine;
+              i++;
+            } else if (ch === '\n' || ch === '\r') {
+              row.push(field);
+              rows.push({ line: rowStartLine, cells: row });
+              row = [];
+              field = '';
+              currentLine++;
+              rowStartLine = currentLine;
+            } else {
+              field += ch;
+            }
+          }
+        }
+        if (field.length > 0 || row.length > 0) {
+          row.push(field);
+          rows.push({ line: rowStartLine, cells: row });
+        }
+        return { delimiter: delimiter, rows: rows };
+      }
+
+      function normalizeHeader(h) {
+        return String(h || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      }
+
+      function findColumn(headers, candidates) {
+        for (var i = 0; i < candidates.length; i++) {
+          var idx = headers.indexOf(candidates[i]);
+          if (idx !== -1) return idx;
+        }
+        return -1;
+      }
+
+      function isAllCaps(title) {
+        var letters = title.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ]/g, '');
+        if (letters.length < 4) return false;
+        return letters === letters.toUpperCase() && letters !== letters.toLowerCase();
+      }
+
+      function findPromoMatch(title) {
+        for (var i = 0; i < PROMO_ERROR_PATTERNS.length; i++) {
+          var mErr = title.match(PROMO_ERROR_PATTERNS[i]);
+          if (mErr) return { match: mErr[0], severity: 'error' };
+        }
+        for (var j = 0; j < PROMO_WARN_PATTERNS.length; j++) {
+          var mWarn = title.match(PROMO_WARN_PATTERNS[j]);
+          if (mWarn) return { match: mWarn[0], severity: 'warn' };
+        }
+        return null;
+      }
+
+      function getCell(cells, idx) {
+        return idx >= 0 && idx < cells.length ? String(cells[idx] || '').trim() : '';
+      }
+
+      function analyzeCsv(rawText, fileName) {
+        clearError();
+        var parsed = parseCsv(rawText);
+        var rawRows = parsed.rows.filter(function (entry) {
+          return entry.cells.some(function (cell) { return String(cell || '').trim() !== ''; });
+        });
+
+        if (rawRows.length < 2) {
+          showError('errEmptyFile');
+          return;
+        }
+
+        var headers = rawRows[0].cells.map(normalizeHeader);
+        var cols = {
+          handle: findColumn(headers, ['handle', 'id', 'product id']),
+          title: findColumn(headers, ['title', 'product title', 'name']),
+          body: findColumn(headers, ['body (html)', 'body', 'description', 'product description']),
+          category: findColumn(headers, ['product category', 'category']),
+          googleCat: findColumn(headers, ['google shopping / google product category', 'google product category', 'google_product_category']),
+          sku: findColumn(headers, ['variant sku', 'sku', 'mpn']),
+          barcode: findColumn(headers, ['variant barcode', 'barcode', 'gtin', 'ean', 'upc']),
+          price: findColumn(headers, ['variant price', 'price']),
+          option1: findColumn(headers, ['option1 value', 'option1']),
+          option2: findColumn(headers, ['option2 value', 'option2']),
+          option3: findColumn(headers, ['option3 value', 'option3']),
+          imgSrc: findColumn(headers, ['image src', 'image link', 'image_link']),
+          imgAlt: findColumn(headers, ['image alt text', 'alt text', 'image alt'])
+        };
+
+        if (cols.title === -1 && cols.handle === -1) {
+          showError('errInvalidCsv');
+          return;
+        }
+
+        var handleHasImage = {};
+        var handleTitle = {};
+        for (var p = 1; p < rawRows.length; p++) {
+          var pCells = rawRows[p].cells;
+          var pHandle = getCell(pCells, cols.handle);
+          var pImg = getCell(pCells, cols.imgSrc);
+          var pTitle = getCell(pCells, cols.title);
+          if (pHandle && pImg) {
+            handleHasImage[pHandle] = true;
+          }
+          if (pHandle && pTitle && !handleTitle[pHandle]) {
+            handleTitle[pHandle] = pTitle;
+          }
+        }
+
+        var seenHandles = {};
+        var results = [];
+        var counts = {};
+        CHECK_ORDER.forEach(function (k) { counts[k] = 0; });
+
+        for (var r = 1; r < rawRows.length; r++) {
+          var entry = rawRows[r];
+          var row = entry.cells;
+
+          var handle = getCell(row, cols.handle);
+          var title = getCell(row, cols.title);
+          var body = getCell(row, cols.body);
+          var category = getCell(row, cols.category);
+          var googleCat = getCell(row, cols.googleCat);
+          var sku = getCell(row, cols.sku);
+          var barcode = getCell(row, cols.barcode);
+          var price = getCell(row, cols.price);
+          var option1 = getCell(row, cols.option1);
+          var option2 = getCell(row, cols.option2);
+          var option3 = getCell(row, cols.option3);
+          var imgSrc = getCell(row, cols.imgSrc);
+          var imgAlt = getCell(row, cols.imgAlt);
+
+          var variantLabel = [option1, option2, option3].filter(Boolean).join(' / ');
+          var hasVariantData = Boolean(sku || price || variantLabel || barcode);
+
+          var isFirstHandleRow = Boolean(handle && !seenHandles[handle]);
+          if (handle) seenHandles[handle] = true;
+
+          var isMainRow = handle
+            ? isFirstHandleRow
+            : Boolean(title || body || category || googleCat || !imgSrc);
+
+          var isImageOnlyRow = !isMainRow && Boolean(imgSrc) && !title && !hasVariantData;
+          var isVariantRow = !isImageOnlyRow && (isMainRow || hasVariantData);
+          var hasProductImage = Boolean(imgSrc || (handle && handleHasImage[handle]));
+
+          var rowKind = isMainRow ? 'main' : (isImageOnlyRow ? 'image' : 'variant');
+          var issues = [];
+
+          if (isMainRow) {
+            if (title.length > 150) {
+              issues.push({ type: 'title_long', severity: SEVERITY.title_long, msgKey: 'title_long', meta: { len: title.length } });
+            }
+            if (title && isAllCaps(title)) {
+              issues.push({ type: 'title_caps', severity: SEVERITY.title_caps, msgKey: 'title_caps', meta: {} });
+            }
+            if (title) {
+              var promo = findPromoMatch(title);
+              if (promo) {
+                issues.push({
+                  type: 'title_promo',
+                  severity: promo.severity,
+                  msgKey: promo.severity === 'error' ? 'title_promo_error' : 'title_promo_warn',
+                  meta: { match: promo.match }
+                });
+              }
+            }
+            if (!stripHtml(body)) {
+              issues.push({ type: 'missing_desc', severity: SEVERITY.missing_desc, msgKey: 'missing_desc', meta: {} });
+            }
+            if (!hasProductImage) {
+              issues.push({ type: 'missing_img', severity: SEVERITY.missing_img, msgKey: 'missing_img', meta: {} });
+            }
+            if (!category && !googleCat) {
+              issues.push({ type: 'missing_cat', severity: SEVERITY.missing_cat, msgKey: 'missing_cat', meta: {} });
+            }
+          }
+
+          if (imgSrc && !imgAlt) {
+            issues.push({ type: 'missing_alt', severity: SEVERITY.missing_alt, msgKey: 'missing_alt', meta: {} });
+          }
+
+          if (isVariantRow && !barcode) {
+            issues.push({ type: 'missing_gtin', severity: SEVERITY.missing_gtin, msgKey: 'missing_gtin', meta: {} });
+          }
+
+          issues.forEach(function (iss) {
+            counts[iss.type] = (counts[iss.type] || 0) + 1;
+          });
+
+          results.push({
+            csvRow: entry.line,
+            handle: handle,
+            title: title,
+            parentTitle: handle ? (handleTitle[handle] || '') : '',
+            variantLabel: variantLabel,
+            rowKind: rowKind,
+            sku: sku,
+            issues: issues
+          });
+        }
+
+        state.fileName = fileName;
+        state.delimiter = parsed.delimiter;
+        state.rows = results;
+        state.counts = counts;
+        state.activeType = 'all';
+        state.statusFilter = 'issues';
+        state.search = '';
+
+        els.searchInput.value = '';
+        els.statusFilter.value = 'issues';
+        els.resultsSection.classList.add('visible');
+        renderResults();
+      }
+
+      function formatMessage(issue) {
+        var key = issue.msgKey || issue.type;
+        var tpl = I18N[state.lang].messages[key] || key;
+        return tpl
+          .replace('{len}', issue.meta.len || '')
+          .replace('{match}', issue.meta.match || '');
+      }
+
+      function getFilteredRows() {
+        var q = state.search.trim().toLowerCase();
+        return state.rows.filter(function (row) {
+          if (state.statusFilter === 'issues' && row.issues.length === 0) return false;
+          if (state.statusFilter === 'clean' && row.issues.length > 0) return false;
+          if (state.activeType !== 'all') {
+            var hasType = row.issues.some(function (iss) { return iss.type === state.activeType; });
+            if (!hasType) return false;
+          }
+          if (q) {
+            var hay = (row.title + ' ' + row.parentTitle + ' ' + row.handle + ' ' + row.sku + ' ' + row.variantLabel + ' ' + row.csvRow).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderChecksStrip() {
+        var checks = I18N[state.lang].checks;
+        els.checksStrip.innerHTML = CHECK_ORDER.map(function (key) {
+          return '<span class="check-chip">' + escapeHtml(checks[key]) + '</span>';
+        }).join('');
+      }
+
+      function renderResults() {
+        if (!state.rows.length) return;
+
+        var totalRows = state.rows.length;
+        var rowsWithIssues = 0;
+        var totalIssues = 0;
+        state.rows.forEach(function (r) {
+          if (r.issues.length > 0) {
+            rowsWithIssues++;
+            totalIssues += r.issues.length;
+          }
+        });
+        var cleanRows = totalRows - rowsWithIssues;
+
+        var delimLabel = state.delimiter === ';' ? t('delimSemicolon') : t('delimComma');
+        els.fileMeta.innerHTML = t('fileMeta')
+          .replace('{name}', escapeHtml(state.fileName))
+          .replace('{delim}', escapeHtml(delimLabel));
+
+        els.summaryGrid.innerHTML = [
+          { label: t('statTotalRows'), value: totalRows, cls: '' },
+          { label: t('statRowsIssues'), value: rowsWithIssues, cls: rowsWithIssues > 0 ? 'is-error' : 'is-ok' },
+          { label: t('statTotalIssues'), value: totalIssues, cls: totalIssues > 0 ? 'is-warn' : 'is-ok' },
+          { label: t('statCleanRows'), value: cleanRows, cls: 'is-ok' }
+        ].map(function (s) {
+          return '<div class="stat-card"><div class="stat-label">' + escapeHtml(s.label) +
+            '</div><div class="stat-value ' + s.cls + '">' + s.value + '</div></div>';
+        }).join('');
+
+        var checks = I18N[state.lang].checks;
+        var pills = ['<button type="button" class="breakdown-pill' + (state.activeType === 'all' ? ' active' : '') +
+          '" data-type="all">' + escapeHtml(t('allIssuesPill')) +
+          ' <span class="breakdown-count">' + totalIssues + '</span></button>'];
+
+        CHECK_ORDER.forEach(function (key) {
+          var count = state.counts[key] || 0;
+          if (count > 0) {
+            pills.push(
+              '<button type="button" class="breakdown-pill' + (state.activeType === key ? ' active' : '') +
+              '" data-type="' + key + '">' + escapeHtml(checks[key]) +
+              ' <span class="breakdown-count">' + count + '</span></button>'
+            );
+          }
+        });
+        els.breakdownList.innerHTML = pills.join('');
+
+        var filtered = getFilteredRows();
+        els.shownCount.textContent = t('showingRows')
+          .replace('{shown}', filtered.length)
+          .replace('{total}', totalRows);
+
+        if (filtered.length === 0) {
+          var emptyMsg = totalIssues === 0 && state.statusFilter === 'issues' ? t('noIssuesFound') : t('noMatchRows');
+          els.resultsBody.innerHTML = '<tr><td colspan="4" class="empty-state">' + escapeHtml(emptyMsg) + '</td></tr>';
+          return;
+        }
+
+        var handleLabel = t('metaHandle');
+        var skuLabel = t('metaSku');
+        var variantPrefix = t('metaVariant');
+
+        els.resultsBody.innerHTML = filtered.map(function (row) {
+          var hasError = row.issues.some(function (i) { return i.severity === 'error'; });
+          var statusBadge = row.issues.length === 0
+            ? '<span class="badge badge-ok">' + escapeHtml(t('badgeOk')) + '</span>'
+            : hasError
+              ? '<span class="badge badge-error">' + escapeHtml(t('badgeError')) + '</span>'
+              : '<span class="badge badge-warn">' + escapeHtml(t('badgeWarn')) + '</span>';
+
+          var displayTitle = row.title || row.parentTitle || t('untitledRow');
+          var kindTag = row.rowKind === 'variant'
+            ? '<span class="row-kind">' + escapeHtml(t('rowKindVariant')) + '</span>'
+            : row.rowKind === 'image'
+              ? '<span class="row-kind">' + escapeHtml(t('rowKindImage')) + '</span>'
+              : '';
+
+          var metaParts = [];
+          if (row.variantLabel && row.rowKind === 'variant') metaParts.push(variantPrefix + ': ' + row.variantLabel);
+          if (row.handle) metaParts.push(handleLabel + ': ' + row.handle);
+          if (row.sku) metaParts.push(skuLabel + ': ' + row.sku);
+
+          var issuesHtml = row.issues.length === 0
+            ? '<span class="product-meta">—</span>'
+            : '<ul class="issue-list">' + row.issues.map(function (iss) {
+                var bCls = iss.severity === 'error' ? 'badge-error' : 'badge-warn';
+                var bTxt = iss.severity === 'error' ? t('badgeError') : t('badgeWarn');
+                return '<li class="issue-item"><span class="badge ' + bCls + '">' + escapeHtml(bTxt) +
+                  '</span><span>' + escapeHtml(formatMessage(iss)) + '</span></li>';
+              }).join('') + '</ul>';
+
+          return '<tr>' +
+            '<td class="col-row">#' + row.csvRow + '</td>' +
+            '<td><div class="product-title">' + escapeHtml(displayTitle) + kindTag + '</div>' +
+              (metaParts.length ? '<div class="product-meta">' + escapeHtml(metaParts.join(' · ')) + '</div>' : '') +
+            '</td>' +
+            '<td>' + statusBadge + '</td>' +
+            '<td>' + issuesHtml + '</td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      function csvEscape(val) {
+        var s = String(val == null ? '' : val);
+        if (/[",\r\n;]/.test(s)) {
+          return '"' + s.replace(/"/g, '""') + '"';
+        }
+        return s;
+      }
+
+      function downloadReportCsv() {
+        if (!state.rows.length) return;
+        var headers = I18N[state.lang].csvHeaders;
+        var checks = I18N[state.lang].checks;
+        var lines = [headers.map(csvEscape).join(',')];
+
+        state.rows.forEach(function (row) {
+          if (row.issues.length === 0) return;
+          var exportTitle = row.title || row.parentTitle || t('untitledRow');
+          if (row.rowKind === 'variant' && row.variantLabel) {
+            exportTitle += ' (' + row.variantLabel + ')';
+          }
+          row.issues.forEach(function (iss) {
+            var sev = iss.severity === 'error' ? t('badgeError') : t('badgeWarn');
+            lines.push([
+              row.csvRow,
+              row.handle,
+              exportTitle,
+              row.sku,
+              sev,
+              checks[iss.type] || iss.type,
+              formatMessage(iss)
+            ].map(csvEscape).join(','));
+          });
+        });
+
+        if (lines.length === 1) {
+          lines.push(['', '', '', '', t('badgeOk'), '', t('noIssuesFound')].map(csvEscape).join(','));
+        }
+
+        var blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        var baseName = (state.fileName || 'shopify-products').replace(/\.csv$/i, '').replace(/[^a-zA-Z0-9_-]+/g, '-');
+        a.href = url;
+        a.download = I18N[state.lang].csvFilePrefix + baseName + '.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 1000);
+      }
+
+      function showError(key) {
+        state.errorKey = key;
+        els.errorBox.textContent = t(key);
+        els.errorBox.classList.add('visible');
+        els.resultsSection.classList.remove('visible');
+      }
+
+      function clearError() {
+        state.errorKey = null;
+        els.errorBox.textContent = '';
+        els.errorBox.classList.remove('visible');
+      }
+
+      function handleFile(file) {
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (e) {
+          analyzeCsv(String(e.target.result || ''), file.name);
+        };
+        reader.readAsText(file, 'UTF-8');
+      }
+
+      function applyLanguage(lang) {
+        state.lang = lang === 'nl' ? 'nl' : 'en';
+        document.documentElement.lang = state.lang;
+        document.title = t('pageTitle');
+
+        els.langSwitch.setAttribute('aria-label', t('ariaLangSwitch'));
+        els.dropZone.setAttribute('aria-label', t('ariaUploadZone'));
+        els.statusFilter.setAttribute('aria-label', t('ariaStatusFilter'));
+
+        els.langBtns.forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === state.lang);
+        });
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (I18N[state.lang][key]) {
+            el.textContent = I18N[state.lang][key];
+          }
+        });
+
+        els.searchInput.placeholder = t('searchPlaceholder');
+        renderChecksStrip();
+
+        if (state.errorKey) {
+          els.errorBox.textContent = t(state.errorKey);
+        }
+        if (state.rows.length > 0) {
+          renderResults();
+        }
+      }
+
+      els.langBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLanguage(btn.getAttribute('data-lang'));
+        });
+      });
+
+      els.chooseFileBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        els.fileInput.click();
+      });
+
+      els.sampleBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        analyzeCsv(SAMPLE_CSV, 'shopify-sample-products.csv');
+      });
+
+      els.dropZone.addEventListener('click', function () {
+        els.fileInput.click();
+      });
+
+      els.dropZone.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          els.fileInput.click();
+        }
+      });
+
+      els.dropZone.addEventListener('dragover', function (e) {
+        e.preventDefault();
+        els.dropZone.classList.add('dragover');
+      });
+
+      els.dropZone.addEventListener('dragleave', function () {
+        els.dropZone.classList.remove('dragover');
+      });
+
+      els.dropZone.addEventListener('drop', function (e) {
+        e.preventDefault();
+        els.dropZone.classList.remove('dragover');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      els.fileInput.addEventListener('change', function () {
+        if (els.fileInput.files && els.fileInput.files[0]) {
+          handleFile(els.fileInput.files[0]);
+        }
+      });
+
+      els.breakdownList.addEventListener('click', function (e) {
+        var btn = e.target.closest('.breakdown-pill');
+        if (!btn) return;
+        state.activeType = btn.getAttribute('data-type') || 'all';
+        if (state.activeType !== 'all' && state.statusFilter === 'clean') {
+          state.statusFilter = 'issues';
+          els.statusFilter.value = 'issues';
+        }
+        renderResults();
+      });
+
+      els.searchInput.addEventListener('input', function () {
+        state.search = els.searchInput.value;
+        renderResults();
+      });
+
+      els.statusFilter.addEventListener('change', function () {
+        state.statusFilter = els.statusFilter.value;
+        if (state.statusFilter === 'clean') {
+          state.activeType = 'all';
+        }
+        renderResults();
+      });
+
+      els.downloadBtn.addEventListener('click', downloadReportCsv);
+
+      els.resetBtn.addEventListener('click', function () {
+        state.rows = [];
+        state.fileName = '';
+        els.fileInput.value = '';
+        els.resultsSection.classList.remove('visible');
+        clearError();
+      });
+
+      applyLanguage('en');
+    })();
+  </script>
+</body>
+</html>

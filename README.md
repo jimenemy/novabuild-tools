@@ -1,9 +1,12 @@
 # NovaBuild Free E-Commerce, EU Compliance & DNS Tools
 
-Live public web app (**6 SEO-optimized pages, 100/100 technical SEO, zero tracking, 100% browser-private**):
+Live public web app (**9 SEO-optimized pages, 100/100 technical SEO, zero tracking, 100% browser-private**):
 
 - **All-in-One Hub:** https://jimenemy.github.io/novabuild-tools/
 - **Shopify Product CSV Auditor & Auto-Fixer:** https://jimenemy.github.io/novabuild-tools/shopify-csv-fixer/
+- **Google Shopping CSV Checker for Shopify (EN/NL):** https://jimenemy.github.io/novabuild-tools/google-shopping-csv-checker/
+- **Shopify SEO Title & Meta Description CSV Checker:** https://jimenemy.github.io/novabuild-tools/shopify-seo-csv-checker/
+- **Shopify CSV Image Download Errors Guide:** https://jimenemy.github.io/novabuild-tools/shopify-csv-image-errors/
 - **Belgian & EU Peppol BIS 3.0 UBL XML Validator & Viewer:** https://jimenemy.github.io/novabuild-tools/peppol-xml-validator/
 - **Bulk EU VAT, Belgian KBO Mod-97 & IBAN Checker:** https://jimenemy.github.io/novabuild-tools/eu-vat-kbo-iban-validator/
 - **AI Search (GEO) `llms.txt` & AI Crawler `robots.txt` Generator:** https://jimenemy.github.io/novabuild-tools/llms-txt-generator/
