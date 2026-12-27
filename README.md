@@ -1,6 +1,6 @@
 # NovaBuild Free E-Commerce, EU Compliance & DNS Tools
 
-Live public web app (**11 SEO-optimized pages, 100/100 technical SEO, zero tracking, 100% browser-private**):
+Live public web app (**12 SEO-optimized pages, 100/100 technical SEO, zero tracking, 100% browser-private**):
 
 - **All-in-One Hub:** https://jimenemy.github.io/novabuild-tools/
 - **Shopify Product CSV Auditor & Auto-Fixer:** https://jimenemy.github.io/novabuild-tools/shopify-csv-fixer/
@@ -9,6 +9,7 @@ Live public web app (**11 SEO-optimized pages, 100/100 technical SEO, zero track
 - **Shopify CSV Image Download Errors Guide:** https://jimenemy.github.io/novabuild-tools/shopify-csv-image-errors/
 - **Free Barcode & GTIN Checker (EAN-8, UPC-A, EAN-13):** https://jimenemy.github.io/novabuild-tools/barcode-checker/
 - **Shopify Duplicate & Blank SKU Errors Guide:** https://jimenemy.github.io/novabuild-tools/shopify-sku-errors/
+- **Shelf Label Price-List Checker & A4 Test Sheet (EN/NL):** https://jimenemy.github.io/novabuild-tools/shelf-labels/
 - **Belgian & EU Peppol BIS 3.0 UBL XML Validator & Viewer:** https://jimenemy.github.io/novabuild-tools/peppol-xml-validator/
 - **Bulk EU VAT, Belgian KBO Mod-97 & IBAN Checker:** https://jimenemy.github.io/novabuild-tools/eu-vat-kbo-iban-validator/
 - **AI Search (GEO) `llms.txt` & AI Crawler `robots.txt` Generator:** https://jimenemy.github.io/novabuild-tools/llms-txt-generator/
@@ -22,6 +23,7 @@ Live public web app (**11 SEO-optimized pages, 100/100 technical SEO, zero track
 - [Website GDPR, Cookie Consent, Legal & Security Header Auditor](https://apify.com/novabuild-studio/website-gdpr-cookie-security-auditor)
 - Full Apify Store profile: https://apify.com/novabuild-studio
 
-## Paid Service
+## Paid Services
 - **NovaBuild Studio Fixed €79 Shopify Product Check:** https://ixhysp-b1.myshopify.com/products/shopify-product-check (EN) · https://ixhysp-b1.myshopify.com/nl/products/shopify-product-check (NL)
+- **NovaBuild Studio Fixed €29 Print-Ready Shelf Labels (up to 100 products):** https://ixhysp-b1.myshopify.com/products/shelf-labels (EN) · https://ixhysp-b1.myshopify.com/nl/products/shelf-labels (NL)
 - **Email-only support:** `novabuildstudio@outlook.com`

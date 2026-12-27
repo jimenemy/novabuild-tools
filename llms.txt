@@ -10,6 +10,7 @@
 - [Fix Shopify CSV Image Download Errors (Image Src Guide)](https://jimenemy.github.io/novabuild-tools/shopify-csv-image-errors/): Step-by-step troubleshooting guide for Shopify Image Src download, getaddrinfo, and blank Src CSV import errors.
 - [Free Barcode & GTIN Checker (EAN-8, UPC-A, EAN-13, GTIN-14)](https://jimenemy.github.io/novabuild-tools/barcode-checker/): Browser-private GS1 check-digit validator that detects invalid barcodes, duplicates, and Excel-stripped leading zeros with clean CSV export.
 - [Fix Shopify Duplicate & Blank SKU Errors (CSV Guide)](https://jimenemy.github.io/novabuild-tools/shopify-sku-errors/): Step-by-step guide to fixing Shopify duplicate SKU warnings and "SKU can't be blank" errors safely in product CSV exports.
+- [Free Shelf Label Price-List Checker & A4 Test Sheet (EN/NL)](https://jimenemy.github.io/novabuild-tools/shelf-labels/): Free true-size A4 printer test sheets (EN/NL, 5 cm ruler), browser-private CSV price-list checker for missing or conflicting prices, old-vs-new price diff tool, and clean 4-column export for €29 print-ready shelf labels.
 - [Belgian & EU Peppol BIS 3.0 UBL XML Invoice Validator & Viewer](https://jimenemy.github.io/novabuild-tools/peppol-xml-validator/): Checks 14 basic EN 16931 / Peppol BIS Billing 3.0 points for Invoice (380) and CreditNote (381) XML documents and renders a readable preview.
 - [Bulk EU VAT, Belgian KBO Mod-97, Peppol Endpoint & IBAN Checker](https://jimenemy.github.io/novabuild-tools/eu-vat-kbo-iban-validator/): Offline batch checksum validation, Peppol 0208/9925 ID conversion, and CSV export for up to 500 identifiers.
 - [AI Search (GEO) llms.txt & AI Crawler robots.txt Generator](https://jimenemy.github.io/novabuild-tools/llms-txt-generator/): Builds valid /llms.txt and AI crawler policies for ChatGPT Search, Perplexity, Claude, and Google AI Overviews.
@@ -22,7 +23,9 @@
 - [EU Public Tenders (TED) Search & Procurement Enricher](https://apify.com/novabuild-studio/eu-public-tenders-ted-enricher): Live EU public procurement search via official TED API v3 extracting buyer names, cities, emails, CPV codes, deadlines, and PDF/HTML links.
 - [Website GDPR, Cookie Consent, Legal & Security Header Auditor](https://apify.com/novabuild-studio/website-gdpr-cookie-security-auditor): Bulk technical website check for 26 cookie banner tools, trackers in page source, legal links, and 6 HTTP security headers (technical check, no legal advice).
 
-## Paid Service
+## Paid Services
 - [NovaBuild Studio €79 Shopify Product Check (EN)](https://ixhysp-b1.myshopify.com/products/shopify-product-check): Fixed €79 audit and clean CSV up to 1,000 rows, no store login needed.
 - [NovaBuild Studio €79 Shopify Product Check (NL)](https://ixhysp-b1.myshopify.com/nl/products/shopify-product-check): Nederlandstalige €79 productlijst-controle en herstel.
+- [NovaBuild Studio €29 Print-Ready Shelf Labels (EN)](https://ixhysp-b1.myshopify.com/products/shelf-labels): Up to 100 print-ready A4 shelf labels in walking order from your CSV price list (63x38, 105x38, or 64x69 mm) with free true-size test sheet.
+- [NovaBuild Studio €29 Schapkaartjes uit je prijslijst (NL)](https://ixhysp-b1.myshopify.com/nl/products/shelf-labels): Tot 100 printklare A4 schapkaartjes op wandelvolgorde vanuit je prijslijst met gratis proefvel op ware grootte.
 - Contact (email only): novabuildstudio@outlook.com

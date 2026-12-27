@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Shelf Label Price-List Checker &amp; A4 Test Sheet</title>
+  <meta name="description" content="Free browser-private shelf label CSV checker &amp; true-size A4 printer test sheet (EN/NL). Find price errors, compare old vs new lists, or order 100 labels (€29).">
+  <meta property="og:title" content="Free Shelf Label Price-List Checker &amp; A4 Test Sheet — NovaBuild Tools">
+  <meta property="og:description" content="Download the free true-size A4 printer test sheet (EN/NL), check your CSV for missing or conflicting prices, compare old vs new lists, or order up to 100 print-ready shelf labels for €29.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jimenemy.github.io/novabuild-tools/shelf-labels/">
+  <meta property="og:image" content="https://jimenemy.github.io/novabuild-tools/shelf-labels/novabuild-shelf-labels-example.png">
+  <link rel="canonical" href="https://jimenemy.github.io/novabuild-tools/shelf-labels/">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .hero-split { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.95fr); gap: 20px; align-items: center; margin-bottom: 20px; }
+    @media (max-width: 780px) { .hero-split { grid-template-columns: 1fr; } }
+    .hero-img-card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+    .hero-img-card img { width: 100%; height: auto; display: block; border-radius: 7px; }
+    .hero-img-cap { margin: 8px 2px 0; font-size: 12px; color: var(--muted); }
+    .size-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+    .size-chip { background: var(--inset); border: 1px solid var(--line); border-radius: 7px; padding: 6px 10px; font-size: 12.5px; color: var(--ink); }
+    .size-chip strong { color: var(--gold); }
+    .mode-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .mode-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .mode-btn { padding: 7px 13px; border-radius: 7px; border: 1px solid var(--line); background: var(--inset); color: var(--ink); font: 650 13.5px/1.2 var(--font-head); cursor: pointer; }
+    .mode-btn.active { background: var(--accent); border-color: var(--gold); color: #fff; }
+    .size-select-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+    .size-select-row label { font: 600 13.5px/1.2 var(--font-head); color: var(--muted); }
+    .size-select-row select { background: var(--inset); color: var(--ink); border: 1px solid var(--line); border-radius: 7px; padding: 7px 10px; font: 400 13.5px/1.3 var(--font-body); }
+    .diff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .diff-box label { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font: 650 13.5px/1.2 var(--font-head); }
+    .preview-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 16px; align-items: start; margin-bottom: 14px; }
+    @media (max-width: 780px) { .preview-grid { grid-template-columns: 1fr; } }
+    .label-stage { background: var(--inset); border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .label-stage-title { width: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
+    .shelf-card { background: #ffffff; color: #111827; border: 1.5px solid #cbd5e1; border-radius: 4px; padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35); }
+    .shelf-card.size-63x38 { width: 224px; min-height: 135px; }
+    .shelf-card.size-105x38 { width: 292px; min-height: 112px; }
+    .shelf-card.size-64x69 { width: 220px; min-height: 228px; }
+    .sc-name { font: 700 14px/1.25 var(--font-body); color: #0f172a; overflow-wrap: anywhere; }
+    .sc-price { font: 800 30px/1.05 var(--font-head); color: #0b2e26; text-align: right; margin: 6px 0 2px; }
+    .sc-unit { font-size: 11.5px; color: #475569; text-align: right; min-height: 15px; }
+    .sc-foot { border-top: 1px solid #cbd5e1; margin-top: 6px; padding-top: 4px; display: flex; justify-content: space-between; font-size: 11px; color: #475569; }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+    .f-pill { padding: 4px 10px; border-radius: 99px; border: 1px solid var(--line); background: var(--inset); color: var(--muted); font: 600 12px/1.3 var(--font-head); cursor: pointer; }
+    .f-pill.active { border-color: var(--gold); color: var(--ink); background: var(--accent); }
+    tr.clickable-row { cursor: pointer; }
+    tr.clickable-row:hover { background: rgba(29, 100, 86, 0.22); }
+    .lang-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+    .lang-btn { padding: 7px 11px; background: var(--inset); color: var(--muted); border: 0; font: 700 12.5px/1 var(--font-head); cursor: pointer; }
+    .lang-btn.active { background: var(--accent); color: #fff; }
+    .note-box { background: rgba(240, 185, 11, 0.08); border: 1px solid rgba(240, 185, 11, 0.35); border-radius: 8px; padding: 10px 12px; font-size: 13px; color: var(--ink); margin-top: 10px; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "NovaBuild Free Shelf Label Price-List Checker & Test Sheet",
+        "url": "https://jimenemy.github.io/novabuild-tools/shelf-labels/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "creator": {
+          "@type": "Organization",
+          "name": "NovaBuild Studio",
+          "url": "https://jimenemy.github.io/novabuild-tools/",
+          "email": "novabuildstudio@outlook.com"
+        }
+      },
+      {
+        "@type": "Service",
+        "name": "Print-Ready Shelf Labels from Your Price List (Up to 100 Products)",
+        "provider": {
+          "@type": "Organization",
+          "name": "NovaBuild Studio",
+          "email": "novabuildstudio@outlook.com"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "29.00",
+          "priceCurrency": "EUR",
+          "url": "https://ixhysp-b1.myshopify.com/products/shelf-labels"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I test whether the shelf labels fit my shelf rail before ordering?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Download the free A4 test sheet PDF (EN or NL), print it at 100% actual size, check the 5 cm calibration ruler, cut out one of the three label sizes (63 x 38 mm, 105 x 38 mm, or 64 x 69 mm), and slide it into your shelf rail."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this price-list checker upload my prices or supplier CSV to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Both the price-list checker and the old-vs-new price comparison run 100% locally in your browser. Your CSV files never leave your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is included in the €29 print-ready shelf labels service?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For €29 flat you receive a print-ready A4 PDF for up to 100 products in your chosen rail size (63 x 38 mm, 105 x 38 mm, or 64 x 69 mm), arranged in shelf walking order so cut stacks align without sorting, pre-checked for missing or conflicting prices, delivered by email within 3 working days with one free correction round within 14 days."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../" style="text-decoration:none;color:inherit">
+        <span class="brand-mark" aria-hidden="true">NB</span>
+        <div>
+          <strong>NovaBuild Tools</strong>
+          <span class="sub" data-i18n="brandSub">100% Private In-Browser E-Commerce &amp; Retail Utilities</span>
+        </div>
+      </a>
+      <div class="actions" style="margin-top:0">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" id="lang-en" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" id="lang-nl" data-lang="nl">NL</button>
+        </div>
+        <a class="btn btn-gold" id="top-order-btn" href="https://ixhysp-b1.myshopify.com/products/shelf-labels" target="_blank" rel="noopener noreferrer" data-i18n="topCta">Order 100 Shelf Labels — €29</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-split">
+        <div>
+          <h1 data-i18n="h1">Free Shelf Label Price-List Checker &amp; A4 Test Sheet</h1>
+          <p class="lead" data-i18n="lead">First test if the labels fit your shelf rail for free, check your CSV price list for missing or conflicting prices, or compare an old and new list to replace only changed prices — <strong>100% locally in your browser</strong>.</p>
+          <div class="size-chips">
+            <span class="size-chip"><strong>63 × 38 mm</strong> · <span data-i18n="chip1">39 mm shelf rail (20/sheet)</span></span>
+            <span class="size-chip"><strong>105 × 38 mm</strong> · <span data-i18n="chip2">14-up perforated A4</span></span>
+            <span class="size-chip"><strong>64 × 69 mm</strong> · <span data-i18n="chip3">larger holders (12/sheet)</span></span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-green" href="novabuild-shelf-label-test-sheet.pdf" target="_blank" rel="noopener noreferrer" data-i18n="pdfEn">Free A4 Test Sheet PDF (EN)</a>
+            <a class="btn btn-outline" href="novabuild-schapkaartjes-proefvel.pdf" target="_blank" rel="noopener noreferrer" data-i18n="pdfNl">Gratis Proefvel PDF (NL)</a>
+            <a class="btn btn-gold" id="hero-order-btn" href="https://ixhysp-b1.myshopify.com/products/shelf-labels" target="_blank" rel="noopener noreferrer" data-i18n="heroOrder">Order Up to 100 Labels — €29</a>
+          </div>
+        </div>
+        <div class="hero-img-card">
+          <img src="novabuild-shelf-labels-example.png" alt="Drawing of a shop shelf with almonds, coffee beans and oats, each with a price label in the shelf rail. The products are made up." width="1024" height="1024">
+          <p class="hero-img-cap" data-i18n="imgCap">Print the free test sheet at 100% A4, verify the 5 cm ruler, and slide a sample label into your shelf rail before ordering.</p>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="NovaBuild Free Tools">
+        <a class="tab" href="../" data-i18n="navAll">All Free Tools</a>
+        <a class="tab" href="../shopify-csv-fixer/">Shopify CSV Fixer</a>
+        <a class="tab" href="../barcode-checker/">Barcode &amp; GTIN Checker</a>
+        <a class="tab" href="../shopify-sku-errors/">Shopify SKU Guide</a>
+        <a class="tab active" href="./" data-i18n="navHere">Shelf Label Checker &amp; Test Sheet</a>
+      </nav>
+    </section>
+
+    <section class="panel active" aria-label="Shelf Label Price-List Checker">
+      <div class="mode-bar">
+        <div class="mode-tabs" role="tablist" aria-label="Checker mode">
+          <button type="button" class="mode-btn active" id="mode-check" role="tab" aria-selected="true" data-i18n="modeCheck">1. Check Price List CSV</button>
+          <button type="button" class="mode-btn" id="mode-diff" role="tab" aria-selected="false" data-i18n="modeDiff">2. Compare Old vs. New List (Only Changed)</button>
+        </div>
+        <div class="size-select-row" style="margin:0">
+          <label for="rail-size" data-i18n="railLabel">Label size:</label>
+          <select id="rail-size">
+            <option value="63x38" data-per-sheet="20">63 × 38 mm (39 mm rail · 20/sheet)</option>
+            <option value="105x38" data-per-sheet="14">105 × 38 mm (perforated · 14/sheet)</option>
+            <option value="64x69" data-per-sheet="12">64 × 69 mm (large holder · 12/sheet)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- MODE 1: SINGLE PRICE LIST CHECK -->
+      <div id="view-check">
+        <div class="panel-head">
+          <div>
+            <h2 data-i18n="checkH2">Check Your Price List Before Ordering Shelf Labels</h2>
+            <p class="muted" data-i18n="checkDesc">Paste or upload a CSV with <code>Product name</code>, <code>Selling price</code>, <code>Article number</code> (SKU), and optional <code>Unit price</code>. Detects missing/zero prices, duplicate SKUs with conflicting prices, missing names, and calculates A4 sheet counts.</p>
+          </div>
+          <div class="actions" style="margin-top:0">
+            <label class="btn btn-outline file-label"><span data-i18n="uploadCsv">Upload .CSV</span> <input type="file" id="single-file" accept=".csv,.txt,text/csv"></label>
+            <button type="button" class="btn btn-outline" id="single-sample" data-i18n="loadSample">Load Sample Price List</button>
+          </div>
+        </div>
+
+        <textarea id="single-input" class="codebox" rows="7" placeholder="Product name,Selling price,Article number,Unit price&#10;Roasted almonds 250 g,€ 4.75,NB-1005,€ 19.00 / kg"></textarea>
+
+        <div class="actions">
+          <button type="button" class="btn btn-gold" id="single-run" data-i18n="runCheck">Check Price List</button>
+          <button type="button" class="btn btn-green" id="single-export" disabled data-i18n="exportClean">Download Clean 4-Column CSV</button>
+          <span class="muted small" id="single-status"></span>
+        </div>
+      </div>
+
+      <!-- MODE 2: OLD VS NEW PRICE LIST DIFF -->
+      <div id="view-diff" class="hidden">
+        <div class="panel-head">
+          <div>
+            <h2 data-i18n="diffH2">Compare Old vs. New Price List — Replace Only Changed Labels</h2>
+            <p class="muted" data-i18n="diffDesc">Load your previous and updated CSV lists to see only new products and price changes, so you only order labels for items that actually changed.</p>
+          </div>
+          <div class="actions" style="margin-top:0">
+            <button type="button" class="btn btn-outline" id="diff-sample" data-i18n="loadDiffSample">Load Sample Old vs. New</button>
+          </div>
+        </div>
+
+        <div class="diff-grid">
+          <div class="diff-box">
+            <label>
+              <span data-i18n="oldLabel">Old Price List (CSV)</span>
+              <span class="btn btn-outline btn-sm file-label"><span data-i18n="uploadShort">Upload</span> <input type="file" id="old-file" accept=".csv,.txt,text/csv"></span>
+            </label>
+            <textarea id="old-input" class="codebox" rows="6" placeholder="Product name,Selling price,Article number,Unit price"></textarea>
+          </div>
+          <div class="diff-box">
+            <label>
+              <span data-i18n="newLabel">New Price List (CSV)</span>
+              <span class="btn btn-outline btn-sm file-label"><span data-i18n="uploadShort">Upload</span> <input type="file" id="new-file" accept=".csv,.txt,text/csv"></span>
+            </label>
+            <textarea id="new-input" class="codebox" rows="6" placeholder="Product name,Selling price,Article number,Unit price"></textarea>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-gold" id="diff-run" data-i18n="runDiff">Compare Price Lists</button>
+          <button type="button" class="btn btn-green" id="diff-export" disabled data-i18n="exportChanged">Download Only Changed &amp; New CSV</button>
+          <span class="muted small" id="diff-status"></span>
+        </div>
+      </div>
+
+      <!-- SHARED RESULTS AREA -->
+      <div id="results-area" class="results hidden">
+        <div class="preview-grid">
+          <div>
+            <div class="kpi-row" id="kpi-row"></div>
+            <div id="diff-note" class="note-box hidden"></div>
+          </div>
+          <div class="label-stage">
+            <div class="label-stage-title">
+              <span data-i18n="previewTitle">Single-label preview (click any row)</span>
+              <strong id="preview-size-tag">63 × 38 mm</strong>
+            </div>
+            <div id="shelf-card" class="shelf-card size-63x38">
+              <div class="sc-name" id="sc-name">Roasted almonds, 250 g</div>
+              <div>
+                <div class="sc-price" id="sc-price">€ 4.75</div>
+                <div class="sc-unit" id="sc-unit">€ 19.00 / kg</div>
+                <div class="sc-foot">
+                  <span data-i18n="skuTag">SKU</span>
+                  <span id="sc-sku">NB-1005</span>
+                </div>
+              </div>
+            </div>
+            <p class="muted small" style="margin:2px 0 0;text-align:center" data-i18n="previewSub">Visual preview only. Full print-ready A4 sheets in cut &amp; shelf walking order are delivered as PDF (€29 / up to 100 items).</p>
+          </div>
+        </div>
+
+        <div class="filter-pills" id="filter-pills"></div>
+        <div class="table-wrap">
+          <table>
+            <thead id="res-thead"></thead>
+            <tbody id="res-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="cta-strip">
+        <div>
+          <strong data-i18n="ctaHead">Ready for print-ready A4 shelf labels in walking order? €29 flat (up to 100 products)</strong>
+          <p class="muted small" data-i18n="ctaSub">Send your clean 4-column CSV after ordering. We check every row, format your chosen rail size (63 × 38, 105 × 38, or 64 × 69 mm) so cut stacks match your shelves without sorting, and email your A4 PDF within 3 working days — including 1 free correction round within 14 days.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-gold" href="https://ixhysp-b1.myshopify.com/products/shelf-labels" target="_blank" rel="noopener noreferrer" data-i18n="orderEn">Order Shelf Labels (€29 EN)</a>
+          <a class="btn btn-outline" href="https://ixhysp-b1.myshopify.com/nl/products/shelf-labels" target="_blank" rel="noopener noreferrer" data-i18n="orderNl">Bestel Schapkaartjes (€29 NL)</a>
+          <a class="btn btn-outline" href="mailto:novabuildstudio@outlook.com?subject=Shelf%20labels%20question" data-i18n="emailBtn">Email NovaBuild Studio</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="api-showcase" aria-label="How the €29 Shelf Label Service Works">
+      <h2 data-i18n="howH2">How It Works (From Price List to Shelf Rail in 3 Steps)</h2>
+      <div class="api-grid">
+        <article class="api-card">
+          <div>
+            <h3 data-i18n="step1H">1. Test Fit for Free on A4</h3>
+            <p data-i18n="step1P">Print the free EN or NL test sheet at 100% scale, verify the 5 cm calibration bar, cut out a sample label, and slide it into your shelf rail.</p>
+          </div>
+          <a class="btn btn-outline btn-sm" id="step1-pdf-btn" href="novabuild-shelf-label-test-sheet.pdf" target="_blank" rel="noopener noreferrer" data-i18n="step1Btn">Open Free Test Sheet (PDF)</a>
+        </article>
+        <article class="api-card">
+          <div>
+            <h3 data-i18n="step2H">2. Check &amp; Export Clean CSV</h3>
+            <p data-i18n="step2P">Use the free checker above to catch missing prices or one article number with two different prices, then export only the 4 needed columns (no cost prices needed).</p>
+          </div>
+          <a class="btn btn-outline btn-sm" href="../barcode-checker/" data-i18n="step2Btn">Also Check Barcodes (EAN/UPC)</a>
+        </article>
+        <article class="api-card">
+          <div>
+            <h3 data-i18n="step3H">3. Receive Cut-Order A4 PDF (€29)</h3>
+            <p data-i18n="step3P">Order up to 100 labels for €29 and email your CSV with your order number. Cut all sheets in one stack, pile them up, and walk along your shelves with zero sorting.</p>
+          </div>
+          <a class="btn btn-gold btn-sm" id="card-order-btn" href="https://ixhysp-b1.myshopify.com/products/shelf-labels" target="_blank" rel="noopener noreferrer" data-i18n="step3Btn">Order on NovaBuild Studio (€29)</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="api-showcase" aria-label="Shelf Labels Frequently Asked Questions">
+      <h2 data-i18n="faqH2">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details open>
+          <summary data-i18n="faq1Q">Which shelf rail sizes are supported and how many A4 sheets do 100 products take?</summary>
+          <p class="muted small" data-i18n="faq1A">Three standard sizes are supported: 63 × 38 mm (fits common 39 mm shelf rails — 5 A4 sheets for 100 products), 105 × 38 mm (fits 14-up perforated sheets — 8 sheets for 100 products), and 64 × 69 mm (larger holders — 9 sheets for 100 products).</p>
+        </details>
+        <details>
+          <summary data-i18n="faq2Q">Does this page upload my CSV price list anywhere?</summary>
+          <p class="muted small" data-i18n="faq2A">No. Everything in this checker runs 100% locally inside your browser. Zero files or prices are uploaded, stored, or tracked.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq3Q">What is not included in the €29 digital PDF service?</summary>
+          <p class="muted small" data-i18n="faq3A">Paper, physical printed cards, logos, and barcodes are not included. Labels do not auto-update when prices change — simply compare your old and new lists above and re-order only the changed products.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p><strong>NovaBuild Studio</strong> (Balen, Belgium) · Enterprise No. <code>BE 1045.563.790</code> · <a href="../">All Free Tools</a></p>
+      <p class="muted small">Email-only support: <a href="mailto:novabuildstudio@outlook.com">novabuildstudio@outlook.com</a> · <a href="https://ixhysp-b1.myshopify.com/products/shelf-labels" target="_blank" rel="noopener noreferrer">€29 Shelf Labels (EN)</a> · <a href="https://ixhysp-b1.myshopify.com/nl/products/shelf-labels" target="_blank" rel="noopener noreferrer">€29 Schapkaartjes (NL)</a> · <a href="https://ixhysp-b1.myshopify.com/products/shopify-product-check" target="_blank" rel="noopener noreferrer">€79 Full Catalog Fix</a> · <a href="https://ixhysp-b1.myshopify.com/pages/contact" target="_blank" rel="noopener noreferrer">Company details and contact</a></p>
+      <p class="muted small" id="privacy">Privacy: what you paste or open here stays in your browser. This page has no cookies and no analytics. GitHub hosts it and logs visitors’ IP addresses for security, see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub privacy statement</a>.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const I18N = {
+        en: {
+          brandSub: '100% Private In-Browser E-Commerce & Retail Utilities',
+          topCta: 'Order 100 Shelf Labels — €29',
+          h1: 'Free Shelf Label Price-List Checker & A4 Test Sheet',
+          lead: 'First test if the labels fit your shelf rail for free, check your CSV price list for missing or conflicting prices, or compare an old and new list to replace only changed prices — <strong>100% locally in your browser</strong>.',
+          chip1: '39 mm shelf rail (20/sheet)',
+          chip2: '14-up perforated A4',
+          chip3: 'larger holders (12/sheet)',
+          pdfEn: 'Free A4 Test Sheet PDF (EN)',
+          pdfNl: 'Gratis Proefvel PDF (NL)',
+          heroOrder: 'Order Up to 100 Labels — €29',
+          imgCap: 'Print the free test sheet at 100% A4, verify the 5 cm ruler, and slide a sample label into your shelf rail before ordering.',
+          navAll: 'All Free Tools',
+          navHere: 'Shelf Label Checker & Test Sheet',
+          modeCheck: '1. Check Price List CSV',
+          modeDiff: '2. Compare Old vs. New List (Only Changed)',
+          railLabel: 'Label size:',
+          checkH2: 'Check Your Price List Before Ordering Shelf Labels',
+          checkDesc: 'Paste or upload a CSV with <code>Product name</code>, <code>Selling price</code>, <code>Article number</code> (SKU), and optional <code>Unit price</code>. Detects missing/zero prices, duplicate SKUs with conflicting prices, missing names, and calculates A4 sheet counts.',
+          uploadCsv: 'Upload .CSV',
+          loadSample: 'Load Sample Price List',
+          runCheck: 'Check Price List',
+          exportClean: 'Download Clean 4-Column CSV',
+          diffH2: 'Compare Old vs. New Price List — Replace Only Changed Labels',
+          diffDesc: 'Load your previous and updated CSV lists to see only new products and price changes, so you only order labels for items that actually changed.',
+          loadDiffSample: 'Load Sample Old vs. New',
+          oldLabel: 'Old Price List (CSV)',
+          newLabel: 'New Price List (CSV)',
+          uploadShort: 'Upload',
+          runDiff: 'Compare Price Lists',
+          exportChanged: 'Download Only Changed & New CSV',
+          previewTitle: 'Single-label preview (click any row)',
+          skuTag: 'SKU',
+          previewSub: 'Visual preview only. Full print-ready A4 sheets in cut & shelf walking order are delivered as PDF (€29 / up to 100 items).',
+          ctaHead: 'Ready for print-ready A4 shelf labels in walking order? €29 flat (up to 100 products)',
+          ctaSub: 'Send your clean 4-column CSV after ordering. We check every row, format your chosen rail size (63 × 38, 105 × 38, or 64 × 69 mm) so cut stacks match your shelves without sorting, and email your A4 PDF within 3 working days — including 1 free correction round within 14 days.',
+          orderEn: 'Order Shelf Labels (€29 EN)',
+          orderNl: 'Bestel Schapkaartjes (€29 NL)',
+          emailBtn: 'Email NovaBuild Studio',
+          howH2: 'How It Works (From Price List to Shelf Rail in 3 Steps)',
+          step1H: '1. Test Fit for Free on A4',
+          step1P: 'Print the free EN or NL test sheet at 100% scale, verify the 5 cm calibration bar, cut out a sample label, and slide it into your shelf rail.',
+          step1Btn: 'Open Free Test Sheet (PDF)',
+          step2H: '2. Check & Export Clean CSV',
+          step2P: 'Use the free checker above to catch missing prices or one article number with two different prices, then export only the 4 needed columns (no cost prices needed).',
+          step2Btn: 'Also Check Barcodes (EAN/UPC)',
+          step3H: '3. Receive Cut-Order A4 PDF (€29)',
+          step3P: 'Order up to 100 labels for €29 and email your CSV with your order number. Cut all sheets in one stack, pile them up, and walk along your shelves with zero sorting.',
+          step3Btn: 'Order on NovaBuild Studio (€29)',
+          faqH2: 'Frequently Asked Questions',
+          faq1Q: 'Which shelf rail sizes are supported and how many A4 sheets do 100 products take?',
+          faq1A: 'Three standard sizes are supported: 63 × 38 mm (fits common 39 mm shelf rails — 5 A4 sheets for 100 products), 105 × 38 mm (fits 14-up perforated sheets — 8 sheets for 100 products), and 64 × 69 mm (larger holders — 9 sheets for 100 products).',
+          faq2Q: 'Does this page upload my CSV price list anywhere?',
+          faq2A: 'No. Everything in this checker runs 100% locally inside your browser. Zero files or prices are uploaded, stored, or tracked.',
+          faq3Q: 'What is not included in the €29 digital PDF service?',
+          faq3A: 'Paper, physical printed cards, logos, and barcodes are not included. Labels do not auto-update when prices change — simply compare your old and new lists above and re-order only the changed products.',
+          kpiRows: 'Total rows',
+          kpiReady: 'Ready for labels',
+          kpiIssues: 'Issues to fix',
+          kpiSheets: 'Est. A4 sheets',
+          kpiChanged: 'New / price changed',
+          kpiRemoved: 'Possibly removed',
+          kpiUnchanged: 'Unchanged (skip)',
+          fAll: 'All',
+          fIssues: 'Issues',
+          fReady: 'Ready',
+          fChanged: 'New & Changed',
+          fRemoved: 'Possibly Removed',
+          fUnchanged: 'Unchanged',
+          stReady: 'Ready',
+          stMissingName: 'Missing product name',
+          stMissingPrice: 'Missing price',
+          stBadPrice: 'Invalid or zero price',
+          stConflictSku: 'Duplicate SKU with 2 prices',
+          stDupSku: 'Duplicate SKU (same price)',
+          stLongName: 'Long name (>55 chars)',
+          stNew: 'New product',
+          stPriceChanged: 'Price changed',
+          stRemoved: 'Possibly removed',
+          stUnchanged: 'Unchanged',
+          removedNote: 'Note: "Possibly removed" items are only reliable when both files are complete price lists (not partial updates).',
+          emptyErr: 'Paste or upload a CSV price list with at least a header row and one product row.',
+          diffEmptyErr: 'Provide both an old CSV and a new CSV to compare.',
+          orderUrl: 'https://ixhysp-b1.myshopify.com/products/shelf-labels',
+          headersOut: ['Product name', 'Selling price', 'Article number', 'Unit price']
+        },
+        nl: {
+          brandSub: '100% Lokale E-Commerce & Winkel-Hulpmiddelen in je Browser',
+          topCta: 'Bestel 100 Schapkaartjes — €29',
+          h1: 'Gratis Prijslijst-Checker & A4 Proefvel voor Schapkaartjes',
+          lead: 'Test eerst gratis of de kaartjes in je prijsrail passen, controleer je CSV-prijslijst op ontbrekende of dubbele prijzen, of vergelijk je oude en nieuwe lijst om alleen gewijzigde kaartjes te vervangen — <strong>100% lokaal in je browser</strong>.',
+          chip1: '39 mm prijsrail (20/vel)',
+          chip2: '14-vaks perforatievel A4',
+          chip3: 'grotere houders (12/vel)',
+          pdfEn: 'Free A4 Test Sheet PDF (EN)',
+          pdfNl: 'Gratis Proefvel PDF (NL)',
+          heroOrder: 'Bestel tot 100 Kaartjes — €29',
+          imgCap: 'Druk het gratis proefvel af op A4 (100%), controleer de meetlat van 5 cm en schuif een proefkaartje in je prijsrail vóór je bestelt.',
+          navAll: 'Alle Gratis Tools',
+          navHere: 'Schapkaartjes Checker & Proefvel',
+          modeCheck: '1. Prijslijst CSV controleren',
+          modeDiff: '2. Oud vs. Nieuw vergelijken (alleen wijzigingen)',
+          railLabel: 'Kaartmaat:',
+          checkH2: 'Controleer je prijslijst voordat je schapkaartjes bestelt',
+          checkDesc: 'Plak of upload een CSV met <code>Productnaam</code>, <code>Verkoopprijs</code>, <code>Artikelnummer</code> en optioneel <code>Eenheidsprijs</code>. Vindt ontbrekende/nulprijzen, één artikelnummer met twee prijzen, ontbrekende namen en rekent het aantal A4-vellen uit.',
+          uploadCsv: 'Upload .CSV',
+          loadSample: 'Laad voorbeeld-prijslijst',
+          runCheck: 'Controleer prijslijst',
+          exportClean: 'Download schone 4-koloms CSV',
+          diffH2: 'Vergelijk oude en nieuwe prijslijst — vervang alleen gewijzigde kaartjes',
+          diffDesc: 'Laad je vorige en nieuwe CSV-prijslijst om alleen nieuwe producten en prijswijzigingen te zien, zodat je geen ongewijzigde kaartjes opnieuw hoeft te bestellen.',
+          loadDiffSample: 'Laad voorbeeld Oud vs. Nieuw',
+          oldLabel: 'Oude prijslijst (CSV)',
+          newLabel: 'Nieuwe prijslijst (CSV)',
+          uploadShort: 'Upload',
+          runDiff: 'Vergelijk prijslijsten',
+          exportChanged: 'Download alleen nieuwe & gewijzigde CSV',
+          previewTitle: 'Voorbeeld van 1 kaartje (klik op een rij)',
+          skuTag: 'ART.NR.',
+          previewSub: 'Alleen visueel voorbeeld. De volledige printklare A4-pdf in snij- en wandelvolgorde leveren wij per mail (€29 / tot 100 producten).',
+          ctaHead: 'Klaar voor printklare A4 schapkaartjes in wandelvolgorde? €29 vast (tot 100 producten)',
+          ctaSub: 'Mail je schone 4-koloms CSV na bestelling. Wij controleren elke regel, zetten je gekozen maat (63 × 38, 105 × 38 of 64 × 69 mm) zo dat gesneden stapeltjes meteen kloppen zonder sorteren, en mailen je A4-pdf binnen 3 werkdagen — inclusief 1 gratis correctieronde binnen 14 dagen.',
+          orderEn: 'Order Shelf Labels (€29 EN)',
+          orderNl: 'Bestel Schapkaartjes (€29 NL)',
+          emailBtn: 'Mail NovaBuild Studio',
+          howH2: 'Zo werkt het (van prijslijst naar prijsrail in 3 stappen)',
+          step1H: '1. Test eerst gratis op A4',
+          step1P: 'Druk het gratis proefvel af op 100%, meet de balk van 5 cm na, knip een proefkaartje uit en schuif het in je prijsrail.',
+          step1Btn: 'Open Gratis Proefvel (PDF)',
+          step2H: '2. Controleer & exporteer schone CSV',
+          step2P: 'Gebruik de checker hierboven om ontbrekende prijzen of dubbele artikelnummers met verschillende prijzen te vinden en exporteer alleen de 4 nodige kolommen.',
+          step2Btn: 'Controleer ook streepjescodes (EAN/UPC)',
+          step3H: '3. Ontvang printklare A4-pdf (€29)',
+          step3P: 'Bestel tot 100 kaartjes voor €29 en mail je CSV met je bestelnummer. Snij alle vellen in één keer, leg de stapeltjes op elkaar en loop langs je rekken.',
+          step3Btn: 'Bestel bij NovaBuild Studio (€29)',
+          faqH2: 'Veelgestelde vragen',
+          faq1Q: 'Welke kaartmaten worden ondersteund en hoeveel A4-vellen zijn 100 producten?',
+          faq1A: 'Drie vaste maten: 63 × 38 mm (voor een gewone prijsrail van 39 mm — 5 A4-vellen voor 100 producten), 105 × 38 mm (voor perforatievellen met 14 kaartjes — 8 vellen voor 100 producten) en 64 × 69 mm (voor grotere houders — 9 vellen voor 100 producten).',
+          faq2Q: 'Stuurt deze pagina mijn prijslijst naar een server?',
+          faq2A: 'Nee. Alles in deze checker draait 100% lokaal in je eigen browser. Er worden geen bestanden of prijzen geüpload, bewaard of gevolgd.',
+          faq3Q: 'Wat zit er niet in de digitale pdf-dienst van €29?',
+          faq3A: 'Papier, gedrukte kaartjes, logo’s en streepjescodes zitten er niet in. Prijzen veranderen niet automatisch mee — vergelijk gewoon je oude en nieuwe lijst hierboven en bestel alleen de gewijzigde kaartjes opnieuw.',
+          kpiRows: 'Totaal regels',
+          kpiReady: 'Klaar voor kaartjes',
+          kpiIssues: 'Na te kijken',
+          kpiSheets: 'Geschatte A4-vellen',
+          kpiChanged: 'Nieuw / prijs gewijzigd',
+          kpiRemoved: 'Mogelijk verdwenen',
+          kpiUnchanged: 'Ongewijzigd (overslaan)',
+          fAll: 'Alles',
+          fIssues: 'Problemen',
+          fReady: 'Klaar',
+          fChanged: 'Nieuw & Gewijzigd',
+          fRemoved: 'Mogelijk verdwenen',
+          fUnchanged: 'Ongewijzigd',
+          stReady: 'Klaar',
+          stMissingName: 'Productnaam ontbreekt',
+          stMissingPrice: 'Prijs ontbreekt',
+          stBadPrice: 'Ongeldige of €0-prijs',
+          stConflictSku: 'Dubbel art.nr. met 2 prijzen',
+          stDupSku: 'Dubbel art.nr. (zelfde prijs)',
+          stLongName: 'Lange naam (>55 tekens)',
+          stNew: 'Nieuw product',
+          stPriceChanged: 'Prijs gewijzigd',
+          stRemoved: 'Mogelijk verdwenen',
+          stUnchanged: 'Ongewijzigd',
+          removedNote: 'Let op: "Mogelijk verdwenen" artikelen kloppen alleen als beide bestanden een volledige prijslijst zijn (geen deellijst).',
+          emptyErr: 'Plak of upload een CSV-prijslijst met minstens een kopregel en één productregel.',
+          diffEmptyErr: 'Vul zowel een oude als een nieuwe CSV-prijslijst in om te vergelijken.',
+          orderUrl: 'https://ixhysp-b1.myshopify.com/nl/products/shelf-labels',
+          headersOut: ['Productnaam', 'Verkoopprijs', 'Artikelnummer', 'Eenheidsprijs']
+        }
+      };
+
+      const SAMPLE_SINGLE = [
+        'Product name,Selling price,Article number,Unit price',
+        'Roasted almonds 250 g,€ 4.75,NB-1005,€ 19.00 / kg',
+        'Coffee beans 500 g,€ 9.40,NB-1067,€ 18.80 / kg',
+        'Rolled oats 1 kg,€ 3.20,NB-1024,€ 3.20 / kg',
+        'Wildflower honey 250 g,,NB-1040,€ 16.80 / kg',
+        'Roasted almonds 250 g (shelf B),€ 5.10,NB-1005,€ 20.40 / kg',
+        'Sea salt flakes 200 g,0.00,NB-1088,€ 12.00 / kg',
+        'Organic cold-pressed extra virgin Mediterranean olive oil 750 ml,€ 11.95,NB-1099,€ 15.93 / L'
+      ].join('\n');
+
+      const SAMPLE_OLD = [
+        'Product name,Selling price,Article number,Unit price',
+        'Roasted almonds 250 g,€ 4.50,NB-1005,€ 18.00 / kg',
+        'Coffee beans 500 g,€ 9.40,NB-1067,€ 18.80 / kg',
+        'Rolled oats 1 kg,€ 3.20,NB-1024,€ 3.20 / kg',
+        'Apple cider 750 ml,€ 3.10,NB-1031,€ 4.13 / L'
+      ].join('\n');
+
+      const SAMPLE_NEW = [
+        'Product name,Selling price,Article number,Unit price',
+        'Roasted almonds 250 g,€ 4.75,NB-1005,€ 19.00 / kg',
+        'Coffee beans 500 g,€ 9.40,NB-1067,€ 18.80 / kg',
+        'Rolled oats 1 kg,€ 3.20,NB-1024,€ 3.20 / kg',
+        'Dark chocolate 70% 100 g,€ 2.85,NB-1112,€ 28.50 / kg'
+      ].join('\n');
+
+      let lang = 'en';
+      let mode = 'check';
+      let currentFilter = 'all';
+      let lastSingle = null;
+      let lastDiff = null;
+
+      const $ = (id) => document.getElementById(id);
+
+      function t(key) {
+        return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+      }
+
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function applyLanguage(nextLang) {
+        lang = nextLang === 'nl' ? 'nl' : 'en';
+        document.documentElement.lang = lang;
+        $('lang-en').classList.toggle('active', lang === 'en');
+        $('lang-nl').classList.toggle('active', lang === 'nl');
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          const val = t(key);
+          if (key === 'lead' || key === 'checkDesc') el.innerHTML = val;
+          else el.textContent = val;
+        });
+        const orderUrl = t('orderUrl');
+        $('top-order-btn').href = orderUrl;
+        $('hero-order-btn').href = orderUrl;
+        $('card-order-btn').href = orderUrl;
+        $('step1-pdf-btn').href = lang === 'nl' ? 'novabuild-schapkaartjes-proefvel.pdf' : 'novabuild-shelf-label-test-sheet.pdf';
+        if (mode === 'check' && lastSingle) renderSingleResults();
+        if (mode === 'diff' && lastDiff) renderDiffResults();
+      }
+
+      function detectDelimiter(text) {
+        const firstLine = (text.split(/\r?\n/).find((l) => l.trim().length > 0) || '');
+        const counts = {
+          ',': (firstLine.match(/,/g) || []).length,
+          ';': (firstLine.match(/;/g) || []).length,
+          '\t': (firstLine.match(/\t/g) || []).length
+        };
+        if (counts[';'] > counts[','] && counts[';'] >= counts['\t']) return ';';
+        if (counts['\t'] > counts[','] && counts['\t'] > counts[';']) return '\t';
+        return ',';
+      }
+
+      function parseCsv(text) {
+        const clean = String(text || '').replace(/^\uFEFF/, '').trim();
+        if (!clean) return { headers: [], rows: [] };
+        const delim = detectDelimiter(clean);
+        const rows = [];
+        let row = [];
+        let cell = '';
+        let inQuotes = false;
+
+        for (let i = 0; i < clean.length; i++) {
+          const ch = clean[i];
+          const next = clean[i + 1];
+          if (inQuotes) {
+            if (ch === '"' && next === '"') {
+              cell += '"';
+              i++;
+            } else if (ch === '"') {
+              inQuotes = false;
+            } else {
+              cell += ch;
+            }
+          } else if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === delim) {
+            row.push(cell.trim());
+            cell = '';
+          } else if (ch === '\r' && next === '\n') {
+            row.push(cell.trim());
+            rows.push(row);
+            row = [];
+            cell = '';
+            i++;
+          } else if (ch === '\n' || ch === '\r') {
+            row.push(cell.trim());
+            rows.push(row);
+            row = [];
+            cell = '';
+          } else {
+            cell += ch;
+          }
+        }
+        if (cell.length > 0 || row.length > 0) {
+          row.push(cell.trim());
+          rows.push(row);
+        }
+
+        const nonEmpty = rows.filter((r) => r.some((c) => c !== ''));
+        if (nonEmpty.length < 2) return { headers: nonEmpty[0] || [], rows: [] };
+        return { headers: nonEmpty[0], rows: nonEmpty.slice(1) };
+      }
+
+      function findColIndex(headers, patterns, fallbackIdx) {
+        const lower = headers.map((h) => String(h || '').trim().toLowerCase());
+        for (const p of patterns) {
+          const idx = lower.findIndex((h) => p.test(h));
+          if (idx !== -1) return idx;
+        }
+        return fallbackIdx < headers.length ? fallbackIdx : -1;
+      }
+
+      function parsePriceNumber(raw) {
+        const s = String(raw || '').trim();
+        if (!s) return { empty: true, num: null };
+        let cleaned = s.replace(/[€$£¥\s]/g, '').replace(/EUR|USD|GBP/gi, '');
+        if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(cleaned)) {
+          cleaned = cleaned.replace(/\./g, '').replace(',', '.');
+        } else if (/^\d{1,3}(,\d{3})+(\.\d{1,2})?$/.test(cleaned)) {
+          cleaned = cleaned.replace(/,/g, '');
+        } else if (cleaned.includes(',') && !cleaned.includes('.')) {
+          cleaned = cleaned.replace(',', '.');
+        }
+        if (!/^-?\d+(\.\d+)?$/.test(cleaned)) return { empty: false, num: NaN };
+        return { empty: false, num: Number(cleaned) };
+      }
+
+      function formatPriceDisplay(raw, num) {
+        if (raw && /[€$£]/.test(raw)) return raw.trim();
+        if (typeof num === 'number' && !Number.isNaN(num)) {
+          return lang === 'nl' ? `€ ${num.toFixed(2).replace('.', ',')}` : `€ ${num.toFixed(2)}`;
+        }
+        return raw || '—';
+      }
+
+      function mapRows(parsed) {
+        const h = parsed.headers;
+        const nameIdx = findColIndex(h, [/^product\s*name$/, /^productnaam$/, /^title$/, /^naam$/, /^name$/, /product/], 0);
+        const priceIdx = findColIndex(h, [/^selling\s*price$/, /^verkoopprijs$/, /^variant\s*price$/, /^price$/, /^prijs$/], 1);
+        const skuIdx = findColIndex(h, [/^article\s*number$/, /^artikelnummer$/, /^variant\s*sku$/, /^sku$/, /^art\.?/, /^code$/, /barcode|ean/], 2);
+        const unitIdx = findColIndex(h, [/^unit\s*price$/, /^eenheidsprijs$/, /per\s*(kg|l|stuk|unit)/], 3);
+
+        return parsed.rows.map((r, i) => {
+          const name = nameIdx >= 0 ? (r[nameIdx] || '').trim() : '';
+          const rawPrice = priceIdx >= 0 ? (r[priceIdx] || '').trim() : '';
+          const sku = skuIdx >= 0 ? (r[skuIdx] || '').trim() : '';
+          const unit = unitIdx >= 0 ? (r[unitIdx] || '').trim() : '';
+          const p = parsePriceNumber(rawPrice);
+          return {
+            line: i + 2,
+            name,
+            rawPrice,
+            priceNum: p.num,
+            priceEmpty: p.empty,
+            sku,
+            unit,
+            displayPrice: formatPriceDisplay(rawPrice, p.num)
+          };
+        });
+      }
+
+      function analyzeSingle(text) {
+        const parsed = parseCsv(text);
+        if (!parsed.rows.length) return null;
+        const items = mapRows(parsed);
+        const skuMap = new Map();
+
+        items.forEach((it) => {
+          if (!it.sku) return;
+          const k = it.sku.toLowerCase();
+          if (!skuMap.has(k)) skuMap.set(k, []);
+          skuMap.get(k).push(it);
+        });
+
+        items.forEach((it) => {
+          it.issues = [];
+          it.warnings = [];
+          if (!it.name) it.issues.push('stMissingName');
+          else if (Array.from(it.name).length > 55) it.warnings.push('stLongName');
+
+          if (it.priceEmpty) it.issues.push('stMissingPrice');
+          else if (Number.isNaN(it.priceNum) || it.priceNum <= 0) it.issues.push('stBadPrice');
+
+          if (it.sku) {
+            const group = skuMap.get(it.sku.toLowerCase()) || [];
+            if (group.length > 1) {
+              const distinctPrices = new Set(group.filter((g) => typeof g.priceNum === 'number' && !Number.isNaN(g.priceNum)).map((g) => g.priceNum.toFixed(2)));
+              if (distinctPrices.size > 1) it.issues.push('stConflictSku');
+              else it.warnings.push('stDupSku');
+            }
+          }
+          it.status = it.issues.length ? 'issue' : 'ready';
+        });
+
+        return items;
+      }
+
+      function analyzeDiff(oldText, newText) {
+        const oldParsed = parseCsv(oldText);
+        const newParsed = parseCsv(newText);
+        if (!oldParsed.rows.length || !newParsed.rows.length) return null;
+        const oldItems = mapRows(oldParsed);
+        const newItems = mapRows(newParsed);
+
+        const keyOf = (it) => (it.sku ? `sku:${it.sku.toLowerCase()}` : `name:${it.name.toLowerCase()}`);
+        const oldMap = new Map();
+        oldItems.forEach((it) => oldMap.set(keyOf(it), it));
+
+        const seenOld = new Set();
+        const out = [];
+
+        newItems.forEach((it) => {
+          const k = keyOf(it);
+          const prev = oldMap.get(k);
+          if (!prev) {
+            out.push({ ...it, diffType: 'new', oldDisplayPrice: '—' });
+          } else {
+            seenOld.add(k);
+            const oldP = typeof prev.priceNum === 'number' && !Number.isNaN(prev.priceNum) ? prev.priceNum.toFixed(2) : prev.rawPrice;
+            const newP = typeof it.priceNum === 'number' && !Number.isNaN(it.priceNum) ? it.priceNum.toFixed(2) : it.rawPrice;
+            if (oldP !== newP || (it.unit || '') !== (prev.unit || '')) {
+              out.push({ ...it, diffType: 'changed', oldDisplayPrice: prev.displayPrice });
+            } else {
+              out.push({ ...it, diffType: 'unchanged', oldDisplayPrice: prev.displayPrice });
+            }
+          }
+        });
+
+        oldItems.forEach((it) => {
+          const k = keyOf(it);
+          if (!seenOld.has(k)) {
+            out.push({ ...it, diffType: 'removed', oldDisplayPrice: it.displayPrice });
+          }
+        });
+
+        return out;
+      }
+
+      function getPerSheet() {
+        const sel = $('rail-size');
+        const opt = sel.options[sel.selectedIndex];
+        return {
+          val: sel.value,
+          label: sel.value.replace('x', ' × ') + ' mm',
+          perSheet: Number(opt.getAttribute('data-per-sheet')) || 20
+        };
+      }
+
+      function updatePreview(item) {
+        const sz = getPerSheet();
+        const card = $('shelf-card');
+        card.className = `shelf-card size-${sz.val}`;
+        $('preview-size-tag').textContent = sz.label;
+        if (!item) return;
+        $('sc-name').textContent = item.name || '—';
+        $('sc-price').textContent = item.displayPrice || '—';
+        $('sc-unit').textContent = item.unit || '';
+        $('sc-sku').textContent = item.sku || '—';
+      }
+
+      function renderSingleResults() {
+        const items = lastSingle;
+        if (!items) return;
+        const sz = getPerSheet();
+        const ready = items.filter((i) => i.status === 'ready');
+        const issues = items.filter((i) => i.status === 'issue');
+        const sheets = ready.length ? Math.ceil(ready.length / sz.perSheet) : 0;
+
+        $('results-area').classList.remove('hidden');
+        $('diff-note').classList.add('hidden');
+        $('kpi-row').innerHTML = [
+          `<div class="kpi"><span>${esc(t('kpiRows'))}</span><b>${items.length}</b></div>`,
+          `<div class="kpi ok"><span>${esc(t('kpiReady'))}</span><b>${ready.length}</b></div>`,
+          `<div class="kpi ${issues.length ? 'bad' : 'ok'}"><span>${esc(t('kpiIssues'))}</span><b>${issues.length}</b></div>`,
+          `<div class="kpi"><span>${esc(t('kpiSheets'))} (${esc(sz.label)})</span><b>${sheets}</b></div>`
+        ].join('');
+
+        updatePreview(ready[0] || items[0]);
+
+        const filters = [
+          { id: 'all', label: `${t('fAll')} (${items.length})` },
+          { id: 'issue', label: `${t('fIssues')} (${issues.length})` },
+          { id: 'ready', label: `${t('fReady')} (${ready.length})` }
+        ];
+        if (!filters.some((f) => f.id === currentFilter)) currentFilter = 'all';
+
+        $('filter-pills').innerHTML = filters
+          .map((f) => `<button type="button" class="f-pill${f.id === currentFilter ? ' active' : ''}" data-filter="${f.id}">${esc(f.label)}</button>`)
+          .join('');
+
+        const shown = items.filter((it) => currentFilter === 'all' || it.status === currentFilter);
+        $('res-thead').innerHTML = '<tr><th>#</th><th>Product</th><th>Price</th><th>SKU</th><th>Unit</th><th>Status</th></tr>';
+        $('res-tbody').innerHTML = shown.map((it) => {
+          const pills = [
+            ...it.issues.map((k) => `<span class="pill bad">${esc(t(k))}</span>`),
+            ...it.warnings.map((k) => `<span class="pill warn">${esc(t(k))}</span>`)
+          ];
+          if (!pills.length) pills.push(`<span class="pill ok">${esc(t('stReady'))}</span>`);
+          return `<tr class="clickable-row" data-line="${it.line}"><td>${it.line}</td><td>${esc(it.name || '—')}</td><td>${esc(it.displayPrice)}</td><td><code>${esc(it.sku || '—')}</code></td><td>${esc(it.unit || '')}</td><td>${pills.join(' ')}</td></tr>`;
+        }).join('');
+
+        $('single-export').disabled = ready.length === 0;
+        $('single-status').textContent = `${ready.length} / ${items.length} ${t('kpiReady').toLowerCase()} · ${sheets} A4`;
+      }
+
+      function renderDiffResults() {
+        const items = lastDiff;
+        if (!items) return;
+        const sz = getPerSheet();
+        const changed = items.filter((i) => i.diffType === 'new' || i.diffType === 'changed');
+        const removed = items.filter((i) => i.diffType === 'removed');
+        const unchanged = items.filter((i) => i.diffType === 'unchanged');
+        const sheets = changed.length ? Math.ceil(changed.length / sz.perSheet) : 0;
+
+        $('results-area').classList.remove('hidden');
+        $('diff-note').classList.toggle('hidden', removed.length === 0);
+        $('diff-note').textContent = t('removedNote');
+
+        $('kpi-row').innerHTML = [
+          `<div class="kpi ok"><span>${esc(t('kpiChanged'))}</span><b>${changed.length}</b></div>`,
+          `<div class="kpi"><span>${esc(t('kpiSheets'))} (${esc(sz.label)})</span><b>${sheets}</b></div>`,
+          `<div class="kpi warn"><span>${esc(t('kpiRemoved'))}</span><b>${removed.length}</b></div>`,
+          `<div class="kpi"><span>${esc(t('kpiUnchanged'))}</span><b>${unchanged.length}</b></div>`
+        ].join('');
+
+        updatePreview(changed[0] || items[0]);
+
+        const filters = [
+          { id: 'changed', label: `${t('fChanged')} (${changed.length})` },
+          { id: 'removed', label: `${t('fRemoved')} (${removed.length})` },
+          { id: 'unchanged', label: `${t('fUnchanged')} (${unchanged.length})` },
+          { id: 'all', label: `${t('fAll')} (${items.length})` }
+        ];
+        if (!filters.some((f) => f.id === currentFilter)) currentFilter = 'changed';
+
+        $('filter-pills').innerHTML = filters
+          .map((f) => `<button type="button" class="f-pill${f.id === currentFilter ? ' active' : ''}" data-filter="${f.id}">${esc(f.label)}</button>`)
+          .join('');
+
+        const shown = items.filter((it) => {
+          if (currentFilter === 'all') return true;
+          if (currentFilter === 'changed') return it.diffType === 'new' || it.diffType === 'changed';
+          return it.diffType === currentFilter;
+        });
+
+        $('res-thead').innerHTML = '<tr><th>Product</th><th>SKU</th><th>Old → New</th><th>Unit</th><th>Status</th></tr>';
+        $('res-tbody').innerHTML = shown.map((it, idx) => {
+          const pillMap = {
+            new: `<span class="pill ok">${esc(t('stNew'))}</span>`,
+            changed: `<span class="pill warn">${esc(t('stPriceChanged'))}</span>`,
+            removed: `<span class="pill bad">${esc(t('stRemoved'))}</span>`,
+            unchanged: `<span class="pill">${esc(t('stUnchanged'))}</span>`
+          };
+          const priceCol = it.diffType === 'changed'
+            ? `${esc(it.oldDisplayPrice)} → <strong>${esc(it.displayPrice)}</strong>`
+            : it.diffType === 'removed' ? esc(it.oldDisplayPrice) : esc(it.displayPrice);
+          return `<tr class="clickable-row" data-diff-idx="${idx}"><td>${esc(it.name || '—')}</td><td><code>${esc(it.sku || '—')}</code></td><td>${priceCol}</td><td>${esc(it.unit || '')}</td><td>${pillMap[it.diffType]}</td></tr>`;
+        }).join('');
+
+        $('diff-export').disabled = changed.length === 0;
+        $('diff-status').textContent = `${changed.length} ${t('kpiChanged').toLowerCase()} · ${sheets} A4`;
+      }
+
+      function csvCell(v) {
+        const s = String(v == null ? '' : v);
+        if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+        return s;
+      }
+
+      function downloadCleanCsv(items, filename) {
+        const headers = t('headersOut');
+        const lines = [
+          headers.map(csvCell).join(','),
+          ...items.map((it) => [it.name, it.displayPrice, it.sku, it.unit].map(csvCell).join(','))
+        ];
+        const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function wireFileUpload(inputId, targetTextareaId, afterLoad) {
+        $(inputId).addEventListener('change', (ev) => {
+          const file = ev.target.files && ev.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            $(targetTextareaId).value = String(reader.result || '');
+            if (afterLoad) afterLoad();
+          };
+          reader.readAsText(file, 'utf-8');
+        });
+      }
+
+      function setMode(nextMode) {
+        mode = nextMode;
+        $('mode-check').classList.toggle('active', mode === 'check');
+        $('mode-check').setAttribute('aria-selected', String(mode === 'check'));
+        $('mode-diff').classList.toggle('active', mode === 'diff');
+        $('mode-diff').setAttribute('aria-selected', String(mode === 'diff'));
+        $('view-check').classList.toggle('hidden', mode !== 'check');
+        $('view-diff').classList.toggle('hidden', mode !== 'diff');
+        $('results-area').classList.add('hidden');
+        if (mode === 'check' && lastSingle) { currentFilter = 'all'; renderSingleResults(); }
+        if (mode === 'diff' && lastDiff) { currentFilter = 'changed'; renderDiffResults(); }
+      }
+
+      function runSingle() {
+        const res = analyzeSingle($('single-input').value);
+        if (!res) {
+          $('single-status').textContent = t('emptyErr');
+          $('results-area').classList.add('hidden');
+          $('single-export').disabled = true;
+          return;
+        }
+        lastSingle = res;
+        currentFilter = 'all';
+        renderSingleResults();
+      }
+
+      function runDiff() {
+        const res = analyzeDiff($('old-input').value, $('new-input').value);
+        if (!res) {
+          $('diff-status').textContent = t('diffEmptyErr');
+          $('results-area').classList.add('hidden');
+          $('diff-export').disabled = true;
+          return;
+        }
+        lastDiff = res;
+        currentFilter = 'changed';
+        renderDiffResults();
+      }
+
+      $('lang-en').addEventListener('click', () => applyLanguage('en'));
+      $('lang-nl').addEventListener('click', () => applyLanguage('nl'));
+      $('mode-check').addEventListener('click', () => setMode('check'));
+      $('mode-diff').addEventListener('click', () => setMode('diff'));
+
+      $('rail-size').addEventListener('change', () => {
+        if (mode === 'check' && lastSingle) renderSingleResults();
+        else if (mode === 'diff' && lastDiff) renderDiffResults();
+        else updatePreview(null);
+      });
+
+      $('single-sample').addEventListener('click', () => {
+        $('single-input').value = SAMPLE_SINGLE;
+        runSingle();
+      });
+      $('single-run').addEventListener('click', runSingle);
+      $('single-export').addEventListener('click', () => {
+        if (!lastSingle) return;
+        downloadCleanCsv(lastSingle.filter((i) => i.status === 'ready'), 'novabuild-shelf-labels-ready.csv');
+      });
+
+      $('diff-sample').addEventListener('click', () => {
+        $('old-input').value = SAMPLE_OLD;
+        $('new-input').value = SAMPLE_NEW;
+        runDiff();
+      });
+      $('diff-run').addEventListener('click', runDiff);
+      $('diff-export').addEventListener('click', () => {
+        if (!lastDiff) return;
+        downloadCleanCsv(lastDiff.filter((i) => i.diffType === 'new' || i.diffType === 'changed'), 'novabuild-shelf-labels-changed.csv');
+      });
+
+      $('filter-pills').addEventListener('click', (e) => {
+        const btn = e.target.closest('.f-pill');
+        if (!btn) return;
+        currentFilter = btn.getAttribute('data-filter');
+        if (mode === 'check') renderSingleResults();
+        else renderDiffResults();
+      });
+
+      $('res-tbody').addEventListener('click', (e) => {
+        const tr = e.target.closest('tr.clickable-row');
+        if (!tr) return;
+        if (mode === 'check' && lastSingle) {
+          const line = Number(tr.getAttribute('data-line'));
+          const found = lastSingle.find((i) => i.line === line);
+          if (found) updatePreview(found);
+        } else if (mode === 'diff' && lastDiff) {
+          const shown = lastDiff.filter((it) => {
+            if (currentFilter === 'all') return true;
+            if (currentFilter === 'changed') return it.diffType === 'new' || it.diffType === 'changed';
+            return it.diffType === currentFilter;
+          });
+          const idx = Number(tr.getAttribute('data-diff-idx'));
+          if (shown[idx]) updatePreview(shown[idx]);
+        }
+      });
+
+      wireFileUpload('single-file', 'single-input', runSingle);
+      wireFileUpload('old-file', 'old-input');
+      wireFileUpload('new-file', 'new-input');
+    })();
+  </script>
+</body>
+</html>
