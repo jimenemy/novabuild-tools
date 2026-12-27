@@ -49,6 +49,18 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://jimenemy.github.io/novabuild-tools/supplier-csv-to-shopify/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://jimenemy.github.io/novabuild-tools/excel-leading-zeros-sku/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://jimenemy.github.io/novabuild-tools/peppol-xml-validator/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>

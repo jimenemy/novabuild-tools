@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stop Excel Dropping Leading Zeros in SKUs &amp; Barcodes</title>
+  <meta name="description" content="Excel turned SKU 000123 into 123 or 5.41E+12? Learn why Excel drops leading zeros in supplier CSVs, how to import as Text safely, and fix damaged Shopify files.">
+  <meta property="og:title" content="Stop Excel Dropping Leading Zeros in SKUs &amp; Barcodes (Shopify CSV Guide)">
+  <meta property="og:description" content="Prevent Excel from turning 000123 into 123 or EAN barcodes into 5.41E+12 when editing supplier and Shopify CSV files.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jimenemy.github.io/novabuild-tools/excel-leading-zeros-sku/">
+  <link rel="canonical" href="https://jimenemy.github.io/novabuild-tools/excel-leading-zeros-sku/">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Stop Excel from Dropping Leading Zeros in SKUs and Barcodes",
+        "description": "Excel turned SKU 000123 into 123 or 5.41E+12? Learn why Excel drops leading zeros in supplier CSVs, how to import as Text safely, and fix damaged Shopify files.",
+        "url": "https://jimenemy.github.io/novabuild-tools/excel-leading-zeros-sku/",
+        "mainEntityOfPage": "https://jimenemy.github.io/novabuild-tools/excel-leading-zeros-sku/",
+        "datePublished": "2026-12-27",
+        "dateModified": "2026-12-27",
+        "author": {
+          "@type": "Organization",
+          "name": "NovaBuild Studio",
+          "url": "https://jimenemy.github.io/novabuild-tools/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "NovaBuild Studio",
+          "url": "https://jimenemy.github.io/novabuild-tools/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I get leading zeros back by formatting cells as Text after opening a CSV in Excel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Once Excel opens a CSV directly by double-clicking and converts 000123 into the number 123, the leading zeros are already gone in memory. You must reopen the untouched original CSV using Data > From Text/CSV > Transform Data and set the SKU or Barcode column to Text."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I stop Excel from turning 13-digit EAN barcodes into 5.41E+12?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never double-click a CSV file directly. Import it via Data > From Text/CSV > Transform Data, set both the SKU and Barcode columns to Text, choose Replace Current, and click Close & Load. You can also check existing CSV files locally using our free Shopify Product CSV Auditor & Safe Auto-Fixer."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../" style="text-decoration:none;color:inherit">
+        <span class="brand-mark" aria-hidden="true">NB</span>
+        <div>
+          <strong>NovaBuild Tools</strong>
+          <span class="sub">100% Private In-Browser E-Commerce &amp; EU Compliance Utilities</span>
+        </div>
+      </a>
+      <div class="top-cta">
+        <a class="btn btn-gold" href="https://ixhysp-b1.myshopify.com/products/shopify-product-check" target="_blank" rel="noopener noreferrer">Full Shopify CSV Fix — €79</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>How to Stop Excel from Dropping Leading Zeros in SKUs &amp; Barcodes</h1>
+      <p class="lead">Double-clicking a supplier CSV in Excel silently turns <code>000123</code> into <code>123</code>—and 13-digit EAN/UPC barcodes into <code>5.41E+12</code>. For an online store, those are completely different product codes. Here is why it happens and how to keep every digit intact.</p>
+      <nav class="tabs" aria-label="NovaBuild Free Shopify Tools">
+        <a class="tab" href="../">All Free Tools</a>
+        <a class="tab" href="../shopify-csv-fixer/">Shopify CSV Fixer</a>
+        <a class="tab" href="../barcode-checker/">Barcode &amp; GTIN Checker</a>
+        <a class="tab" href="../supplier-csv-to-shopify/">Supplier CSV → Shopify</a>
+        <a class="tab active" href="./">Excel Leading Zeros Guide</a>
+      </nav>
+    </section>
+
+    <article class="panel active">
+      <h2>The Silent Mistake: What Excel Does to Your Supplier CSV</h2>
+      <p>Suppose your supplier sends a clean CSV file (<code>sample_supplier.csv</code>) with six-digit product codes:</p>
+      <pre class="prebox">SKU,Product,Stock
+000123,Black Mug,24
+004580,Cotton Tote,16
+000007,Desk Lamp,8</pre>
+
+      <p>When you double-click that CSV file, Excel automatically guesses the column type as <strong>Whole Number</strong> and drops every leading zero—changing <strong>3 out of 3 product codes</strong> without showing any warning:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Original Supplier SKU</th>
+              <th>After Double-Clicking in Excel</th>
+              <th>What Happened</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Black Mug</td>
+              <td><code>000123</code></td>
+              <td><code>123</code></td>
+              <td><span class="pill bad">3 leading zeros gone</span></td>
+            </tr>
+            <tr>
+              <td>Cotton Tote</td>
+              <td><code>004580</code></td>
+              <td><code>4580</code></td>
+              <td><span class="pill bad">2 leading zeros gone</span></td>
+            </tr>
+            <tr>
+              <td>Desk Lamp</td>
+              <td><code>000007</code></td>
+              <td><code>7</code></td>
+              <td><span class="pill bad">5 leading zeros gone</span></td>
+            </tr>
+            <tr>
+              <td>13-digit EAN Barcode</td>
+              <td><code>5412345678901</code></td>
+              <td><code>5.41E+12</code></td>
+              <td><span class="pill bad">Rounded to scientific notation</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>Important:</strong> Changing the cell format to <em>Text</em> <strong>after</strong> opening the file does not bring lost zeros back. Once you save the CSV over itself, the original digits are permanently lost. Always start again from the untouched original supplier file.</p>
+
+      <h2>Step-by-Step: Keep Every Digit When Importing into Excel</h2>
+      <ol>
+        <li><strong>Start with a blank workbook:</strong> Do not double-click the <code>.csv</code> file. Open Excel first.</li>
+        <li><strong>Open the import wizard:</strong> Go to <strong>Data &gt; From Text/CSV</strong> and select your untouched supplier file.</li>
+        <li><strong>Click Transform Data:</strong> Do not click <em>Load</em> yet—Excel has already auto-detected numeric columns as <code>Whole Number</code>.</li>
+        <li><strong>Change SKU and Barcode to Text:</strong> Select the <code>SKU</code> (and <code>Barcode</code> / <code>EAN</code> / <code>GTIN</code>) column, open the data type menu (<code>123</code> icon), and choose <strong>Text</strong>.</li>
+        <li><strong>Choose Replace Current, then Close &amp; Load:</strong> When Excel asks whether to add a new step or replace the current conversion, click <strong>Replace Current</strong>. All leading zeros return cleanly, and you can click <strong>Close &amp; Load</strong>.</li>
+      </ol>
+
+      <h2>Verified Result: Every Digit Matches</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Original Supplier CSV</th>
+              <th>Imported as Text in Excel</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>000123</code></td><td><code>000123</code></td><td><span class="pill ok">Exact match</span></td></tr>
+            <tr><td><code>004580</code></td><td><code>004580</code></td><td><span class="pill ok">Exact match</span></td></tr>
+            <tr><td><code>000007</code></td><td><code>000007</code></td><td><span class="pill ok">Exact match</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Skip Excel Altogether: Free Browser-Private Checks</h2>
+      <p>Want to check whether an existing Shopify CSV or supplier file already contains Excel-damaged barcodes, missing leading zeros, or broken columns—without uploading your supplier data to any server?</p>
+      <ul>
+        <li><strong><a href="../shopify-csv-fixer/">Shopify Product CSV Auditor &amp; Safe Auto-Fixer</a>:</strong> Click <em>Load Sample Broken CSV</em> or upload your own file to spot <code>5.41E+12</code> scientific-notation barcodes, duplicate SKUs, and <code>-copy</code> handles locally.</li>
+        <li><strong><a href="../barcode-checker/">Free Barcode &amp; GTIN Checker</a>:</strong> Validates EAN-8, UPC-A, EAN-13, and GTIN-14 check digits and flags codes where Excel stripped a leading zero.</li>
+        <li><strong><a href="../supplier-csv-to-shopify/">Free Supplier CSV → Shopify Converter</a>:</strong> Converts your first 5 supplier products straight into a clean Shopify draft CSV while keeping leading zeros like <code>001</code> intact.</li>
+      </ul>
+
+      <div class="cta-strip">
+        <div>
+          <strong>Catalog already damaged across hundreds of rows? Flat €79 cleanup (up to 1,000 rows)</strong>
+          <p class="muted small">NovaBuild Studio audits and repairs your Shopify product CSV—barcodes, SKUs, handles, pricing, and HTML clutter—without needing store login access.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-gold" href="https://ixhysp-b1.myshopify.com/products/shopify-product-check" target="_blank" rel="noopener noreferrer">Order Full Cleanup (€79 EN)</a>
+          <a class="btn btn-outline" href="https://ixhysp-b1.myshopify.com/nl/products/shopify-product-check" target="_blank" rel="noopener noreferrer">Nederlands (€79)</a>
+          <a class="btn btn-green" href="../shopify-csv-fixer/">Try Free CSV Auditor &amp; Fixer</a>
+        </div>
+      </div>
+    </article>
+
+    <section class="api-showcase" aria-label="Excel Leading Zeros FAQ">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>Why didn’t formatting the column as Text bring my leading zeros back?</summary>
+          <p class="muted small">Because Excel converted <code>000123</code> into the numeric value <code>123</code> the moment the CSV opened. Formatting <code>123</code> as Text afterwards just turns it into the text string <code>"123"</code>. Always re-import from the untouched original CSV via <strong>Data &gt; From Text/CSV &gt; Transform Data</strong>.</p>
+        </details>
+        <details>
+          <summary>What if I already saved over my barcode column and see <code>5.41E+12</code>?</summary>
+          <p class="muted small">Scientific notation rounds off the last digits of 13-digit EAN/GTIN barcodes permanently. Run your file through our <a href="../shopify-csv-fixer/">Shopify Product CSV Auditor &amp; Safe Auto-Fixer</a> or <a href="../barcode-checker/">Barcode &amp; GTIN Checker</a> to list every affected row so you can restore those barcodes from your supplier’s original export.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p><strong>NovaBuild Studio</strong> (Balen, Belgium) · Enterprise No. <code>BE 1045.563.790</code> · <a href="../">All Free Tools</a></p>
+      <p class="muted small">Email-only support: <a href="mailto:novabuildstudio@outlook.com">novabuildstudio@outlook.com</a> · <a href="https://ixhysp-b1.myshopify.com/products/shopify-product-check" target="_blank" rel="noopener noreferrer">€79 Full Catalog Fix</a> · <a href="https://ixhysp-b1.myshopify.com/products/shelf-labels" target="_blank" rel="noopener noreferrer">€29 Shelf Labels PDF</a> · <a href="https://ixhysp-b1.myshopify.com/pages/contact" target="_blank" rel="noopener noreferrer">Company details and contact</a></p>
+      <p class="muted small" id="privacy">Privacy: what you paste or open here stays in your browser. This page has no cookies and no analytics. GitHub hosts it and logs visitors’ IP addresses for security, see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub privacy statement</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

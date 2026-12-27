@@ -1,6 +1,6 @@
 # NovaBuild Free E-Commerce, EU Compliance & DNS Tools
 
-Live public web app (**12 SEO-optimized pages, 100/100 technical SEO, zero tracking, 100% browser-private**):
+Live public web app (**14 SEO-optimized pages, 100/100 technical SEO, zero tracking, 100% browser-private**):
 
 - **All-in-One Hub:** https://jimenemy.github.io/novabuild-tools/
 - **Shopify Product CSV Auditor & Auto-Fixer:** https://jimenemy.github.io/novabuild-tools/shopify-csv-fixer/
@@ -10,6 +10,8 @@ Live public web app (**12 SEO-optimized pages, 100/100 technical SEO, zero track
 - **Free Barcode & GTIN Checker (EAN-8, UPC-A, EAN-13):** https://jimenemy.github.io/novabuild-tools/barcode-checker/
 - **Shopify Duplicate & Blank SKU Errors Guide:** https://jimenemy.github.io/novabuild-tools/shopify-sku-errors/
 - **Shelf Label Price-List Checker & A4 Test Sheet (EN/NL):** https://jimenemy.github.io/novabuild-tools/shelf-labels/
+- **Supplier CSV to Shopify Converter (EN/NL):** https://jimenemy.github.io/novabuild-tools/supplier-csv-to-shopify/
+- **Stop Excel Dropping Leading Zeros in SKUs & Barcodes Guide:** https://jimenemy.github.io/novabuild-tools/excel-leading-zeros-sku/
 - **Belgian & EU Peppol BIS 3.0 UBL XML Validator & Viewer:** https://jimenemy.github.io/novabuild-tools/peppol-xml-validator/
 - **Bulk EU VAT, Belgian KBO Mod-97 & IBAN Checker:** https://jimenemy.github.io/novabuild-tools/eu-vat-kbo-iban-validator/
 - **AI Search (GEO) `llms.txt` & AI Crawler `robots.txt` Generator:** https://jimenemy.github.io/novabuild-tools/llms-txt-generator/

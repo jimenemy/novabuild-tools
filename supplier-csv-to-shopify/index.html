@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+
+<title>Free Supplier CSV to Shopify Converter (EN/NL)</title>
+<meta name="description" content="Convert the first 5 products of your supplier CSV into a clean Shopify import CSV locally in your browser (EN/NL). Auto-matches columns and checks currencies.">
+<meta property="og:title" content="Free Supplier CSV to Shopify Converter — NovaBuild Tools">
+<meta property="og:description" content="Convert your first five supplier CSV products into a ready-to-import Shopify CSV 100% locally in your browser (EN/NL), preserving leading zeros and checking mixed currencies.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jimenemy.github.io/novabuild-tools/supplier-csv-to-shopify/">
+<link rel="canonical" href="https://jimenemy.github.io/novabuild-tools/supplier-csv-to-shopify/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "NovaBuild Free Supplier CSV to Shopify Converter",
+  "url": "https://jimenemy.github.io/novabuild-tools/supplier-csv-to-shopify/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "All",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "creator": {
+    "@type": "Organization",
+    "name": "NovaBuild Studio",
+    "url": "https://jimenemy.github.io/novabuild-tools/",
+    "email": "novabuildstudio@outlook.com"
+  }
+}
+</script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: auto;
+  padding: 16px;
+  max-width: 1024px;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #123e39;
+  background: #f3f6f1;
+  overflow-wrap: anywhere;
+}
+
+header,
+nav,
+#fields,
+.cta-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+header {
+  justify-content: space-between;
+  font-weight: 800;
+}
+
+.brand-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.brand-nav a {
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.brand-nav a.sub-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: #355a53;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+h1 {
+  font-size: clamp(28px, 5vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -.03em;
+  margin: 18px 0 10px;
+}
+
+section,
+footer {
+  margin: 18px 0;
+  background: white;
+  border-radius: 20px;
+  padding: clamp(12px, 3vw, 26px);
+  border: 1px solid #dce5dd;
+}
+
+h2 {
+  font-size: 21px;
+  margin: 0 0 14px;
+}
+
+button,
+select,
+footer a.cta-btn {
+  border: 1px solid #99afa6;
+  background: white;
+  color: inherit;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font: inherit;
+  max-width: 100%;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+button,
+footer a.cta-btn {
+  font-weight: 700;
+}
+
+#open,
+#save,
+footer {
+  background: #104c43;
+  color: white;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: default;
+}
+
+button:not(:disabled):hover,
+footer a.cta-btn:hover {
+  filter: brightness(.94);
+}
+
+a {
+  color: inherit;
+}
+
+footer a.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #dafa93;
+  color: #123e39;
+  text-decoration: none;
+}
+
+footer a.cta-btn.secondary {
+  background: transparent;
+  color: white;
+  border-color: rgba(255, 255, 255, .45);
+}
+
+.footer-meta {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, .2);
+  font-size: 13px;
+  color: #d6e6e1;
+}
+
+.footer-meta p {
+  margin: 4px 0;
+}
+
+label {
+  flex: 1 1 152px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+label select {
+  display: block;
+  width: 100%;
+  font-size: 16px;
+  margin-top: 6px;
+}
+
+article {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid #dce5dd;
+  padding: 12px 0;
+}
+
+article div {
+  padding: 10px;
+  white-space: pre-wrap;
+  max-height: 24rem;
+  overflow: auto;
+}
+
+article div + div {
+  background: #eef8e8;
+  border-radius: 10px;
+}
+
+small {
+  display: block;
+  color: #46665e;
+  font-weight: 650;
+}
+
+article small {
+  margin-top: 8px;
+}
+
+#error {
+  color: #982f13;
+  white-space: pre-line;
+  font-weight: 600;
+}
+
+#error:empty {
+  display: none;
+}
+
+#offline {
+  font-size: 14px;
+  background: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid #ef972b;
+  outline-offset: 3px;
+}
+
+@media (max-width: 540px) {
+  body {
+    padding: 8px;
+  }
+
+  article div {
+    padding: 5px;
+    font-size: 14px;
+  }
+
+  nav > *,
+  #save,
+  footer a.cta-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  article small {
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand-nav">
+    <a href="../">NovaBuild Studio</a>
+    <a class="sub-link" href="../" data-t="All Free Tools|Alle Gratis Tools">All Free Tools</a>
+    <a class="sub-link" href="../shopify-csv-fixer/">Shopify CSV Fixer</a>
+    <a class="sub-link" href="../excel-leading-zeros-sku/" data-t="Excel Zeros Guide|Excel-nullen Gids">Excel Zeros Guide</a>
+  </div>
+
+  <select id="lang" aria-label="Language / Taal">
+    <option value="en">English</option>
+    <option value="nl">Nederlands</option>
+  </select>
+</header>
+
+<main>
+  <h1 data-t="Supplier CSV → Shopify|Leveranciersbestand → Shopify">Supplier CSV → Shopify</h1>
+
+  <p data-t="Convert your first five products free. Your data stays in this browser — leading zeros in SKUs stay intact.|Zet je eerste vijf producten gratis om. Je gegevens blijven in deze browser — voorloopnullen in artikelnummers blijven behouden.">Convert your first five products free. Your data stays in this browser — leading zeros in SKUs stay intact.</p>
+
+  <section>
+    <nav>
+      <input hidden
+             id="file"
+             type="file"
+             accept=".csv,.tsv,.txt">
+
+      <button id="open"
+              type="button"
+              data-t="Open CSV|CSV openen">Open CSV</button>
+
+      <button id="demo"
+              type="button"
+              data-t="Try fictional data|Fictief voorbeeld">Try fictional data</button>
+
+      <select id="sep" aria-label="Separator / Scheidingsteken">
+        <option value=""
+                data-t="Auto-detect|Automatisch">Auto-detect</option>
+
+        <option value=","
+                data-t="Comma|Komma">Comma</option>
+
+        <option value=";"
+                data-t="Semicolon|Puntkomma">Semicolon</option>
+
+        <option value="tab">Tab</option>
+      </select>
+    </nav>
+
+    <p id="info" role="status"></p>
+
+    <small data-t="UTF-8, max 5 MB, with headers. One new product per row, no variants. Quote fields containing separators or line breaks.|UTF-8, max. 5 MB, met kolomnamen. Eén nieuw product per rij, zonder varianten. Zet velden met scheidingstekens of regeleinden tussen dubbele aanhalingstekens.">UTF-8, max 5 MB, with headers. One new product per row, no variants. Quote fields containing separators or line breaks.</small>
+  </section>
+
+  <section>
+    <h2 data-t="Match columns|Kolommen koppelen">Match columns</h2>
+
+    <div id="fields"></div>
+
+    <p data-t="* Required here. Check the selling price and use your store currency throughout. No currency conversion. Unmarked amounts are assumed to use the same currency.|* Hier verplicht. Controleer de verkoopprijs en gebruik overal je winkelvaluta. Bedragen worden niet omgerekend. Bedragen zonder valutateken tellen als dezelfde valuta.">* Required here. Check the selling price and use your store currency throughout. No currency conversion. Unmarked amounts are assumed to use the same currency.</p>
+
+    <small data-t="Descriptions are plain text. For multiple locations, skip stock. Skipping leaves stock tracking off.|Omschrijvingen zijn platte tekst. Sla voorraad over bij meerdere locaties. Bij overslaan blijft voorraadbeheer uit.">Descriptions are plain text. For multiple locations, skip stock. Skipping leaves stock tracking off.</small>
+  </section>
+
+  <section>
+    <h2 id="count">Preview</h2>
+
+    <div id="preview"></div>
+
+    <p id="error" role="alert"></p>
+
+    <button disabled
+            id="save"
+            type="button"
+            data-t="Download free Shopify CSV|Gratis Shopify-CSV downloaden">Download free Shopify CSV</button>
+
+    <p data-t="Import as new drafts with overwrite off. Check prices, stock, tax and shipping before publishing.|Importeer als nieuwe concepten. Laat overschrijven uit. Controleer prijzen, voorraad, btw en verzending vóór publicatie.">Import as new drafts with overwrite off. Check prices, stock, tax and shipping before publishing.</p>
+
+    <a href="https://help.shopify.com/en/manual/products/import-export/using-csv"
+       target="_blank"
+       rel="noopener noreferrer"
+       data-t="Shopify import rules ↗|Shopify-importregels ↗">Shopify import rules ↗</a>
+  </section>
+
+  <button id="offline"
+          type="button"
+          data-t="Download this tool for offline use|Deze tool downloaden voor offline gebruik">Download this tool for offline use</button>
+</main>
+
+<footer>
+  <h2 data-t="Need a full Shopify CSV checked or repaired (up to 1,000 rows)?|Wil je een volledige Shopify-CSV laten nakijken of herstellen (tot 1.000 rijen)?">Need a full Shopify CSV checked or repaired (up to 1,000 rows)?</h2>
+
+  <p data-t="NovaBuild Studio audits and repairs your full Shopify product CSV for €79 flat (no store login needed, no subscription). Have a large supplier file to convert? Email us your sample for a fixed quote.|NovaBuild Studio controleert en herstelt je volledige Shopify-productlijst voor €79 vast (geen winkellogin nodig, geen abonnement). Groot leveranciersbestand omzetten? Mail een voorbeeld voor een vaste prijs.">NovaBuild Studio audits and repairs your full Shopify product CSV for €79 flat (no store login needed, no subscription). Have a large supplier file to convert? Email us your sample for a fixed quote.</p>
+
+  <div class="cta-links">
+    <a class="cta-btn"
+       id="order-check-link"
+       href="https://ixhysp-b1.myshopify.com/products/shopify-product-check"
+       target="_blank"
+       rel="noopener noreferrer"
+       data-t="Full Shopify CSV Check — €79 ↗|Volledige Shopify CSV-check — €79 ↗">Full Shopify CSV Check — €79 ↗</a>
+    <a class="cta-btn secondary"
+       href="mailto:novabuildstudio@outlook.com?subject=Supplier%20CSV%20to%20Shopify%20conversion"
+       data-t="Email about supplier file conversion|Mail over leveranciersbestand">Email about supplier file conversion</a>
+    <a class="cta-btn secondary"
+       href="../shelf-labels/"
+       data-t="Need shelf labels (€29)?|Schapkaartjes nodig (€29)?">Need shelf labels (€29)?</a>
+  </div>
+
+  <div class="footer-meta">
+    <p><strong>NovaBuild Studio</strong> (Balen, Belgium) · Enterprise No. <code>BE 1045.563.790</code> · <a href="../">All Free Tools</a> · <a href="https://ixhysp-b1.myshopify.com/pages/contact" target="_blank" rel="noopener noreferrer">Company details and contact</a></p>
+    <p id="privacy">Privacy: what you paste or open here stays in your browser. This page has no cookies and no analytics. GitHub hosts it and logs visitors’ IP addresses for security, see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub privacy statement</a>.</p>
+  </div>
+</footer>
+
+<script>
+'use strict';
+
+/*
+  Keep a clean copy of the original page before any supplier file is opened,
+  so the offline HTML download contains no customer data.
+*/
+const originalPage =
+  '<!doctype html>\n' + document.documentElement.outerHTML;
+
+/*
+  Fictional example with six products.
+  The generic Price column deliberately comes before Selling price
+  to demonstrate selling-price column priority.
+*/
+const sample = `Naam;Art.nr;Price;Selling price;Beschrijving;Voorraad
+"Kan ""Zon""";001;9;€19,95;"Mat geel
+1 liter";6
+;;;;;
+Schaal;002;6;12,50;"Klei; handwas";0
+Theedoek;003;2;5,9;Linnen;21
+Lepel;004;1;3;;8
+Kopje;005;4;8,25;Crème;12
+Bord;006;8;15,00;Rond;7`;
+
+function parse(text, d) {
+  text = text
+    .replace(/^\uFEFF/, '')
+    .replace(/\r\n?/g, '\n') + '\n';
+
+  if (text.includes('\0')) {
+    throw 'Use UTF-8.|Gebruik UTF-8.';
+  }
+
+  if (!d) {
+    let n = [0, 0, 0];
+    let quoted = false;
+
+    for (const c of text) {
+      if (c === '"') {
+        quoted = !quoted;
+      }
+
+      if (quoted) {
+        continue;
+      }
+
+      if (c === '\n' && Math.max(...n)) {
+        break;
+      }
+
+      const i = ',;\t'.indexOf(c);
+
+      if (i >= 0) {
+        n[i]++;
+      }
+    }
+
+    const m = Math.max(...n);
+
+    if (!m || n.filter(x => x === m).length !== 1) {
+      throw 'Choose a separator.|Kies een scheidingsteken.';
+    }
+
+    d = ',;\t'[n.indexOf(m)];
+  }
+
+  let head;
+  let rows = [];
+  let row = [];
+  let v = '';
+  let state = 0;
+
+  for (const c of text) {
+    if (state === 1) {
+      if (c === '"') {
+        state = 2;
+      } else {
+        v += c;
+      }
+
+    } else if (c === d || c === '\n') {
+      if (row.length >= 256) {
+        throw 'Max 256 columns.|Maximaal 256 kolommen.';
+      }
+
+      row.push(v);
+      v = '';
+      state = 0;
+
+      if (c === '\n') {
+        if (row.some(x => x.trim())) {
+          if (!head) {
+            head = row;
+          } else {
+            if (rows.length >= 50000) {
+              throw 'Max 50,000 rows.|Maximaal 50.000 rijen.';
+            }
+
+            rows.push(row);
+          }
+        }
+
+        row = [];
+      }
+
+    } else if (c === '"' && state === 2) {
+      v += '"';
+      state = 1;
+
+    } else if (state >= 2) {
+      if (c.trim()) {
+        throw 'Text after quote.|Tekst na sluitend aanhalingsteken.';
+      }
+
+      state = 3;
+
+    } else if (c === '"') {
+      if (v.trim()) {
+        throw 'Unexpected quote.|Onverwacht aanhalingsteken.';
+      }
+
+      state = 1;
+      v = '';
+
+    } else {
+      v += c;
+    }
+  }
+
+  if (state === 1) {
+    throw 'Unclosed quote.|Niet afgesloten aanhalingsteken.';
+  }
+
+  if (!rows.length || !head || head.length < 2) {
+    throw 'Check header and separator.|Controleer kopregel en scheidingsteken.';
+  }
+
+  return {head, rows, d};
+}
+
+const norm = s =>
+  s.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+/*
+  Column groups are ordered by preference.
+  Explicit selling-price columns (including currency suffixes like
+  "Selling price USD" or "Verkoopprijs EUR") beat generic "Price".
+  Multiple matches at the same priority require manual selection.
+*/
+function match(head) {
+  const names = head.map(norm);
+  const priceMatchers = [
+    h => /^(?:sellingprice|retailprice|verkoopprijs)(?:[a-z]{3})?$/.test(h),
+    h => /^(?:saleprice)(?:[a-z]{3})?$/.test(h),
+    h => /^(?:prijs|price|unitprice)(?:[a-z]{3})?$/.test(h)
+  ];
+
+  const matchFromList = groups => {
+    for (const g of groups) {
+      const hits = names.flatMap(
+        (h, i) => g.split(' ').includes(h) ? [i] : []
+      );
+
+      if (hits.length) {
+        return hits.length === 1 ? hits[0] : -1;
+      }
+    }
+    return -1;
+  };
+
+  const matchPrice = () => {
+    for (const fn of priceMatchers) {
+      const hits = names.flatMap((h, i) => fn(h) ? [i] : []);
+      if (hits.length) {
+        return hits.length === 1 ? hits[0] : -1;
+      }
+    }
+    return -1;
+  };
+
+  return [
+    matchFromList(['title name product productname productnaam naam artikelnaam titel']),
+    matchFromList(['sku artnr artikelnummer artikelnr itemnumber itemno productcode code']),
+    matchPrice(),
+    matchFromList(['description omschrijving beschrijving productomschrijving productdescription']),
+    matchFromList(['inventoryquantity stock voorraad qty quantity aantal stockquantity'])
+  ];
+}
+
+function price(s) {
+  s = s.trim()
+    .replace(/[\u00a0\u202f]/g, ' ')
+    .replace(/^[€$£¥]\s*|\s*[€$£¥]$/, '');
+
+  if (/^\d{1,3}([ .])\d{3}(?:\1\d{3})*,\d{1,2}$/.test(s)) {
+    s = s.replace(/[ .]/g, '');
+  }
+
+  if (/^\d{1,3}(,\d{3})+\.\d{1,2}$/.test(s)) {
+    s = s.replace(/,/g, '');
+  }
+
+  if (!/^\d+([.,]\d{1,2})?$/.test(s)) {
+    return '';
+  }
+
+  const [a, b = ''] = s.split(/[.,]/);
+
+  return a.replace(/^0+(?=\d)/, '') +
+    '.' + b.padEnd(2, '0');
+}
+
+function convert({head, rows}, map, t) {
+  const errors = [];
+  const titles = new Set();
+  const currencies = new Set();
+
+  const used = map.filter(i => i >= 0);
+  const stock = map[4] >= 0;
+
+  if (map[0] < 0 || map[2] < 0) {
+    errors.push(
+      t('Select name and selling price manually.|Kies naam en verkoopprijs handmatig.')
+    );
+  }
+
+  if (new Set(used).size !== used.length) {
+    errors.push(
+      t('Use each column once.|Gebruik elke kolom één keer.')
+    );
+  }
+
+  const money = head.flatMap(
+    (h, i) => [
+      'currency',
+      'valuta',
+      'currencycode',
+      'valutacode'
+    ].includes(norm(h)) ? [i] : []
+  );
+
+  const codes = {
+    '€': 'EUR',
+    '$': 'USD',
+    '£': 'GBP',
+    '¥': 'JPY'
+  };
+
+  function scan(s) {
+    const found = String(s || '').toUpperCase().match(
+      /[€$£¥]|\b(?:EUR|USD|GBP|CAD|AUD|CHF|JPY|NZD|SEK|NOK|DKK|PLN|CZK|HUF|RON|BGN|ISK|MXN|BRL|HKD|SGD|CNY|INR|ZAR|TRY|KRW|AED|SAR|ILS)\b/g
+    ) || [];
+
+    for (const c of found) {
+      currencies.add(codes[c] || c);
+    }
+  }
+
+  if (map[2] >= 0) {
+    scan(head[map[2]]);
+
+    for (const r of rows) {
+      scan(r[map[2]] || '');
+
+      for (const j of money) {
+        const c = (r[j] || '').trim().toUpperCase();
+
+        if (c) {
+          currencies.add(codes[c] || c);
+        }
+      }
+    }
+  }
+
+  if (currencies.size > 1) {
+    errors.push(
+      t('Mixed currencies detected. Use one currency throughout the file.|Gemengde valuta gevonden. Gebruik één valuta in het hele bestand.')
+    );
+  }
+
+  const keys = [
+    'Title',
+    'SKU',
+    'Price',
+    'Description',
+    'Status',
+    'Published on online store'
+  ];
+
+  if (stock) {
+    keys.push(
+      'Inventory quantity',
+      'Inventory tracker',
+      'Continue selling when out of stock',
+      'Fulfillment service'
+    );
+  }
+
+  const out = rows.slice(0, 5).map((r, i) => {
+    const warn = s => errors.push(
+      '#' + (i + 1) + ' · ' + t(s)
+    );
+
+    const [name, sku, raw, desc, q] = map.map(
+      j => (r[j] || '').trim()
+    );
+
+    if (r.length !== head.length) {
+      warn(
+        'Check column count and quotes.|Controleer kolomaantal en aanhalingstekens.'
+      );
+    }
+
+    if (map[0] >= 0 && !name) {
+      warn('Missing name.|Naam ontbreekt.');
+    }
+
+    if ([name, sku].some(
+      x => /^[=+@-]|[\n\t]/.test(x)
+    )) {
+      warn(
+        'Check name or SKU for formulas or line breaks.|Controleer naam of artikelnummer op formules of regeleinden.'
+      );
+    }
+
+    const id = name.toLowerCase();
+
+    if (name && titles.has(id)) {
+      warn('Duplicate name.|Dubbele naam.');
+    }
+
+    titles.add(id);
+
+    const p = price(raw);
+
+    if (map[2] >= 0 && !p) {
+      warn(
+        'Enter a price like 19.95.|Gebruik een prijs zoals 19,95.'
+      );
+    }
+
+    if (stock && !/^\d+$/.test(q)) {
+      warn(
+        'Use whole stock ≥ 0 or skip it.|Gebruik gehele voorraad ≥ 0 of sla voorraad over.'
+      );
+    }
+
+    const html = desc
+      ? '<p>' + desc
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/\n/g, '<br>') + '</p>'
+      : '';
+
+    return [
+      name,
+      sku,
+      p,
+      html,
+      'draft',
+      'false',
+      ...(stock
+        ? [q, 'shopify', 'deny', 'manual']
+        : [])
+    ];
+  });
+
+  const csv = errors.length
+    ? ''
+    : [keys, ...out].map(
+        r => r.map(
+          v => '"' + v.replace(/"/g, '""') + '"'
+        ).join(',')
+      ).join('\n') + '\n';
+
+  return {keys, out, csv, errors};
+}
+
+function selfTest() {
+  const check = (condition, label) => {
+    if (!condition) {
+      throw Error('Failed: ' + label);
+    }
+  };
+
+  const run = s => {
+    const d = parse(s);
+    return convert(d, match(d.head), x => x);
+  };
+
+  const r = run(sample);
+
+  check(r.csv !== '', 'valid example');
+  check(r.out.length === 5, 'five products');
+  check(r.out[0][2] === '19.95', 'selling price priority');
+  check(r.out[0][1] === '001', 'leading zeros');
+  check(r.out[0][3].includes('<br>'), 'multiline description');
+  check(parse(r.csv).rows[0][0] === 'Kan "Zon"', 'escaped quotes');
+
+  check(
+    run('Name,Price,Selling price USD\na,9,19.95').out[0][2] === '19.95',
+    'selling price with currency suffix beats generic price'
+  );
+
+  check(
+    !run(sample.replace('15,00', '$15.00')).csv,
+    'mixed currency after fifth product (USD)'
+  );
+
+  check(
+    !run(sample.replace('15,00', '150 SEK')).csv,
+    'mixed currency after fifth product (SEK)'
+  );
+
+  check(
+    !run('Name,Price\na,€19.95\nb,$19.95').csv,
+    'mixed euro and dollar'
+  );
+
+  check(
+    !run('Name,Price,Selling price,Verkoopprijs\na,1,2,3').csv,
+    'ambiguous selling prices'
+  );
+
+  check(
+    run('Name\tPrice\r\na\t0').out[0][2] === '0.00',
+    'tab separator and zero price'
+  );
+
+  check(!run('Name,Price\na,').csv, 'missing price');
+  check(!run('Name,Price,Stock\na,1,').csv, 'missing mapped stock');
+  check(price('1.234,56') === '1234.56', 'European thousands separator');
+  check(price('1,234.56') === '1234.56', 'English thousands separator');
+
+  return true;
+}
+
+const $ = id => document.getElementById(id);
+
+const t = s =>
+  s.split('|')[$('lang').value === 'nl' ? 1 : 0] || '';
+
+let data;
+let map = [];
+let source = sample;
+let nameOfFile = '';
+let failure = '';
+let version = 0;
+
+function preview() {
+  const box = $('preview');
+  const save = $('save');
+
+  box.replaceChildren();
+
+  save.disabled = true;
+  save.onclick = null;
+
+  $('error').textContent = t(failure);
+  $('count').textContent = t('Preview|Voorbeeld');
+
+  if (!data) {
+    return;
+  }
+
+  const {keys, out, csv, errors} =
+    convert(data, map, t);
+
+  $('count').textContent +=
+    ' · ' + out.length + '/' + data.rows.length;
+
+  out.forEach((vals, i) => {
+    const card = document.createElement('article');
+
+    function side(title, labels, values) {
+      const el = document.createElement('div');
+      const b = document.createElement('b');
+
+      b.textContent = title;
+      el.append(b);
+
+      for (
+        let j = 0;
+        j < Math.max(labels.length, values.length);
+        j++
+      ) {
+        const k = document.createElement('small');
+
+        k.textContent = labels[j] || '#' + (j + 1);
+
+        el.append(k, values[j] || '—');
+      }
+
+      card.append(el);
+    }
+
+    side(
+      '#' + (i + 1) + t(' Supplier| Leverancier'),
+      data.head,
+      data.rows[i]
+    );
+
+    side('Shopify', keys, vals);
+
+    box.append(card);
+  });
+
+  $('error').textContent = errors.join('\n');
+
+  if (csv) {
+    save.disabled = false;
+
+    save.onclick = () => download(
+      csv,
+      'novabuild-shopify.csv',
+      'text/csv'
+    );
+  }
+}
+
+function download(text, name, type) {
+  const a = document.createElement('a');
+
+  a.href = URL.createObjectURL(
+    new Blob(
+      [text],
+      {type: type + ';charset=utf-8'}
+    )
+  );
+
+  a.download = name;
+
+  document.body.appendChild(a);
+
+  a.click();
+  a.remove();
+
+  setTimeout(
+    () => URL.revokeObjectURL(a.href),
+    30000
+  );
+}
+
+function draw() {
+  const isNl = $('lang').value === 'nl';
+  document.documentElement.lang = isNl ? 'nl' : 'en';
+
+  document.querySelectorAll('[data-t]').forEach(
+    n => n.textContent = t(n.dataset.t)
+  );
+
+  $('order-check-link').href = isNl
+    ? 'https://ixhysp-b1.myshopify.com/nl/products/shopify-product-check'
+    : 'https://ixhysp-b1.myshopify.com/products/shopify-product-check';
+
+  $('info').textContent =
+    (nameOfFile || t('Fictional example|Fictief voorbeeld')) +
+    (data
+      ? ' · ' + (
+          data.d === '\t'
+            ? 'Tab'
+            : data.d === ','
+              ? t('Comma|Komma')
+              : t('Semicolon|Puntkomma')
+        )
+      : '');
+
+  $('fields').replaceChildren();
+
+  if (data) {
+    [
+      'Product name *|Productnaam *',
+      'SKU|Artikelnummer',
+      'Selling price *|Verkoopprijs *',
+      'Description|Omschrijving',
+      'Stock|Voorraad'
+    ].forEach((label, i) => {
+      const l = document.createElement('label');
+      const s = document.createElement('select');
+
+      l.textContent = t(label);
+
+      s.add(
+        new Option(
+          t(
+            i === 0 || i === 2
+              ? 'Choose…|Kies…'
+              : 'Skip|Overslaan'
+          ),
+          -1
+        )
+      );
+
+      data.head.forEach((h, j) => {
+        s.add(
+          new Option((j + 1) + ' · ' + h, j)
+        );
+      });
+
+      s.value = map[i];
+
+      s.onchange = () => {
+        map[i] = Number(s.value);
+        preview();
+      };
+
+      l.append(s);
+      $('fields').append(l);
+    });
+  }
+
+  preview();
+}
+
+function load() {
+  if (source === null) {
+    return;
+  }
+
+  data = null;
+  failure = '';
+
+  try {
+    const d = $('sep').value;
+
+    data = parse(
+      source,
+      d === 'tab' ? '\t' : d
+    );
+
+    map = match(data.head);
+
+  } catch (e) {
+    failure = String(e);
+  }
+
+  draw();
+}
+
+$('lang').value =
+  navigator.language.startsWith('nl') ? 'nl' : 'en';
+
+$('lang').onchange = draw;
+$('sep').onchange = load;
+
+$('open').onclick = () => $('file').click();
+
+$('offline').onclick = () => download(
+  originalPage,
+  'shopify-csv.html',
+  'text/html'
+);
+
+$('demo').onclick = () => {
+  version++;
+  nameOfFile = '';
+  source = sample;
+  $('sep').value = '';
+
+  load();
+};
+
+$('file').onchange = async e => {
+  const f = e.target.files[0];
+
+  if (!f) {
+    return;
+  }
+
+  e.target.value = '';
+
+  const token = ++version;
+
+  nameOfFile = f.name;
+  $('sep').value = '';
+
+  data = null;
+  source = null;
+
+  failure = 'Reading…|Bezig met lezen…';
+
+  draw();
+
+  try {
+    if (f.size > 5000000) {
+      throw Error();
+    }
+
+    const bytes = await f.arrayBuffer();
+
+    if (token !== version) {
+      return;
+    }
+
+    source = new TextDecoder(
+      'utf-8',
+      {fatal: true}
+    ).decode(bytes);
+
+    load();
+
+  } catch {
+    if (token !== version) {
+      return;
+    }
+
+    failure =
+      'Use UTF-8 CSV up to 5 MB.|Gebruik UTF-8-CSV tot 5 MB.';
+
+    draw();
+  }
+};
+
+window.selfTest = selfTest;
+load();
+</script>
+
+</body>
+</html>
