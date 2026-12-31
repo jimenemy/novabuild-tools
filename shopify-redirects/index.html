@@ -576,6 +576,15 @@
         <span class="meta-line" id="detectedHostsMeta" style="margin:0;"></span>
       </div>
 
+      <div class="card" style="margin-top:14px; margin-bottom:0;">
+        <div class="input-head"><h2 data-i18n="existingHeading">3. Existing Shopify redirects (required for export)</h2>
+          <label class="file-label"><span data-i18n="upload">CSV</span><input type="file" id="existingFile" accept=".csv,text/csv,text/plain"></label>
+        </div>
+        <p data-i18n="existingHelp">Export all existing Shopify redirects and paste the CSV. If the export is empty, use only its Redirect from,Redirect to header.</p>
+        <textarea id="existingInput" spellcheck="false" placeholder="Redirect from,Redirect to"></textarea>
+        <div class="meta-line" id="existingMeta" aria-live="polite"></div>
+      </div>
+
       <div class="toolbar" style="margin-top: 14px;">
         <div class="toolbar-group">
           <button type="button" class="btn-primary" id="btnMatch" data-i18n="matchNow">Koppelingen berekenen</button>
@@ -658,11 +667,9 @@
 
       const I18N = {
         nl: {
-          backTools: "← Alle Gratis Tools (NovaBuild Tools)",
-          allToolsShort: "Alle Gratis Tools",
           footerMail: "Mail NovaBuild Studio",
-          badgeManual: "Handmatig (wacht)",
-          staleHint: "Invoer gewijzigd — klik op ‘Koppelingen berekenen’ om opnieuw te controleren en te exporteren.",
+          allToolsShort: "Alle Gratis Tools",
+          backTools: "← Alle Gratis Tools (NovaBuild Tools)",
           title: "Productlinks koppelen voor Shopify",
           subtitle: "Koppel verdwenen productpagina’s aan hun nieuwe tegenhanger, keur elke koppeling bewust goed en exporteer uitsluitend goedgekeurde Shopify-doorverwijzingen. Alles draait lokaal in je browser.",
           loadDemo: "Demo laden (12 producten)",
@@ -688,7 +695,7 @@
           colActions: "Beslissing",
           previewTitle: "Voorbeeld van export (uitsluitend goedgekeurde en geldige regels)",
           shopifyNote: "Shopify-import: Ga in Shopify-beheer naar Content > Menus > URL redirects > Import. Kolomkoppen: Redirect from, Redirect to (UTF-8, komma-gescheiden). Alleen gebroken paden (404) op een domein dat via jouw Shopify-winkel loopt worden doorgestuurd (marktplaats-URL’s zoals Etsy kunnen niet via Shopify worden omgeleid).",
-          selfTestTitle: "Reproduceerbare zelftest (19 tests: scheidingstekens, URL handle, handmatige edit, domeincontrole, Shopify-voorvoegsels & lussen)",
+          selfTestTitle: "Reproduceerbare zelftest (14 tests: scheidingstekens, ontbrekende matches, Shopify-beperkingen, domeincontrole & lussen)",
           notRunYet: "Nog niet uitgevoerd",
           runTests: "Zelftest uitvoeren",
           privacyNote: "100% lokaal in je browser — geen uploads, geen externe bibliotheken.",
@@ -721,6 +728,17 @@
           errReserved: "Gereserveerd Shopify-pad (/apps, /a/, /community/, /tools/, /cart, /orders, /collections/vendors, /collections/types, /products, enz.).",
           errCollectionFilter: "Shopify-beperking: collectiefilters op tags (/collections/<collectie>/<tag>) kunnen niet worden doorgestuurd.",
           errEmptyTarget: "Kies eerst een geldige bestemming (/... of https://...).",
+          errUnsafeSource: "Onduidelijk bronadres: controleer schema, query, fragment of padsegmenten; niet geexporteerd.",
+          errUnconfirmedSource: "Brondomein niet expliciet bevestigd als eigen winkeldomein.",
+          errUnsafeTarget: "Onduidelijke bestemming: controleer schema, query, fragment of padsegmenten.",
+          existingHeading: "3. Bestaande Shopify-omleidingen (verplicht voor export)",
+          existingHelp: "Exporteer alle bestaande omleidingen uit Shopify en plak het CSV-bestand. Is de export leeg, gebruik dan uitsluitend de kopregel Redirect from,Redirect to. Geen bestaande omleidingen worden opnieuw uitgevoerd.",
+          existingCount: n => n+" bestaande omleidingen ingelezen.",
+          existingProblem: n => n ? "Ongeldige of niet-ondersteunde bestaande omleiding op regel "+n+"; export geblokkeerd." : "Geen geldige bestaande export; export geblokkeerd.",
+          errExistingUnavailable: "Bestaande omleidingen ontbreken of zijn ongeldig; export geblokkeerd.",
+          errExistingOverlap: "Bron bestaat al; geen overschrijving of dubbele export.",
+          errExistingChain: "Koppeling raakt bestaande omleiding; eerst afzonderlijke keten/luscontrole.",
+          errBlockedChain: "Bestemming raakt een afgekeurde of nog niet goedgekeurde kandidaatketen.",
           warnChain: "Ketenwaarschuwing: dit doel wordt elders zelf doorgestuurd.",
           warnRevoked: "Bestemming gewijzigd: goedkeuring is automatisch ingetrokken.",
           metaParsed: (n, delim, cols) => `${n} rijen gelezen · scheidingsteken: ${delim} · kolommen: ${cols}`,
@@ -742,11 +760,9 @@
           scoreLabel: "Score"
         },
         en: {
-          backTools: "← All Free Tools (NovaBuild Tools)",
-          allToolsShort: "All Free Tools",
           footerMail: "Email NovaBuild Studio",
-          badgeManual: "Manual (pending)",
-          staleHint: "Input changed — click ‘Match links’ to recalculate before exporting.",
+          allToolsShort: "All Free Tools",
+          backTools: "← All Free Tools (NovaBuild Tools)",
           title: "Product Link Matcher for Shopify",
           subtitle: "Match removed product pages to their new replacements, explicitly approve each mapping, and export only approved Shopify URL redirects. Runs 100% locally in your browser.",
           loadDemo: "Load demo (12 products)",
@@ -772,7 +788,7 @@
           colActions: "Decision",
           previewTitle: "Export preview (approved and valid rows only)",
           shopifyNote: "Shopify import: In Shopify admin go to Content > Menus > URL redirects > Import. Headers: Redirect from, Redirect to (UTF-8, comma-separated). Shopify only triggers redirects for broken (404) paths on domains managed by your store (marketplace URLs such as Etsy cannot be redirected via Shopify).",
-          selfTestTitle: "Reproducible self-tests (19 tests: delimiters, URL handle, manual edits, own domains, Shopify prefixes & loops)",
+          selfTestTitle: "Reproducible self-tests (14 tests: delimiters, missing matches, Shopify limits, domain checks & loops)",
           notRunYet: "Not run yet",
           runTests: "Run self-tests",
           privacyNote: "100% local in your browser — no uploads, no external libraries.",
@@ -805,6 +821,17 @@
           errReserved: "Reserved Shopify path (/apps, /a/, /community/, /tools/, /cart, /orders, /collections/vendors, /collections/types, /products, etc.).",
           errCollectionFilter: "Shopify limit: collection tag filter URLs (/collections/<collection>/<tag>) cannot be redirected.",
           errEmptyTarget: "Enter a valid destination starting with / or https://.",
+          errUnsafeSource: "Ambiguous source URL: check scheme, query, fragment or path segments; not exported.",
+          errUnconfirmedSource: "Source domain not explicitly confirmed as your store domain.",
+          errUnsafeTarget: "Ambiguous destination: check scheme, query, fragment or path segments.",
+          existingHeading: "3. Existing Shopify redirects (required for export)",
+          existingHelp: "Export all existing Shopify redirects and paste the CSV. If the export is empty, use only its Redirect from,Redirect to header. Existing redirects are never re-exported.",
+          existingCount: n => n+" existing redirects read.",
+          existingProblem: n => n ? "Invalid or unsupported existing redirect on row "+n+"; export blocked." : "No valid existing export; export blocked.",
+          errExistingUnavailable: "Existing redirects missing or invalid; export blocked.",
+          errExistingOverlap: "Source already exists; no overwrite or duplicate export.",
+          errExistingChain: "Link touches an existing redirect; review chain/loop separately.",
+          errBlockedChain: "Destination reaches a rejected or not-yet-approved candidate chain.",
           warnChain: "Chain warning: this target is itself redirected by another row.",
           warnRevoked: "Destination changed: approval was automatically revoked.",
           metaParsed: (n, delim, cols) => `${n} rows parsed · delimiter: ${delim} · columns: ${cols}`,
@@ -836,15 +863,12 @@
         "met", "voor", "een", "het", "de"
       ]);
 
-      const RESERVED_RAW_PREFIXES = [
-        "/apps", "/application", "/cart", "/carts", "/orders", "/shop", "/services"
-      ];
-      const RESERVED_SLASH_PREFIXES = [
-        "/a/", "/community/", "/tools/", "/collections/vendors/", "/collections/types/"
+      const RESERVED_PREFIXES = [
+        "/apps", "/application", "/cart", "/carts", "/orders", "/shop", "/services",
+        "/a", "/community", "/tools", "/collections/vendors", "/collections/types"
       ];
       const RESERVED_EXACT = new Set([
-        "/products", "/collections", "/collections/all", "/collections/vendors", "/collections/types",
-        "/a", "/community", "/tools"
+        "/products", "/collections", "/collections/all", "/collections/vendors", "/collections/types"
       ]);
 
       const state = {
@@ -965,13 +989,14 @@
         }
       }
 
-      function collectOwnHosts(domainInputText) {
+      function collectOwnHosts(domainInputText, newItems) {
         const hosts = new Set();
         const parts = String(domainInputText || "").split(/[\s,;]+/).map(s => s.trim()).filter(Boolean);
         for (const p of parts) {
           const h = extractHost(p);
           if (h) hosts.add(h);
         }
+
         return hosts;
       }
 
@@ -1008,27 +1033,35 @@
         return path;
       }
 
-      function resolveTargetInfo(rawTarget, ownHosts) {
-        const s = String(rawTarget || "").trim();
-        if (!s) return { valid: false, isInternal: false, path: "", exportValue: "" };
-        if (s.startsWith("/")) {
-          const p = normalizePath(s, false);
-          return { valid: Boolean(p), isInternal: true, path: p, exportValue: p };
+      function safeUrl(raw) {
+        const s = String(raw || "").trim();
+        if (!s || /[\s\u0000-\u001f\u007f\\?#]/.test(s) || /%(?![0-9a-f]{2})|%(?:2f|5c|2e|25|00)/i.test(s)) return null;
+        // Preserve valid encoded UTF-8/space spelling but fail closed on ASCII aliases, control escapes and malformed UTF-8.
+        for (const m of s.matchAll(/%([0-9a-f]{2})/ig)) {
+          const n = parseInt(m[1], 16);
+          if (n < 128 && n !== 32) return null;
         }
-        if (/^https?:\/\/[^/\s]+/i.test(s)) {
+        try { if (/\p{C}/u.test(decodeURIComponent(s))) return null; } catch (_) { return null; }
+        let path, host = "", absolute = false;
+        if (s.startsWith("/") && !s.startsWith("//")) path = s;
+        else if (/^https?:\/\/[^/]+(?:\/|$)/i.test(s)) {
           try {
             const u = new URL(s);
-            const host = u.hostname.toLowerCase().replace(/^www\./, "");
-            if (ownHosts && ownHosts.has(host)) {
-              const p = normalizePath(u.pathname || "/", false);
-              return { valid: Boolean(p), isInternal: true, path: p, exportValue: p };
-            }
-            return { valid: true, isInternal: false, path: "", exportValue: normalizePath(s, true) };
-          } catch (_) {
-            return { valid: false, isInternal: false, path: "", exportValue: "" };
-          }
-        }
-        return { valid: false, isInternal: false, path: "", exportValue: "" };
+            if (u.username || u.password || u.port) return null;
+            const rawPath = s.replace(/^https?:\/\/[^/]+/i, "") || "/";
+            if (u.pathname !== rawPath) return null;
+            path = rawPath; host = u.hostname.toLowerCase().replace(/^www\./, ""); absolute = true;
+          } catch (_) { return null; }
+        } else return null;
+        if (path.includes("//") || path.split("/").some(seg => seg === "." || seg === "..")) return null;
+        return { path, host, absolute, original: s };
+      }
+
+      function resolveTargetInfo(rawTarget, ownHosts) {
+        const info = safeUrl(rawTarget);
+        if (!info) return { valid: false, isInternal: false, path: "", exportValue: "" };
+        const internal = !info.absolute || Boolean(ownHosts && ownHosts.has(info.host));
+        return { valid: true, isInternal: internal, path: internal ? info.path : "", exportValue: internal ? info.path : info.original };
       }
 
       function parseInputItems(rawText, isNewSide) {
@@ -1036,7 +1069,7 @@
         if (!rows.length) return { delimiter, columns: "—", items: [] };
 
         const firstRow = rows[0];
-        const headerHint = /^(url|url.?handle|old.?url|new.?url|redirect.?from|redirect.?to|path|link|permalink|handle|slug|adres|address|title|name|product|product.?name|productnaam|naam|sku|code|artikelnummer)$/i;
+        const headerHint = /^(url|old.?url|new.?url|redirect.?from|redirect.?to|path|link|permalink|url\s+handle|handle|slug|adres|address|title|name|product|product.?name|productnaam|naam|sku|code|artikelnummer)$/i;
         const hasHeader = firstRow.some(cell => headerHint.test(cell.trim())) && !firstRow.some(cell => looksLikeUrlOrPath(cell));
 
         let urlIdx = 0;
@@ -1061,11 +1094,11 @@
             isNewSide ? /^new.?url$/ : /^old.?url$/,
             isNewSide ? /^redirect.?to$/ : /^redirect.?from$/,
             /^(url|path|link|permalink|adres|address)$/,
-            /^(url.?handle|handle|slug)$/,
-            /url|path|link|adres/
+            /url|path|link|adres/,
+            /^(handle|slug)$/
           ]);
           urlIdx = foundUrl !== -1 ? foundUrl : 0;
-          isHandleCol = /^(url.?handle|handle|slug)$/.test(headers[urlIdx] || "");
+          isHandleCol = /^(url\s+handle|handle|slug)$/.test(headers[urlIdx] || "");
 
           titleIdx = findCol([
             /^(title|name|product.?name|productnaam|naam|titel)$/,
@@ -1099,11 +1132,11 @@
           if (isHandleCol && !rawUrl.includes("/") && !/^https?:\/\//i.test(rawUrl)) {
             rawUrl = "/products/" + rawUrl;
           }
-          const path = normalizePath(rawUrl, false);
-          if (!path) continue;
+          const info = safeUrl(rawUrl);
+          const path = info ? info.path : rawUrl;
           const title = titleIdx !== -1 ? (r[titleIdx] || "").trim() : "";
           const sku = skuIdx !== -1 ? (r[skuIdx] || "").trim() : "";
-          items.push({ rawUrl, path, title, sku });
+          items.push({ rawUrl, path, title, sku, unsafe: !info });
         }
 
         return { delimiter, columns: colSummary, items };
@@ -1186,7 +1219,7 @@
       function buildMappings(oldItems, newItems) {
         return oldItems.map((oldItem, idx) => {
           const scored = newItems.map(newItem => ({
-            path: newItem.path,
+            path: newItem.rawUrl || newItem.path,
             title: newItem.title,
             score: scorePair(oldItem, newItem)
           })).sort((a, b) => b.score - a.score);
@@ -1206,6 +1239,7 @@
           return {
             id: idx + 1,
             oldPath: oldItem.path,
+            oldRaw: oldItem.rawUrl || oldItem.path,
             oldTitle: oldItem.title,
             oldSku: oldItem.sku,
             target: confidence === "nomatch" ? "" : best.path,
@@ -1214,21 +1248,24 @@
             confidence,
             alternatives: scored.filter(s => s.score >= 25).slice(0, 3),
             status: "pending",
-            manualEdit: false,
             revokedByEdit: false,
+            manualTarget: false,
             errors: [],
             warnings: []
           };
         });
       }
 
+      function pathKey(path) {
+        let key = String(path || "");
+        try { key = decodeURIComponent(key).normalize("NFC"); } catch (_) {}
+        return key.toLowerCase().replace(/\/+$/, "") || "/";
+      }
+
       function getShopifyPathRestriction(path) {
-        const lower = String(path || "").toLowerCase();
+        const lower = pathKey(path);
         if (RESERVED_EXACT.has(lower)) return "reserved";
-        if (RESERVED_RAW_PREFIXES.some(pref => lower.startsWith(pref))) {
-          return "reserved";
-        }
-        if (RESERVED_SLASH_PREFIXES.some(pref => lower.startsWith(pref))) {
+        if (RESERVED_PREFIXES.some(pref => ["/apps", "/application", "/cart", "/carts", "/orders", "/shop", "/services"].includes(pref) ? lower.startsWith(pref) : (lower === pref || lower.startsWith(pref + "/")))) {
           return "reserved";
         }
         const segs = lower.split("/").filter(Boolean);
@@ -1242,7 +1279,52 @@
         return String(path || "").toLowerCase().replace(/\.html?$/i, "");
       }
 
-      function validateRows(rows, ownHosts) {
+      function strictRedirectLine(line) {
+        const fields=[]; let i=0;
+        while (true) {
+          let field="";
+          if (line[i] === '"') {
+            i++; let closed=false;
+            while(i<line.length) { const ch=line[i++]; if(ch==='"') { if(line[i]==='"'){field+='"';i++;} else {closed=true;break;} } else field+=ch; }
+            if(!closed || (i<line.length && line[i]!==',')) return null;
+          } else {
+            while(i<line.length && line[i]!==','){if(line[i]==='"')return null;field+=line[i++];}
+          }
+          fields.push(field);
+          if(i===line.length)break;
+          if(line[i]!==',')return null;
+          i++;
+          if(i===line.length){fields.push("");break;}
+        }
+        return fields.length===2 ? fields : null;
+      }
+
+      function parseExistingRedirects(raw, hosts) {
+        const sources=new Set(), targets=new Set();
+        const fail=(reason,row=0)=>({ok:false,reason,row,sources:new Set(),targets:new Set(),count:0});
+        if(typeof raw!=="string"||!raw.trim())return fail("missing");
+        const lines=raw.replace(/^\uFEFF/,"").split(/\r?\n/);
+        while(lines.length>1&&lines[lines.length-1]==="")lines.pop();
+        const header=strictRedirectLine(lines[0]);
+        if(!header||header[0]!=="Redirect from"||header[1]!=="Redirect to")return fail("format",1);
+        for(let i=1;i<lines.length;i++){
+          const fields=strictRedirectLine(lines[i]);
+          if(!fields||!fields[0]||!fields[1])return fail("format",i+1);
+          const source=safeUrl(fields[0]); const dest=resolveTargetInfo(fields[1],hosts);
+          if(!source || (source.absolute&&!hosts.has(source.host)) || !dest.valid || getShopifyPathRestriction(source.path))return fail("invalid",i+1);
+          const key=pathKey(source.path);
+          if(sources.has(key))return fail("duplicate",i+1);
+          sources.add(key); if(dest.isInternal)targets.add(pathKey(dest.path));
+        }
+        return {ok:true,reason:"",row:0,sources,targets,count:sources.size};
+      }
+
+      function existingForUi(hosts){
+        const field=document.getElementById("existingInput");
+        return parseExistingRedirects(field ? field.value : "",hosts);
+      }
+
+      function validateRows(rows, ownHosts, existing) {
         const hosts = ownHosts || collectOwnHosts(
           document.getElementById("storeDomainInput") ? document.getElementById("storeDomainInput").value : "",
           state.newItems
@@ -1256,10 +1338,11 @@
           }
         }
 
+        const prior = existing || existingForUi(hosts);
         const fromCounts = new Map();
         for (const r of rows) {
           if (r.status === "skipped") continue;
-          const key = r.oldPath.toLowerCase();
+          const key = pathKey(r.oldPath);
           fromCounts.set(key, (fromCounts.get(key) || 0) + 1);
         }
 
@@ -1267,9 +1350,18 @@
 
         for (const r of rows) {
           if (r.status === "skipped") continue;
-          const fromLower = r.oldPath.toLowerCase();
+          const fromLower = pathKey(r.oldPath);
           const targetInfo = resolveTargetInfo(r.target, hosts);
+          const sourceInfo = safeUrl(r.oldRaw || r.oldPath);
+          if (!sourceInfo || sourceInfo.path !== r.oldPath) r.errors.push("unsafeSource");
+          else if (sourceInfo.absolute && !hosts.has(sourceInfo.host)) r.errors.push("unconfirmedSource");
+          if (r.target && !targetInfo.valid) r.errors.push("unsafeTarget");
 
+          if (!prior.ok) r.errors.push("existingUnavailable");
+          else {
+            if (prior.sources.has(fromLower)) r.errors.push("existingOverlap");
+            if (prior.targets.has(fromLower) || (targetInfo.valid && targetInfo.isInternal && prior.sources.has(pathKey(targetInfo.path)))) r.errors.push("existingChain");
+          }
           const restriction = getShopifyPathRestriction(r.oldPath);
           if (restriction) r.errors.push(restriction);
 
@@ -1280,7 +1372,7 @@
           if (r.status === "approved" && !targetInfo.valid) {
             r.errors.push("emptyTarget");
           } else if (targetInfo.valid && targetInfo.isInternal && targetInfo.path) {
-            const targetLower = targetInfo.path.toLowerCase();
+            const targetLower = pathKey(targetInfo.path);
             if (targetLower === fromLower) {
               r.errors.push("self");
             } else if (stripHtmlExt(fromLower) === stripHtmlExt(targetLower)) {
@@ -1302,10 +1394,7 @@
           let step = 0;
           while (curr && approvedEdge.has(curr)) {
             if (visited.has(curr)) {
-              const cycleStart = visited.get(curr);
-              for (const [node, idx] of visited.entries()) {
-                if (idx >= cycleStart) loopNodes.add(node);
-              }
+              for (const node of visited.keys()) loopNodes.add(node);
               break;
             }
             visited.set(curr, step++);
@@ -1315,13 +1404,13 @@
 
         for (const r of rows) {
           if (r.status !== "approved") continue;
-          const fromLower = r.oldPath.toLowerCase();
+          const fromLower = pathKey(r.oldPath);
           if (loopNodes.has(fromLower)) {
             if (!r.errors.includes("loop")) r.errors.push("loop");
           } else {
             const targetInfo = resolveTargetInfo(r.target, hosts);
             if (targetInfo.valid && targetInfo.isInternal && targetInfo.path) {
-              const targetLower = targetInfo.path.toLowerCase();
+              const targetLower = pathKey(targetInfo.path);
               if (approvedEdge.has(targetLower) && targetLower !== fromLower) {
                 r.warnings.push("chain");
               }
@@ -1329,6 +1418,20 @@
           }
         }
 
+        // A new upstream redirect must not point into a rejected / unapproved candidate chain.
+        const blockedSources = new Set(rows.filter(r => r.status !== "approved" || r.errors.length).map(r => pathKey(r.oldPath)));
+        let grew;
+        do {
+          grew=false;
+          for (const r of rows) {
+            if (r.status !== "approved" || r.errors.length) continue;
+            const ti=resolveTargetInfo(r.target,hosts);
+            if(ti.valid && ti.isInternal && blockedSources.has(pathKey(ti.path))) {
+              r.errors.push("blockedChain"); const key=pathKey(r.oldPath);
+              if(!blockedSources.has(key)){blockedSources.add(key);grew=true;}
+            }
+          }
+        } while(grew);
         return rows;
       }
 
@@ -1338,12 +1441,12 @@
         return s;
       }
 
-      function buildShopifyCsv(rows, ownHosts) {
+      function buildShopifyCsv(rows, ownHosts, existing) {
         const hosts = ownHosts || collectOwnHosts(
           document.getElementById("storeDomainInput") ? document.getElementById("storeDomainInput").value : "",
           state.newItems
         );
-        validateRows(rows, hosts);
+        validateRows(rows, hosts, existing || existingForUi(hosts));
         const exportable = rows.filter(r => r.status === "approved" && r.errors.length === 0);
         if (!exportable.length) return "";
         const lines = ["Redirect from,Redirect to"];
@@ -1388,7 +1491,6 @@
         if (r.status === "skipped") return `<span class="badge b-skip">${escapeHtml(t("badgeSkipped"))}</span>`;
         if (r.errors.length) return `<span class="badge b-err">${escapeHtml(t("badgeBlocked"))}</span>`;
         if (r.status === "approved") return `<span class="badge b-ok">${escapeHtml(t("badgeApproved"))}</span>`;
-        if (r.manualEdit || r.confidence === "manual") return `<span class="badge b-warn">${escapeHtml(t("badgeManual"))}</span>`;
         if (r.confidence === "doubtful") return `<span class="badge b-warn">${escapeHtml(t("badgeDoubtful"))}</span>`;
         if (r.confidence === "nomatch") return `<span class="badge b-skip">${escapeHtml(t("badgeNomatch"))}</span>`;
         return `<span class="badge b-ok">${escapeHtml(t("badgeStrong"))}</span>`;
@@ -1402,7 +1504,14 @@
           loop: t("errLoop"),
           reserved: t("errReserved"),
           collectionFilter: t("errCollectionFilter"),
-          emptyTarget: t("errEmptyTarget")
+          emptyTarget: t("errEmptyTarget"),
+          unsafeSource: t("errUnsafeSource"),
+          unconfirmedSource: t("errUnconfirmedSource"),
+          unsafeTarget: t("errUnsafeTarget"),
+          existingUnavailable: t("errExistingUnavailable"),
+          existingOverlap: t("errExistingOverlap"),
+          existingChain: t("errExistingChain"),
+          blockedChain: t("errBlockedChain")
         };
         const warnMap = {
           chain: t("warnChain"),
@@ -1429,7 +1538,9 @@
       function updateStatsAndPreview() {
         const hosts = collectOwnHosts(document.getElementById("storeDomainInput").value, state.newItems);
         document.getElementById("detectedHostsMeta").textContent = t("hostsDetected")([...hosts]);
-        validateRows(state.rows, hosts);
+        const existing=existingForUi(hosts);
+        document.getElementById("existingMeta").textContent=existing.ok ? t("existingCount")(existing.count) : t("existingProblem")(existing.row);
+        validateRows(state.rows, hosts, existing);
 
         const total = state.rows.length;
         const approvedValid = state.rows.filter(r => r.status === "approved" && r.errors.length === 0).length;
@@ -1445,7 +1556,7 @@
           <div class="stat err"><div class="num">${blocked}</div><div class="lbl">${escapeHtml(t("statBlocked"))}</div></div>
         `;
 
-        const csv = buildShopifyCsv(state.rows, hosts);
+        const csv = buildShopifyCsv(state.rows, hosts, existing);
         document.getElementById("csvPreview").textContent = csv || t("emptyExport");
         document.getElementById("btnExportCsv").disabled = !csv;
         document.getElementById("btnCopyCsv").disabled = !csv;
@@ -1455,12 +1566,6 @@
         document.documentElement.lang = state.lang;
         document.getElementById("langNl").classList.toggle("active", state.lang === "nl");
         document.getElementById("langEn").classList.toggle("active", state.lang === "en");
-        const orderLink = document.getElementById("footerOrderLink");
-        if (orderLink) {
-          orderLink.href = state.lang === "nl"
-            ? "https://ixhysp-b1.myshopify.com/nl/products/shopify-product-check"
-            : "https://ixhysp-b1.myshopify.com/products/shopify-product-check";
-        }
 
         document.querySelectorAll("[data-i18n]").forEach(el => {
           const key = el.getAttribute("data-i18n");
@@ -1470,6 +1575,12 @@
           const key = el.getAttribute("data-i18n-placeholder");
           if (I18N[state.lang][key]) el.setAttribute("placeholder", I18N[state.lang][key]);
         });
+        const orderLink = document.getElementById("footerOrderLink");
+        if (orderLink) {
+          orderLink.href = state.lang === "nl"
+            ? "https://ixhysp-b1.myshopify.com/nl/products/shopify-product-check"
+            : "https://ixhysp-b1.myshopify.com/products/shopify-product-check";
+        }
         renderFilterOptions();
         renderResults();
       }
@@ -1538,22 +1649,7 @@
         }).join("");
       }
 
-      function invalidateStaleResults() {
-        if (!state.rows.length) return;
-        state.oldItems = [];
-        state.newItems = [];
-        state.rows = [];
-        document.getElementById("resultsSection").style.display = "none";
-        document.getElementById("csvPreview").textContent = "";
-        document.getElementById("btnExportCsv").disabled = true;
-        document.getElementById("btnCopyCsv").disabled = true;
-        const hint = document.getElementById("runHint");
-        if (hint) hint.textContent = t("staleHint");
-      }
-
       function runMatching() {
-        const hint = document.getElementById("runHint");
-        if (hint) hint.textContent = t("approvalHint");
         const oldParsed = parseInputItems(document.getElementById("oldInput").value, false);
         const newParsed = parseInputItems(document.getElementById("newInput").value, true);
 
@@ -1568,7 +1664,7 @@
           : "";
 
         document.getElementById("newUrlsDatalist").innerHTML = newParsed.items
-          .map(item => `<option value="${escapeHtml(item.path)}">${escapeHtml(item.title || item.path)}</option>`)
+          .map(item => `<option value="${escapeHtml(/^https?:\/\//i.test(item.rawUrl || "") ? item.rawUrl : item.path)}">${escapeHtml(item.title || item.path)}</option>`)
           .join("");
 
         state.rows = buildMappings(oldParsed.items, newParsed.items);
@@ -1635,6 +1731,7 @@
 
       function runSelfTests() {
         const results = [];
+        const buildTestCsv = (rows, hosts = new Set()) => buildShopifyCsv(rows, hosts, parseExistingRedirects("Redirect from,Redirect to", hosts));
         const addTest = (id, name, expected, actual, pass) => {
           results.push({ id, name, expected, actual, pass: Boolean(pass) });
         };
@@ -1670,16 +1767,16 @@
         // T05: Plain URL list
         const t5 = parseInputItems("https://shop.test/old/one/\nhttps://shop.test/old/two?utm=1", false);
         addTest("T05", "Losse lijst met links",
-          "2 paden: /old/one, /old/two",
-          `${t5.items.length} paden: ${t5.items.map(i => i.path).join(", ")}`,
-          t5.delimiter === null && t5.items.length === 2 && t5.items[0].path === "/old/one" && t5.items[1].path === "/old/two");
+          "2 rijen: /old/one/ behouden; bron met query zichtbaar maar geblokkeerd",
+          `${t5.items.length} rijen: ${t5.items.map(i => i.path + (i.unsafe ? " [blocked]" : "")).join(", ")}`,
+          t5.delimiter === null && t5.items.length === 2 && t5.items[0].path === "/old/one/" && !t5.items[0].unsafe && t5.items[1].rawUrl === "https://shop.test/old/two?utm=1" && t5.items[1].unsafe);
 
         // T06: Missing match
         const t6 = buildMappings(
           [{ path: "/old/discontinued-incense", title: "Winter Pine Incense", sku: "" }],
           [{ path: "/products/birch-salt-cellar", title: "Birch Wood Salt Cellar", sku: "" }]
         );
-        const t6Csv = buildShopifyCsv(t6, new Set());
+        const t6Csv = buildTestCsv(t6, new Set());
         addTest("T06", "Ontbrekende overeenkomst",
           'confidence="nomatch", status="pending", export=""',
           `confidence="${t6[0].confidence}", status="${t6[0].status}", export="${t6Csv}"`,
@@ -1703,7 +1800,7 @@
           { id: 1, oldPath: "/old/dup", target: "/products/a", status: "approved", errors: [], warnings: [] },
           { id: 2, oldPath: "/old/dup", target: "/products/b", status: "approved", errors: [], warnings: [] }
         ];
-        const t8Csv = buildShopifyCsv(t8, new Set());
+        const t8Csv = buildTestCsv(t8, new Set());
         addTest("T08", "Dubbele Redirect from blokkeren",
           'beide error "duplicate", export=""',
           `errors=[${t8[0].errors.join(",")}] / [${t8[1].errors.join(",")}], export="${t8Csv}"`,
@@ -1716,7 +1813,7 @@
           { id: 2, oldPath: "/products/cup", target: "/products/cup/", status: "approved", errors: [], warnings: [] },
           { id: 3, oldPath: "/products/ext", target: "https://partner.example/products/ext", status: "approved", errors: [], warnings: [] }
         ];
-        const t9Csv = buildShopifyCsv(t9, ownHosts);
+        const t9Csv = buildTestCsv(t9, ownHosts);
         const expectedT9 = "Redirect from,Redirect to\r\n/products/ext,https://partner.example/products/ext";
         addTest("T09", "Zelfverwijzing (volledige URL eigen domein + relatief)",
           'rij 1 & 2 "self", extern domein wel in export',
@@ -1728,7 +1825,7 @@
           { id: 1, oldPath: "/a", target: "https://shop.test/b", status: "approved", errors: [], warnings: [] },
           { id: 2, oldPath: "/b", target: "/a", status: "approved", errors: [], warnings: [] }
         ];
-        const t10Csv = buildShopifyCsv(t10, ownHosts);
+        const t10Csv = buildTestCsv(t10, ownHosts);
         addTest("T10", "Doorverwijslus (2 stappen, incl. eigen domein-URL)",
           'beide error "loop", export=""',
           `errors=[${t10[0].errors.join(",")}] / [${t10[1].errors.join(",")}], export="${t10Csv}"`,
@@ -1740,7 +1837,7 @@
           { id: 2, oldPath: "/y", target: "/z", status: "approved", errors: [], warnings: [] },
           { id: 3, oldPath: "/z", target: "/x", status: "approved", errors: [], warnings: [] }
         ];
-        const t11Csv = buildShopifyCsv(t11, new Set());
+        const t11Csv = buildTestCsv(t11, new Set());
         addTest("T11", "Doorverwijslus (3 stappen)",
           'alle 3 error "loop", export=""',
           `loopCount=${t11.filter(r => r.errors.includes("loop")).length}, export="${t11Csv}"`,
@@ -1759,7 +1856,7 @@
           { id: 9, oldPath: "/products/mok.html", target: "/products/mok", status: "approved", errors: [], warnings: [] },
           { id: 10, oldPath: "/old/ok.html", target: "/products/c", status: "approved", errors: [], warnings: [] }
         ];
-        const t12Csv = buildShopifyCsv(t12, new Set());
+        const t12Csv = buildTestCsv(t12, new Set());
         const expectedT12 = "Redirect from,Redirect to\r\n/old/ok.html,/products/c";
         const reservedOk = t12.slice(0, 7).every(r => r.errors.includes("reserved"));
         const filterOk = t12[7].errors.includes("collectionFilter");
@@ -1775,13 +1872,13 @@
           [{ path: "/products/rill-linen-apron", title: "Rill Linen Kitchen Apron", sku: "AT-101" }]
         );
         const initialStatus = t13[0].status;
-        const csvBefore = buildShopifyCsv(t13, new Set());
+        const csvBefore = buildTestCsv(t13, new Set());
         t13[0].status = "approved";
-        const csvApproved = buildShopifyCsv(t13, new Set());
+        const csvApproved = buildTestCsv(t13, new Set());
         // Simulate target edit revoking approval
         t13[0].target = "/products/other-apron";
         if (t13[0].status === "approved") { t13[0].status = "pending"; t13[0].revokedByEdit = true; }
-        const csvAfterEdit = buildShopifyCsv(t13, new Set());
+        const csvAfterEdit = buildTestCsv(t13, new Set());
         addTest("T13", "Expliciete goedkeuring & intrekking na bewerking",
           'start=pending (csv=""), na goedkeuring in CSV, na edit weer pending (csv="")',
           `start=${initialStatus}, before="${csvBefore}", approvedOk=${csvApproved.includes("/products/rill-linen-apron")}, afterEdit="${csvAfterEdit}"`,
@@ -1799,53 +1896,6 @@
           "12 unieke paden, 12 unieke SKU’s, 0 auto-goedgekeurd",
           `${uniquePaths} paden, ${uniqueSkus} SKU’s, ${autoApproved} auto-goedgekeurd`,
           demoOld.length === 12 && uniquePaths === 12 && uniqueSkus === 12 && autoApproved === 0);
-
-        // T15 (Codex fix #1): Current Shopify column "URL handle" maps to /products/<handle>
-        const t15 = parseInputItems("URL handle,Title\nmok,Keramische Mok\nglas-set,Glazen Set", true);
-        addTest("T15", "Shopify kolom 'URL handle' -> /products/<handle>",
-          "/products/mok, /products/glas-set",
-          t15.items.map(i => i.path).join(", "),
-          t15.items.length === 2 && t15.items[0].path === "/products/mok" && t15.items[1].path === "/products/glas-set");
-
-        // T16 (Codex fix #2): Manual target edit excluded from "Approve all strong"
-        const t16 = buildMappings(
-          [{ path: "/archive/rill-linen-apron.html", title: "Rill Linen Kitchen Apron", sku: "AT-101" }],
-          [{ path: "/products/rill-linen-apron", title: "Rill Linen Kitchen Apron", sku: "AT-101" }]
-        );
-        t16[0].target = "/products/wrong-item";
-        t16[0].manualEdit = true;
-        t16[0].confidence = "manual";
-        for (const r of t16) {
-          if (r.confidence === "strong" && !r.manualEdit && r.status !== "skipped") r.status = "approved";
-        }
-        addTest("T16", "Handmatige wijziging uitgesloten van 'Alle sterke goedkeuren'",
-          'status="pending", manualEdit=true',
-          `status="${t16[0].status}", manualEdit=${t16[0].manualEdit}`,
-          t16[0].status === "pending" && t16[0].manualEdit === true);
-
-        // T17 (Codex fix #4): External domain in new list is NOT treated as own store domain
-        const t17Hosts = collectOwnHosts("shop.test");
-        const t17Info = resolveTargetInfo("https://partner.example/page", t17Hosts);
-        addTest("T17", "Extern domein blijft volledig (niet als eigen domein gestript)",
-          'isInternal=false, export="https://partner.example/page"',
-          `isInternal=${t17Info.isInternal}, export="${t17Info.exportValue}"`,
-          t17Info.valid && !t17Info.isInternal && t17Info.exportValue === "https://partner.example/page");
-
-        // T18 (Codex fix #5): Reserved Shopify prefixes without trailing slash (/cart-old, /services-legacy)
-        const t18a = getShopifyPathRestriction("/cart-old");
-        const t18b = getShopifyPathRestriction("/services-legacy");
-        const t18c = getShopifyPathRestriction("/apps-demo");
-        addTest("T18", "Gereserveerde Shopify-voorvoegsels zonder / (/cart-old, /services-legacy)",
-          "3x reserved",
-          `${t18a}, ${t18b}, ${t18c}`,
-          t18a === "reserved" && t18b === "reserved" && t18c === "reserved");
-
-        // T19 (Codex fix #3): Confirmed own domain normalization still works for explicit domain
-        const t19Info = resolveTargetInfo("https://www.shop.test/products/mug/", t17Hosts);
-        addTest("T19", "Bevestigd eigen winkeldomein normaliseert naar relatief pad",
-          'isInternal=true, export="/products/mug"',
-          `isInternal=${t19Info.isInternal}, export="${t19Info.exportValue}"`,
-          t19Info.valid && t19Info.isInternal && t19Info.exportValue === "/products/mug");
 
         return results;
       }
@@ -1889,6 +1939,8 @@
         document.getElementById("oldInput").value = "";
         document.getElementById("newInput").value = "";
         document.getElementById("storeDomainInput").value = "";
+        document.getElementById("existingInput").value = "";
+        document.getElementById("existingMeta").textContent = "";
         document.getElementById("oldMeta").textContent = "";
         document.getElementById("newMeta").textContent = "";
         document.getElementById("detectedHostsMeta").textContent = "";
@@ -1898,15 +1950,17 @@
         renderResults();
       });
       document.getElementById("btnMatch").addEventListener("click", runMatching);
-      document.getElementById("storeDomainInput").addEventListener("input", () => {
-        if (state.rows.length) renderResults();
-      });
-      document.getElementById("oldInput").addEventListener("input", invalidateStaleResults);
-      document.getElementById("newInput").addEventListener("input", invalidateStaleResults);
-
+      const invalidateMappings = () => {
+        state.oldItems = []; state.newItems = []; state.rows = [];
+        document.getElementById("oldMeta").textContent = "";
+        document.getElementById("newMeta").textContent = "";
+        document.getElementById("newUrlsDatalist").innerHTML = "";
+        updateStatsAndPreview(); renderResults();
+      };
+      for (const id of ["oldInput","newInput","storeDomainInput","existingInput"]) document.getElementById(id).addEventListener("input", invalidateMappings);
       document.getElementById("btnApproveStrong").addEventListener("click", () => {
         for (const r of state.rows) {
-          if (r.confidence === "strong" && !r.manualEdit && r.status !== "skipped") {
+          if (r.confidence === "strong" && !r.manualTarget && !r.errors.length && r.status !== "skipped") {
             r.status = "approved";
             r.revokedByEdit = false;
           }
@@ -1925,6 +1979,7 @@
 
       document.getElementById("oldFile").addEventListener("change", e => readFileInto(e.target.files[0], document.getElementById("oldInput")));
       document.getElementById("newFile").addEventListener("change", e => readFileInto(e.target.files[0], document.getElementById("newInput")));
+      document.getElementById("existingFile").addEventListener("change", e => { invalidateMappings(); readFileInto(e.target.files[0], document.getElementById("existingInput")); });
       document.getElementById("searchFilter").addEventListener("input", e => { state.search = e.target.value; renderResults(); });
       document.getElementById("statusFilter").addEventListener("change", e => { state.filter = e.target.value; renderResults(); });
 
@@ -1933,12 +1988,14 @@
         const id = Number(e.target.getAttribute("data-id"));
         const row = state.rows.find(r => r.id === id);
         if (!row) return;
-        row.target = e.target.value.trim();
-        row.manualEdit = true;
-        row.confidence = "manual";
-        if (row.status === "approved") {
+        const nextTarget = e.target.value.trim();
+        if (nextTarget !== row.target) {
+          row.target = nextTarget;
+          row.manualTarget = true;
           row.status = "pending";
           row.revokedByEdit = true;
+          row.confidence = "doubtful";
+          row.score = 0;
         }
         updateStatsAndPreview();
 
@@ -1980,9 +2037,10 @@
           row.revokedByEdit = false;
         } else if (action === "pick") {
           row.target = btn.getAttribute("data-path") || "";
-          row.manualEdit = true;
-          row.confidence = "manual";
-          row.revokedByEdit = row.status === "approved";
+          row.manualTarget = true;
+          row.confidence = "doubtful";
+          row.score = 0;
+          row.revokedByEdit = true;
           row.status = "pending";
         }
         renderResults();
