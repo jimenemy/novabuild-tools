@@ -1,0 +1,1622 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Free QR Thank You Card Maker | A6 SVG | NovaBuild Studio</title>
+
+<meta name="description" content="Create a branded A6 thank you card with a QR code for reviews or repeat orders. Download a free SVG preview. No account needed.">
+<meta name="robots" content="index,follow">
+<meta name="author" content="NovaBuild Studio">
+<meta name="theme-color" content="#164f43">
+
+<link rel="canonical" href="https://jimenemy.github.io/novabuild-tools/qr-insert-card/">
+<link rel="icon" href="data:,">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free QR Thank You Card Maker">
+<meta property="og:description" content="Turn your review or reorder link into a personalised A6 package insert. Create and download your SVG in seconds.">
+<meta property="og:url" content="https://jimenemy.github.io/novabuild-tools/qr-insert-card/">
+<meta property="og:site_name" content="NovaBuild Studio">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free QR Thank You Card Maker">
+<meta name="twitter:description" content="Create your own A6 thank you insert with a working QR code.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "NovaBuild QR Thank You Card Maker",
+  "url": "https://jimenemy.github.io/novabuild-tools/qr-insert-card/",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": ["en", "nl"],
+  "description": "A free browser-based tool for creating A6 thank you inserts with QR codes for reviews or repeat orders.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  },
+  "provider": {
+    "@type": "Organization",
+    "name": "NovaBuild Studio",
+    "url": "https://ixhysp-b1.myshopify.com"
+  }
+}
+</script>
+
+<style>
+:root {
+  --bg: #f7f6f1;
+  --paper: #ffffff;
+  --text: #192f2c;
+  --muted: #536b64;
+  --green: #164f43;
+  --deep: #123b33;
+  --line: #d7e1dc;
+  --soft: #e3ebe6;
+  --gold: #ffcf88;
+  --error: #982b19;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrapper {
+  width: min(1120px, 100%);
+  margin: auto;
+  padding: 24px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+a {
+  color: inherit;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: -.035em;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--green);
+  color: white;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+button,
+input,
+textarea,
+select,
+.btn {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #b8cac2;
+  border-radius: 10px;
+  background: white;
+  padding: 12px 14px;
+  min-width: 0;
+}
+
+button,
+select,
+input[type="color"] {
+  cursor: pointer;
+}
+
+button,
+.btn {
+  font-weight: 700;
+  transition: background-color .18s ease, transform .18s ease;
+}
+
+button:not(:disabled):hover,
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: .48;
+}
+
+:focus-visible {
+  outline: 3px solid #156bc2;
+  outline-offset: 3px;
+}
+
+#lang {
+  padding: 9px 14px;
+  font-size: 14px;
+}
+
+.hero {
+  padding: 44px 0 30px;
+  max-width: 850px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  background: var(--green);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+h1 {
+  margin: 14px 0;
+  font-size: clamp(36px, 5.2vw, 62px);
+  letter-spacing: -.055em;
+  line-height: 1.06;
+}
+
+h2 {
+  margin: 0 0 20px;
+  font-size: 22px;
+  letter-spacing: -.035em;
+  line-height: 1.25;
+}
+
+p {
+  margin: 0 0 16px;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: clamp(17px, 2vw, 20px);
+  max-width: 710px;
+}
+
+.benefits {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.badge {
+  display: inline-block;
+  background: #e5eee7;
+  color: #295a49;
+  font-size: 13px;
+  font-weight: 650;
+  border-radius: 30px;
+  padding: 6px 12px;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+article,
+aside,
+.offer,
+.faq {
+  min-width: 0;
+  border-radius: 22px;
+  padding: clamp(18px, 3vw, 32px);
+}
+
+article {
+  background: white;
+  border: 1px solid #e6e9e5;
+}
+
+label {
+  display: block;
+  font-weight: 650;
+  margin-bottom: 18px;
+}
+
+input,
+textarea,
+select {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  font-weight: 400;
+  font-size: 16px;
+  color: var(--text);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #73847d;
+  opacity: 1;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 102px;
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.row label:last-child {
+  flex: 1;
+  min-width: 0;
+}
+
+input[type="color"] {
+  height: 51px;
+  width: 100%;
+  min-width: 82px;
+  padding: 5px;
+}
+
+.colorfield {
+  width: 110px;
+}
+
+.counter {
+  display: block;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 400;
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+small {
+  display: block;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+#error {
+  color: var(--error);
+  margin: 6px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#error:empty {
+  display: none;
+}
+
+#hint {
+  margin-top: 8px;
+}
+
+.privacy {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  margin-top: 24px;
+}
+
+.privacy strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+aside {
+  background: var(--soft);
+  text-align: center;
+}
+
+.preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.preview-header h2 {
+  margin: 0;
+}
+
+#caption {
+  font-size: 12px;
+  font-weight: 650;
+}
+
+#preview {
+  width: min(100%, 340px);
+  margin: 0 auto 24px;
+  background: white;
+  box-shadow:
+    0 3px 6px #182e2610,
+    0 16px 32px #182e2624;
+  aspect-ratio: 105 / 148;
+}
+
+#preview svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#save,
+.btn {
+  display: block;
+  text-decoration: none;
+  padding: 15px 20px;
+  text-align: center;
+  border: 0;
+  background: var(--green);
+  color: white;
+}
+
+#save {
+  width: 100%;
+}
+
+#save:not(:disabled):hover {
+  background: var(--deep);
+}
+
+.download-note {
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.offer {
+  background: var(--deep);
+  color: white;
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 24px;
+}
+
+.offer h2 {
+  font-size: clamp(23px, 3vw, 31px);
+  margin: 8px 0;
+}
+
+.offer p {
+  color: #dcebe3;
+  margin-bottom: 10px;
+}
+
+.offer small {
+  color: #c4ded2;
+}
+
+.offer-label {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.offer .btn {
+  color: #183831;
+  background: var(--gold);
+  min-width: 230px;
+  font-size: 17px;
+}
+
+.offer .btn:hover {
+  background: #ffdbab;
+}
+
+.price {
+  text-align: center;
+}
+
+.price strong {
+  display: block;
+  font-size: 42px;
+  line-height: 1.1;
+  letter-spacing: -.05em;
+  margin-bottom: 5px;
+}
+
+.price small {
+  margin-bottom: 14px;
+}
+
+.faq {
+  background: white;
+  margin-top: 24px;
+  border: 1px solid #e6e9e5;
+}
+
+details {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+
+details:last-child {
+  padding-bottom: 0;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+details p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  max-width: 810px;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding: 28px 0 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+footer a {
+  text-underline-offset: 4px;
+}
+
+noscript {
+  display: block;
+  background: #fff1db;
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 760px) {
+  .wrapper {
+    padding: 16px;
+  }
+
+  .hero {
+    padding: 30px 0 24px;
+  }
+
+  main {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .offer {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .price {
+    text-align: left;
+  }
+
+  .price strong {
+    font-size: 36px;
+  }
+
+  .offer .btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  header {
+    font-size: 14px;
+  }
+
+  .logo {
+    width: 31px;
+    height: 31px;
+  }
+
+  .colorfield {
+    width: 91px;
+  }
+
+  .row {
+    gap: 12px;
+  }
+
+  select {
+    padding-left: 9px;
+    padding-right: 5px;
+  }
+}
+
+@media (max-width: 360px) {
+  .row {
+    flex-direction: column;
+  }
+
+  .row label {
+    width: 100%;
+  }
+
+  .brand {
+    font-size: 13px;
+  }
+
+  #lang {
+    padding: 8px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="wrapper">
+
+<header>
+  <a class="brand" href="/novabuild-tools/">
+    <span class="logo" aria-hidden="true">N</span>
+    <span>NovaBuild Studio</span>
+  </a>
+
+  <button type="button" id="lang" lang="nl">
+    Nederlands
+  </button>
+</header>
+
+<div class="hero">
+  <span class="eyebrow"
+        data-nl="Gratis hulpmiddel voor webwinkels">
+    Free tool for online shops
+  </span>
+
+  <h1 data-nl="Maak je eigen QR-bedankkaartje">
+    Make a QR thank you card
+  </h1>
+
+  <p data-nl="Geef klanten een eenvoudige manier om opnieuw te bestellen of een review te schrijven. Maak een kaartje dat bij je winkel past.">
+    Give customers an easy way to reorder or leave a review.
+    Create a package insert that feels like your shop.
+  </p>
+
+  <div class="benefits">
+    <span class="badge" data-nl="Gratis SVG-voorbeeld">
+      Free SVG preview
+    </span>
+
+    <span class="badge" data-nl="Geen account nodig">
+      No account needed
+    </span>
+
+    <span class="badge" data-nl="Volledig in je browser">
+      Runs in your browser
+    </span>
+
+    <span class="badge">A6 · 105 × 148 mm</span>
+  </div>
+</div>
+
+<noscript>
+  Please enable JavaScript to create your QR card.
+  Schakel JavaScript in om je QR-kaartje te maken.
+</noscript>
+
+<main>
+
+  <article>
+    <h2 data-nl="Ontwerp je kaartje">
+      Design your card
+    </h2>
+
+    <label for="shop">
+      <span data-nl="Winkelnaam">Shop name</span>
+
+      <input id="shop"
+             type="text"
+             maxlength="36"
+             autocomplete="organization"
+             placeholder="NovaBuild Studio">
+    </label>
+
+    <label for="msg">
+      <span data-nl="Bedankje of kortingsboodschap">
+        Thank you or discount message
+      </span>
+
+      <textarea id="msg"
+                maxlength="100"
+                rows="3"
+                placeholder="Thank you for your order!"></textarea>
+
+      <span class="counter" id="counter">0 / 100</span>
+    </label>
+
+    <div class="row">
+      <label class="colorfield" for="ink">
+        <span data-nl="Accentkleur">Accent colour</span>
+
+        <input id="ink"
+               type="color"
+               value="#c55939">
+      </label>
+
+      <label for="goal">
+        <span data-nl="Doel van de QR-code">QR action</span>
+
+        <select id="goal">
+          <option value="reorder"
+                  data-nl="Opnieuw bestellen">
+            Reorder
+          </option>
+
+          <option value="review"
+                  data-nl="Review schrijven">
+            Leave a review
+          </option>
+        </select>
+      </label>
+    </div>
+
+    <label for="link">
+      <span data-nl="Volledige link voor je klanten">
+        Full customer link
+      </span>
+
+      <input id="link"
+             type="url"
+             inputmode="url"
+             autocapitalize="off"
+             autocomplete="off"
+             spellcheck="false"
+             placeholder="https://…"
+             aria-describedby="error hint">
+    </label>
+
+    <div id="error"
+         role="status"
+         aria-live="polite"></div>
+
+    <small id="hint"
+           data-nl="Plak de link naar je product, winkel of reviewpagina. De voorbeeldcode verwijst naar NovaBuild Studio totdat je je eigen link invult.">
+      Paste your product, shop or review page link.
+      The sample QR code points to NovaBuild Studio until
+      you enter your own link.
+    </small>
+
+    <div class="privacy">
+      <strong data-nl="Je gegevens blijven bij jou">
+        Your details stay with you
+      </strong>
+
+      <small data-nl="Deze tool maakt je QR-code en kaartje lokaal aan. Je invoer wordt nergens naartoe gestuurd.">
+        This tool creates your QR code and card locally.
+        Your entries are never uploaded.
+      </small>
+    </div>
+  </article>
+
+  <aside>
+    <div class="preview-header">
+      <h2 data-nl="Livevoorbeeld">Live preview</h2>
+      <small id="caption"></small>
+    </div>
+
+    <div id="preview"></div>
+
+    <button id="save"
+            type="button"
+            disabled
+            data-nl="Gratis SVG met watermerk downloaden">
+      Download free SVG with watermark
+    </button>
+
+    <small class="download-note"
+           data-nl="Vul je winkelnaam en link in om te downloaden. Scan de code met je telefoon voordat je het kaartje afdrukt.">
+      Enter your shop name and link to download.
+      Test the QR code with your phone before printing.
+    </small>
+  </aside>
+
+</main>
+
+<section class="offer">
+  <div>
+    <span class="offer-label"
+          data-nl="Gratis hulpmiddel">
+      Free tool
+    </span>
+
+    <h2 data-nl="Jouw eigen QR-bedankkaartje">
+      Make your own QR thank you card
+    </h2>
+
+    <p data-nl="Maak lokaal een persoonlijk A6-kaartje en download gratis het SVG-voorbeeld met NovaBuild Studio-watermerk.">
+      Create a personalised A6 card locally and download the free SVG preview with a NovaBuild Studio watermark.
+    </p>
+
+    <small data-nl="Controleer de QR-code met je telefoon voordat je het kaartje afdrukt.">
+      Test the QR code with your phone before printing.
+    </small>
+  </div>
+
+  <div class="price">
+    <strong data-nl="Gratis">Free</strong>
+
+    <small data-nl="Geen account nodig">
+      No account needed
+    </small>
+
+    <a class="btn"
+       href="https://jimenemy.github.io/novabuild-tools/"
+       rel="noreferrer"
+       data-nl="Bekijk meer gratis hulpmiddelen">
+      Browse more free tools
+    </a>
+  </div>
+</section>
+
+<section class="faq">
+  <h2 data-nl="Veelgestelde vragen">
+    Frequently asked questions
+  </h2>
+
+  <details>
+    <summary data-nl="Is het voorbeeld echt gratis?">
+      Is the preview really free?
+    </summary>
+
+    <p data-nl="Ja. Je kunt je eigen SVG-voorbeeld met een subtiel NovaBuild Studio-watermerk gratis downloaden. Je hebt geen account of betaalkaart nodig.">
+      Yes. You can download your personalised SVG preview
+      with a subtle NovaBuild Studio watermark for free.
+      No account or payment card is required.
+    </p>
+  </details>
+
+  <details>
+    <summary data-nl="Welke link kan ik gebruiken?">
+      Which link can I use?
+    </summary>
+
+    <p data-nl="Gebruik de volledige link naar je winkel, een productpagina, een herbestelpagina of een reviewformulier. Kies bij voorkeur een korte HTTPS-link. De maximale lengte is 230 gecodeerde bytes.">
+      Use the full address of your shop, a product page,
+      a reorder page or a review form.
+      A short HTTPS link works best.
+      The maximum length is 230 encoded bytes.
+    </p>
+  </details>
+
+  <details>
+    <summary data-nl="Blijft mijn QR-code werken?">
+      Will my QR code keep working?
+    </summary>
+
+    <p data-nl="De QR-code bevat je link rechtstreeks en heeft geen abonnement nodig. Hij blijft naar dat adres verwijzen. Zorg ervoor dat de pagina beschikbaar blijft. Als de link verandert, maak je een nieuwe code.">
+      The QR code contains your link directly and requires
+      no subscription. It continues to point to that address.
+      Keep the destination page available.
+      If the address changes, generate a new code.
+    </p>
+  </details>
+
+  <details>
+    <summary data-nl="Kan ik een kortingscode toevoegen?">
+      Can I add a discount code?
+    </summary>
+
+    <p data-nl="Ja. Zet je bestaande kortingscode en de voorwaarden in het tekstvak. De tool maakt zelf geen kortingscodes aan in je webwinkel.">
+      Yes. Add an existing discount code and its terms
+      to your message. This tool does not create discounts
+      inside your online shop.
+    </p>
+  </details>
+
+  <details>
+    <summary data-nl="Welke bestanden levert deze gratis tool?">
+      What files does this free tool provide?
+    </summary>
+
+    <p data-nl="Deze tool maakt alleen een digitaal SVG-voorbeeld op A6-formaat met NovaBuild Studio-watermerk. Er wordt geen drukwerk besteld of verzonden. Controleer het ontwerp en de QR-code zelf voordat je het afdrukt.">
+      This tool only creates a digital A6 SVG preview with a NovaBuild Studio watermark.
+      No printing is ordered or shipped. Check the design and QR code before printing.
+    </p>
+  </details>
+</section>
+
+<footer>
+  <span>NovaBuild Studio</span>
+
+  <a href="/novabuild-tools/"
+     data-nl="Meer gratis hulpmiddelen">
+    More free tools
+  </a>
+
+  <a href="https://ixhysp-b1.myshopify.com"
+     rel="noreferrer"
+     data-nl="Bezoek onze winkel">
+    Visit our shop
+  </a>
+</footer>
+
+</div>
+
+<script>
+'use strict';
+
+/*
+  Standalone QR Model 2 encoder.
+  Byte mode, error correction level L, versions 1 to 9.
+  No external services or dependencies.
+*/
+function qr(url) {
+  const bytes = Array.from(new TextEncoder().encode(url));
+
+  const sizes = [
+    0, 19, 34, 55, 80, 108, 136, 156, 194, 232
+  ];
+
+  const v = sizes.findIndex(n => n >= bytes.length + 2);
+
+  if (v < 1) {
+    throw new Error('length');
+  }
+
+  const blocks = v < 6 ? 1 : 2;
+  const k = sizes[v] / blocks;
+
+  const e = [
+    0, 7, 10, 15, 20, 26, 18, 20, 24, 30
+  ][v];
+
+  const bits = [];
+
+  function add(x, n) {
+    while (n) {
+      bits.push((x >> --n) & 1);
+    }
+  }
+
+  add(4, 4);
+  add(bytes.length, 8);
+
+  bytes.forEach(x => add(x, 8));
+
+  add(0, 4);
+
+  const data = [];
+
+  for (let i = 0; i < bits.length; i += 8) {
+    data.push(
+      bits.slice(i, i + 8).reduce((a, b) => 2 * a + b)
+    );
+  }
+
+  for (let i = 0; data.length < sizes[v]; i++) {
+    data.push(i % 2 ? 17 : 236);
+  }
+
+  /*
+    Reed-Solomon arithmetic over GF(256).
+  */
+  function mul(a, b) {
+    let r = 0;
+
+    while (b) {
+      if (b & 1) {
+        r ^= a;
+      }
+
+      b >>= 1;
+      a = (a << 1) ^ ((a & 128) ? 285 : 0);
+    }
+
+    return r;
+  }
+
+  let g = [1];
+  let root = 1;
+
+  for (let i = 0; i < e; i++) {
+    g.push(0);
+
+    for (let j = g.length - 1; j; j--) {
+      g[j] ^= mul(g[j - 1], root);
+    }
+
+    root = mul(root, 2);
+  }
+
+  bits.length = 0;
+
+  const rows = [];
+
+  for (let i = 0; i < blocks; i++) {
+    const d = data.slice(i * k, i * k + k);
+    const r = d.concat(Array(e).fill(0));
+
+    for (let j = 0; j < k; j++) {
+      const a = r[j];
+
+      g.forEach((b, h) => {
+        r[j + h] ^= mul(a, b);
+      });
+    }
+
+    rows.push(d.concat(r.slice(k)));
+  }
+
+  /*
+    Interleave data and error correction codewords.
+  */
+  for (let i = 0; i < k + e; i++) {
+    rows.forEach(r => add(r[i], 8));
+  }
+
+  const n = 17 + 4 * v;
+
+  const m = Array.from(
+    { length: n },
+    () => Array(n).fill(null)
+  );
+
+  function set(x, y, b) {
+    if (m[y] && x >= 0 && x < n) {
+      m[y][x] = Number(b);
+    }
+  }
+
+  /*
+    Timing patterns.
+  */
+  for (let i = 0; i < n; i++) {
+    set(i, 6, 1 - i % 2);
+    set(6, i, 1 - i % 2);
+  }
+
+  /*
+    Finder patterns, separators and alignment patterns.
+  */
+  function square(x, y, r) {
+    for (let a = -r; a <= r; a++) {
+      for (let b = -r; b <= r; b++) {
+        const t = Math.max(Math.abs(a), Math.abs(b));
+
+        set(
+          x + a,
+          y + b,
+          t !== r / 2 && t !== 4
+        );
+      }
+    }
+  }
+
+  square(3, 3, 4);
+  square(n - 4, 3, 4);
+  square(3, n - 4, 4);
+
+  const centers = v === 1
+    ? []
+    : v < 7
+      ? [6, n - 7]
+      : [6, 2 * v + 8, n - 7];
+
+  for (const x of centers) {
+    for (const y of centers) {
+      const overlapsFinder =
+        (x === 6 && (y === 6 || y === n - 7)) ||
+        (y === 6 && x === n - 7);
+
+      if (!overlapsFinder) {
+        square(x, y, 2);
+      }
+    }
+  }
+
+  /*
+    BCH encoding for version and format information.
+  */
+  function code(x, p, d) {
+    let r = x;
+
+    for (let i = 0; i < d; i++) {
+      r = (r << 1) ^ ((r >> (d - 1)) ? p : 0);
+    }
+
+    return (x << d) | r;
+  }
+
+  if (v >= 7) {
+    for (let i = 0; i < 18; i++) {
+      const a = n - 11 + i % 3;
+      const b = Math.floor(i / 3);
+      const z = (code(v, 7973, 12) >> i) & 1;
+
+      set(a, b, z);
+      set(b, a, z);
+    }
+  }
+
+  function format(mask) {
+    const f = code(8 + mask, 1335, 10) ^ 21522;
+
+    for (let i = 0; i < 15; i++) {
+      const z = (f >> i) & 1;
+
+      if (i < 8) {
+        set(8, i < 6 ? i : i + 1, z);
+      } else {
+        set(i === 8 ? 7 : 14 - i, 8, z);
+      }
+
+      if (i < 8) {
+        set(n - 1 - i, 8, z);
+      } else {
+        set(8, n - 15 + i, z);
+      }
+    }
+
+    set(8, n - 8, 1);
+  }
+
+  format(0);
+
+  /*
+    Collect data cells in QR zigzag order.
+  */
+  const cells = [];
+
+  for (let x = n - 1; x > 0; x -= 2) {
+    if (x === 6) {
+      x--;
+    }
+
+    for (let i = 0; i < n; i++) {
+      const y = ((x + 1) & 2) ? i : n - 1 - i;
+
+      for (let j = x; j >= x - 1; j--) {
+        if (m[y][j] === null) {
+          cells.push([j, y]);
+        }
+      }
+    }
+  }
+
+  /*
+    Evaluate all eight QR masks.
+  */
+  let best;
+  let low = Infinity;
+
+  for (let mask = 0; mask < 8; mask++) {
+    format(mask);
+
+    cells.forEach(([x, y], i) => {
+      const p = x * y;
+      const a = p % 2 + p % 3;
+
+      const z = [
+        (x + y) % 2,
+        y % 2,
+        x % 3,
+        (x + y) % 3,
+        ((y >> 1) + Math.floor(x / 3)) % 2,
+        a,
+        a % 2,
+        (p % 3 + x + y) % 2
+      ][mask];
+
+      set(x, y, (bits[i] || 0) ^ Number(!z));
+    });
+
+    let score = 0;
+    let dark = 0;
+
+    for (let y = 0; y < n; y++) {
+      for (let x = 0; x < n; x++) {
+        const b = m[y][x];
+
+        dark += b;
+
+        if (
+          x && y &&
+          b === m[y - 1][x] &&
+          b === m[y][x - 1] &&
+          b === m[y - 1][x - 1]
+        ) {
+          score += 3;
+        }
+      }
+
+      for (const line of [m[y], m.map(r => r[y])]) {
+        const s = line.join('');
+
+        for (const run of s.match(/1+|0+/g)) {
+          if (run.length >= 5) {
+            score += run.length - 2;
+          }
+        }
+
+        score += 40 * (
+          s.match(/(?=10111010000|00001011101)/g) || []
+        ).length;
+      }
+    }
+
+    score += 10 * Math.floor(
+      Math.abs(20 * dark / n / n - 10)
+    );
+
+    if (score < low) {
+      low = score;
+      best = m.map(r => r.slice());
+    }
+  }
+
+  return best;
+}
+
+/*
+  User interface.
+*/
+const el = id => document.getElementById(id);
+
+const shop = el('shop');
+const msg = el('msg');
+const ink = el('ink');
+const goal = el('goal');
+const link = el('link');
+const save = el('save');
+
+let nl = false;
+let svg = '';
+
+let cachedURL = '';
+let cachedMatrix = null;
+
+const t = (en, dutch) => nl ? dutch : en;
+
+const clean = s => s.toWellFormed
+  ? s.toWellFormed()
+  : Array.from(
+      s,
+      c => c.length === 1 && /[\ud800-\udfff]/.test(c)
+        ? '\ufffd'
+        : c
+    ).join('');
+
+function esc(s) {
+  return clean(String(s))
+    .replace(/[\x00-\x1f\ufffe\uffff]/g, ' ')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+/*
+  Browser text measurement for responsive SVG typography.
+*/
+const ctx = document.createElement('canvas').getContext('2d');
+
+function measure(s, size) {
+  if (!ctx) {
+    return Array.from(s).length * size;
+  }
+
+  return ctx.measureText(s).width;
+}
+
+function lines(s, size) {
+  if (ctx) {
+    ctx.font = 'bold ' + size + 'px Arial, sans-serif';
+  }
+
+  const out = [];
+  let row = '';
+
+  for (const w of clean(s).trim().split(/\s+/)) {
+    if (
+      row &&
+      measure(row + ' ' + w, size) > 850
+    ) {
+      out.push(row);
+      row = '';
+    }
+
+    if (row) {
+      row += ' ';
+    }
+
+    for (const c of w) {
+      if (measure(row + c, size) > 850 && row) {
+        out.push(row);
+        row = '';
+      }
+
+      row += c;
+    }
+  }
+
+  return [...out, row];
+}
+
+function getMatrix(url) {
+  if (cachedURL !== url || !cachedMatrix) {
+    const next = qr(url);
+
+    cachedMatrix = next;
+    cachedURL = url;
+  }
+
+  return cachedMatrix;
+}
+
+/*
+  Build a complete standalone SVG.
+*/
+function render() {
+  const raw = link.value.trim();
+  const color = /^#[0-9a-f]{6}$/i.test(ink.value)
+    ? ink.value
+    : '#c55939';
+
+  let matrix;
+  let err = '';
+
+  el('counter').textContent = msg.value.length + ' / 100';
+
+  try {
+    const u = new URL(
+      raw || 'https://ixhysp-b1.myshopify.com/'
+    );
+
+    if (
+      raw &&
+      (
+        !/^https?:\/\/[^/\s]/i.test(raw) ||
+        /[\s\\]/.test(raw) ||
+        u.username ||
+        u.password ||
+        !u.hostname ||
+        !['http:', 'https:'].includes(u.protocol)
+      )
+    ) {
+      throw new Error('invalid');
+    }
+
+    matrix = getMatrix(u.href);
+  } catch (e) {
+    err = e.message === 'length'
+      ? t(
+          'Use a shorter link. The maximum is 230 encoded bytes.',
+          'Gebruik een kortere link. Het maximum is 230 gecodeerde bytes.'
+        )
+      : t(
+          'Enter a valid http:// or https:// link without spaces or login details.',
+          'Vul een geldige http://- of https://-link in zonder spaties of inloggegevens.'
+        );
+  }
+
+  el('error').textContent = err;
+  link.setAttribute('aria-invalid', String(Boolean(err)));
+
+  save.disabled = !raw || Boolean(err) || !shop.value.trim();
+
+  if (raw && !err && !shop.value.trim()) {
+    el('error').textContent = t(
+      'Add your shop name to download.',
+      'Vul je winkelnaam in om te downloaden.'
+    );
+  }
+
+  el('caption').textContent =
+    'A6 · 105 × 148 mm · ' +
+    (
+      err
+        ? t('Invalid link', 'Ongeldige link')
+        : raw
+          ? t('Your QR', 'Jouw QR')
+          : t('Demo QR', 'Demo-QR')
+    );
+
+  function text(s, y, size, bold = 400, fill = '#192f2c') {
+    return (
+      '<text x="525" y="' + y + '"' +
+      ' font-size="' + size + '"' +
+      ' font-weight="' + bold + '"' +
+      ' fill="' + fill + '">' +
+      esc(s) +
+      '</text>'
+    );
+  }
+
+  function block(s, y, max, h) {
+    let size = max;
+    let rows = lines(s, size);
+
+    while (size > 16 && rows.length * size * 1.14 > h) {
+      rows = lines(s, --size);
+    }
+
+    return rows.map((r, i) => {
+      const position =
+        y +
+        (i - (rows.length - 1) / 2) * size * 1.14 +
+        size * .33;
+
+      return text(r, position, size, 700);
+    }).join('');
+  }
+
+  let symbol = text(
+    t('Check your link', 'Controleer je link'),
+    955,
+    42
+  );
+
+  /*
+    All QR modules are black on white.
+    Four blank modules are reserved on every side.
+    The code has a fixed physical area of 48 × 48 mm.
+  */
+  if (matrix) {
+    let d = '';
+
+    matrix.forEach((row, y) => {
+      row.forEach((b, x) => {
+        if (b) {
+          d +=
+            'M' + (x + 4) + ' ' + (y + 4) +
+            'h1v1h-1z';
+        }
+      });
+    });
+
+    const scale = 480 / (matrix.length + 8);
+
+    symbol =
+      '<g transform="translate(285 706) scale(' +
+      scale +
+      ')" shape-rendering="crispEdges">' +
+      '<rect width="' + (matrix.length + 8) +
+      '" height="' + (matrix.length + 8) +
+      '" fill="#fff"/>' +
+      '<path fill="#000" d="' + d + '"/>' +
+      '</g>';
+  }
+
+  const action = goal.selectedIndex
+    ? t('Scan to leave a review', 'Scan voor een review')
+    : t('Scan to reorder', 'Scan om opnieuw te bestellen');
+
+  const name = shop.value.trim() || shop.placeholder;
+  const message = msg.value.trim() || msg.placeholder;
+
+  svg =
+    '<svg xmlns="http://www.w3.org/2000/svg"' +
+    ' width="105mm" height="148mm"' +
+    ' viewBox="0 0 1050 1480"' +
+    ' role="img"' +
+    ' text-anchor="middle"' +
+    ' font-family="Arial, sans-serif"' +
+    ' xml:lang="' + t('en', 'nl') + '">' +
+
+    '<title>' +
+    esc(name) + ' · ' + esc(action) +
+    '</title>' +
+
+    '<desc>' +
+    esc(
+      t(
+        'A6 thank you card with a QR code. NovaBuild Studio sample.',
+        'A6-bedankkaartje met QR-code. Voorbeeld van NovaBuild Studio.'
+      )
+    ) +
+    '</desc>' +
+
+    '<rect width="1050" height="1480" fill="#ffffff"/>' +
+
+    /*
+      Decorative top and bottom edges.
+    */
+    '<path fill="' + color + '"' +
+    ' d="M0 0H1050V34H0z' +
+    'M0 1446H1050V1480H0z"/>' +
+
+    /*
+      Original decorative star.
+    */
+    '<path fill="' + color + '"' +
+    ' d="M525 253' +
+    'Q530 302 585 310' +
+    'Q530 315 525 367' +
+    'Q520 315 465 310' +
+    'Q520 302 525 253Z"/>' +
+
+    '<path stroke="' + color + '"' +
+    ' stroke-width="5"' +
+    ' stroke-linecap="round"' +
+    ' d="M100 310H424' +
+    'M626 310H950' +
+    'M100 1324H950"/>' +
+
+    /*
+      Shop name.
+    */
+    block(name, 150, 55, 158) +
+
+    /*
+      Personalised message.
+    */
+    block(message, 526, 92, 298) +
+
+    /*
+      Scannable vector QR.
+    */
+    symbol +
+
+    /*
+      Customer action.
+    */
+    text(action, 1252, 46, 700) +
+
+    /*
+      Free sample watermark.
+    */
+    text(
+      'NovaBuild Studio · ' + t('SAMPLE', 'VOORBEELD'),
+      1400,
+      27,
+      400,
+      '#747d7a'
+    ) +
+
+    '</svg>';
+
+  el('preview').innerHTML = svg;
+}
+
+/*
+  English and Dutch interface.
+*/
+document.querySelectorAll('[data-nl]').forEach(x => {
+  x.dataset.en = x.textContent.trim();
+});
+
+el('lang').addEventListener('click', () => {
+  nl = !nl;
+
+  document.documentElement.lang = t('en', 'nl');
+
+  document.title = t(
+    'Free QR Thank You Card Maker | A6 SVG | NovaBuild Studio',
+    'Gratis QR-bedankkaartje maken | A6 SVG | NovaBuild Studio'
+  );
+
+  document.querySelector('meta[name="description"]').content =
+    t(
+      'Create a branded A6 thank you card with a QR code for reviews or repeat orders. Download a free SVG preview. No account needed.',
+      'Maak gratis een persoonlijk A6-bedankkaartje met een QR-code voor reviews of herbestellingen. Download direct een SVG-voorbeeld.'
+    );
+
+  el('lang').textContent = t('Nederlands', 'English');
+  el('lang').lang = t('nl', 'en');
+
+  document.querySelectorAll('[data-nl]').forEach(x => {
+    x.textContent = nl ? x.dataset.nl : x.dataset.en;
+  });
+
+  msg.placeholder = t(
+    'Thank you for your order!',
+    'Bedankt voor je bestelling!'
+  );
+
+  render();
+});
+
+/*
+  Live preview.
+*/
+for (const field of [shop, msg, ink, goal, link]) {
+  field.addEventListener('input', render);
+}
+
+goal.addEventListener('change', render);
+
+/*
+  Download the exact SVG shown in the preview.
+*/
+save.addEventListener('click', () => {
+  render();
+
+  if (save.disabled) {
+    return;
+  }
+
+  try {
+    const a = document.createElement('a');
+
+    const file = new Blob(
+      [
+        '<?xml version="1.0" encoding="UTF-8"?>\n',
+        svg
+      ],
+      { type: 'image/svg+xml;charset=utf-8' }
+    );
+
+    const objectURL = URL.createObjectURL(file);
+
+    a.href = objectURL;
+
+    a.download =
+      'NovaBuild-A6-' +
+      t('sample', 'voorbeeld') +
+      '.svg';
+
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    window.setTimeout(() => {
+      URL.revokeObjectURL(objectURL);
+    }, 30000);
+  } catch {
+    el('error').textContent = t(
+      'The download could not start. Check your browser download settings.',
+      'Het downloaden kon niet starten. Controleer de downloadinstellingen van je browser.'
+    );
+  }
+});
+
+render();
+</script>
+
+</body>
+</html>
