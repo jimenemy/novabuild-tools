@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Free Etsy to Shopify CSV Converter &amp; Checker (EN/NL)</title>
+<meta name="description" content="Check your EtsyListingsDownload.csv locally in your browser (EN/NL) and export up to 10 clean Shopify draft products. Zero uploads, zero sign-up.">
+<meta property="og:title" content="Free Etsy to Shopify CSV Converter &amp; Checker — NovaBuild Tools">
+<meta property="og:description" content="Validate your EtsyListingsDownload.csv locally in your browser (EN/NL), catch SKU, price, image URL, and variant issues, and download up to 10 clean Shopify drafts.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jimenemy.github.io/novabuild-tools/etsy-to-shopify/">
+<link rel="canonical" href="https://jimenemy.github.io/novabuild-tools/etsy-to-shopify/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "NovaBuild Free Etsy to Shopify CSV Converter & Checker",
+  "url": "https://jimenemy.github.io/novabuild-tools/etsy-to-shopify/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "All",
+  "inLanguage": ["en", "nl"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "creator": {
+    "@type": "Organization",
+    "name": "NovaBuild Studio",
+    "url": "https://jimenemy.github.io/novabuild-tools/",
+    "email": "novabuildstudio@outlook.com"
+  }
+}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f1;color:#173730;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:820px;margin:auto;padding:24px 16px 44px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.nav-left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.nav-left a{text-decoration:none;font-weight:700;color:#173730}
+.nav-left a.sub{font-size:14px;font-weight:600;color:#355a53;text-decoration:underline;text-underline-offset:2px}
+h1{font-size:clamp(28px,5.5vw,44px);line-height:1.1;letter-spacing:-.03em;margin:28px 0 10px}
+section,aside{background:white;border:1px solid #d4dfd9;padding:22px;border-radius:18px;margin:20px 0}
+aside{background:#e2eee7}
+button,.buy{display:inline-flex;align-items:center;justify-content:center;background:#12604d;color:white;border:0;border-radius:9px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;min-height:42px}
+button:hover,.buy:hover{background:#093f32}
+.btn-sec{background:white;color:#12604d;border:1px solid #85ac9d}
+.btn-sec:hover{background:#eef6f1}
+#lang{padding:7px 12px;min-height:38px}
+a{color:#125446}
+input{max-width:100%;font:inherit}
+#drop{display:block;border:2px dashed #85ac9d;padding:20px;border-radius:12px;background:#fafcfa}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+small,strong{display:block;margin:8px 0}
+#report{max-height:360px;overflow:auto;overflow-wrap:anywhere}
+#report div{border-top:1px solid #ddd;padding:10px 0;color:#953923;font-size:14.5px}
+footer{margin-top:26px;padding-top:14px;border-top:1px solid #d4dfd9;font-size:13.5px;color:#4a665f}
+footer p{margin:5px 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="nav-left">
+    <a href="../">NovaBuild Studio</a>
+    <a class="sub" href="../" id="navTools">All Free Tools</a>
+    <a class="sub" href="../shopify-csv-fixer/">Shopify CSV Fixer</a>
+    <a class="sub" href="../shopify-redirects/">Redirect Maker</a>
+  </div>
+  <button type="button" id="lang">Nederlands</button>
+</header>
+
+<h1>Etsy → Shopify CSV Converter &amp; Checker</h1>
+<p id="intro">Check your Etsy listings CSV for free and download up to 10 clean Shopify draft products — 100% locally in your browser.</p>
+
+<section>
+  <label id="drop">
+    <strong id="pick">Choose or drop EtsyListingsDownload.csv</strong>
+    <input id="file" type="file" accept=".csv,text/csv">
+  </label>
+  <div class="btn-row">
+    <button type="button" class="btn-sec" id="demo">Load sample Etsy CSV</button>
+    <button type="button" id="save" style="display:none">Download Shopify CSV</button>
+  </div>
+  <small id="privacy">Local processing only. No uploads. UTF-8 CSV, max 10 MB.</small>
+  <details>
+    <summary id="scope" style="cursor:pointer;font-weight:600;margin-top:8px">What gets exported?</summary>
+    <p id="limits" style="font-size:14.5px;color:#355a53">The first 10 valid listings, one SKU and one price each. Multiple option values need manual matching. Image URLs are checked for syntax only. Prices stay unchanged. Check store currency, stock and shipping before publishing.</p>
+  </details>
+  <p id="status" role="status" style="font-weight:600"></p>
+  <div id="report"></div>
+</section>
+
+<aside hidden id="offer">
+  <strong id="deal">Need your full Etsy catalog moved or checked for Shopify?</strong>
+  <p id="cost">Email your Etsy CSV for a fixed-price full catalog conversion, or order our €79 Shopify Product Check (up to 1,000 rows, no store login needed).</p>
+  <div class="btn-row">
+    <a class="buy" id="shop" href="https://ixhysp-b1.myshopify.com/products/shopify-product-check" target="_blank" rel="noopener noreferrer">Full Shopify CSV Check — €79</a>
+    <a class="buy btn-sec" id="mailCta" href="mailto:novabuildstudio@outlook.com?subject=Etsy%20to%20Shopify%20migration">Email for full Etsy migration</a>
+  </div>
+  <small id="note">Zero subscriptions. Everything goes by email with file delivery only.</small>
+</aside>
+
+<footer>
+  <p><strong>NovaBuild Studio</strong> (Balen, Belgium) · Enterprise No. <code>BE 1045.563.790</code> · <a href="../" id="footTools">All Free Tools</a> · <a href="mailto:novabuildstudio@outlook.com">novabuildstudio@outlook.com</a> · <a href="https://ixhysp-b1.myshopify.com/pages/contact" target="_blank" rel="noopener noreferrer">Company details and contact</a></p>
+  <p id="footPrivacy">Privacy: what you paste or open here stays in your browser. This page has no cookies and no analytics. GitHub hosts it and logs visitors’ IP addresses for security, see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub privacy statement</a>.</p>
+</footer>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+let nl=false,source='',state=0,version=0,csv=''
+const t=(a,b)=>nl?b:a
+const set=(id,a,b)=>{const el=$(id);if(el)el.textContent=t(a,b)}
+const key=s=>s.trim().toUpperCase().replace(/[\s_-]/g,'')
+
+const SAMPLE_ETSY = [
+  'TITLE,DESCRIPTION,PRICE,SKU,IMAGE1,IMAGE2,VARIATION 1 TYPE,VARIATION 1 NAME,VARIATION 1 VALUES',
+  '"Handmade ""Nordic"" Mug","Wheel-thrown stoneware mug\nDishwasher safe","18,50",ETSY-101,https://example.invalid/mug-1.jpg,https://example.invalid/mug-2.jpg,Color,Color,Sand',
+  '"Linen Kitchen Apron","Washed European flax linen apron","34.00",ETSY-102,https://example.invalid/apron-1.jpg,,Size,Size,One Size',
+  '"Cedar Wood Coaster Set","Set of four oiled cedar coasters","14,95",ETSY-103,https://example.invalid/coaster-1.jpg,,,,',
+  '"","Missing title and invalid price/URL example","0", ,ftp://bad-link,,Size,Size,"Small,Large"'
+].join('\n')
+
+function parse(s){
+ s=s.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n')
+ const sep=[',',';','\t'].find(d=>s.split('\n',1)[0].split(d).some(x=>key(x.replaceAll('"',''))==='TITLE'))||','
+ let rows=[],row=[],field='',line=1,start=1,q=false,end=false
+ const fail=()=>{throw Error(t('Broken CSV quotes near line ','Foute CSV-aanhalingstekens rond regel ')+line)}
+
+ for(let i=0;i<=s.length;i++){
+  const c=s[i]??'\n'
+
+  if(q){
+   if(c==='"'){
+    if(s[i+1]==='"'){field+='"';i++}
+    else{q=false;end=true}
+   }else{
+    field+=c
+    if(c==='\n'&&i<s.length)line++
+   }
+  }else if(c===sep||c==='\n'){
+   row.push(field.trim())
+   field=''
+   end=false
+
+   if(c==='\n'){
+    if(row.length>1||row[0])rows.push([start,row])
+    row=[]
+    start=++line
+   }
+  }else if(end)fail()
+  else if(c==='"'){
+   if(field)fail()
+   q=true
+  }
+  else field+=c
+ }
+
+ if(q)fail()
+ return rows
+}
+
+function convert(s){
+ const rows=parse(s),h=(rows.shift()?.[1]||[]).map(key)
+
+ if(!h.includes('TITLE')||!h.includes('PRICE')||new Set(h).size!==h.length)
+  throw Error(t(
+   'Check headers. TITLE and PRICE are required. Remove duplicate columns.',
+   'Controleer de kolommen. TITLE en PRICE zijn verplicht. Verwijder dubbele kolommen.'
+  ))
+
+ const out=[[
+  'URL handle',
+  'Title',
+  'Description',
+  'Status',
+  'Published on online store',
+  'Option1 name',
+  'Option1 value',
+  'Option2 name',
+  'Option2 value',
+  'SKU',
+  'Price',
+  'Product image URL',
+  'Image position'
+ ]]
+
+ const counts=new Map(),issues=[]
+ const skuOf=r=>(r[h.indexOf('SKU')]||'').toUpperCase()
+
+ for(const [,r] of rows)
+  counts.set(skuOf(r),(counts.get(skuOf(r))||0)+1)
+
+ let good=0
+
+ for(const [n,r] of rows){
+  const get=k=>r[h.indexOf(k)]||'',errors=[]
+  const title=get('TITLE')
+  const desc=get('DESCRIPTION')
+  const sku=get('SKU')
+  const price=get('PRICE').replace(',','.')
+
+  if(r.length!==h.length)
+   errors.push(t('Column count','Aantal kolommen'))
+
+  if(!title||title.length>255)
+   errors.push(t('Title required, max 255','Titel verplicht, max. 255'))
+
+  if(desc.length>65535)
+   errors.push(t(
+    'Description exceeds 65535',
+    'Beschrijving langer dan 65535'
+   ))
+
+  if(!/^\d{1,10}(\.\d{1,2})?$/.test(price)||+price<=0)
+   errors.push(t(
+    'Missing or invalid price',
+    'Prijs ontbreekt of is ongeldig'
+   ))
+
+  if(!sku)
+   errors.push(t('Missing SKU','SKU ontbreekt'))
+  else if(counts.get(skuOf(r))>1)
+   errors.push(t('Duplicate SKU','Dubbele SKU'))
+
+  if(sku.length>255||/[,;|\n]/.test(sku))
+   errors.push(t(
+    'Check SKU list or length',
+    'Controleer SKU-lijst of lengte'
+   ))
+
+  const images=[],opts=[],names=new Set()
+
+  for(const [i,k] of h.entries()){
+   const v=r[i]
+   if(!v)continue
+
+   if(/^IMAGE\d+$/.test(k)){
+    try{
+     const u=new URL(v)
+
+     if(!/^https?:\/\/[^/]/i.test(v)||/[\s\\]/.test(v)||u.username||u.password)
+      throw Error()
+
+     if(!images.includes(v))images.push(v)
+    }catch{
+     errors.push(k+t(' invalid URL',' ongeldige URL'))
+    }
+   }
+
+   if(k.startsWith('VARIATION')&&!/^VARIATION[12](TYPE|NAME|VALUES)$/.test(k))
+    errors.push(k+' ?')
+  }
+
+  for(const i of [1,2]){
+   const k='VARIATION'+i
+   const a=get(k+'NAME')
+   const b=get(k+'VALUES')
+
+   if(!a&&!b&&!get(k+'TYPE'))continue
+
+   if(
+    !a||
+    !b||
+    opts.length!==2*(i-1)||
+    names.has(a.toLowerCase())||
+    Math.max(a.length,b.length)>255||
+    /[,;|\n]/.test(b)
+   )
+    errors.push(k+t(
+     ' incomplete, repeated or multiple values',
+     ' onvolledig, herhaald of meerdere waarden'
+    ))
+
+   names.add(a.toLowerCase())
+   opts.push(a,b)
+  }
+
+  if([title,sku,...opts].some(x=>/^[=+@-]|\n/.test(x)))
+   errors.push(t(
+    'Check first character or line break',
+    'Controleer beginteken of regeleinde'
+   ))
+
+  if(errors.length){
+   issues.push([n,errors])
+   continue
+  }
+
+  if(++good>10)continue
+
+  const handle='etsy-'+(
+   title.toLowerCase()
+    .replace(/[^a-z0-9]+/g,'-')
+    .slice(0,60)
+    .replace(/-+$/,'')||'item'
+  )+'-'+n
+
+  const html=desc?'<p>'+desc
+   .replaceAll('&','&amp;')
+   .replaceAll('<','&lt;')
+   .replaceAll('>','&gt;')
+   .replaceAll('\n','<br>')+'</p>':''
+
+  out.push([
+   handle,
+   title,
+   html,
+   'draft',
+   'false',
+   opts[0]||'Title',
+   opts[1]||'Default Title',
+   opts[2]||'',
+   opts[3]||'',
+   sku,
+   Number(price).toFixed(2),
+   images[0]||'',
+   images.length?'1':''
+  ])
+
+  images.slice(1).forEach((url,i)=>
+   out.push([handle,...Array(10).fill(''),url,i+2])
+  )
+ }
+
+ return {
+  good,
+  issues,
+  data:good?out.map(r=>
+   r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')
+  ).join('\r\n')+'\r\n':''
+ }
+}
+
+function render(){
+ document.documentElement.lang=nl?'nl':'en'
+
+ set('lang','Nederlands','English')
+ set('navTools','All Free Tools','Alle Gratis Tools')
+ set('footTools','All Free Tools','Alle Gratis Tools')
+
+ set('intro',
+  'Check your Etsy listings CSV for free and download up to 10 clean Shopify draft products — 100% locally in your browser.',
+  'Controleer gratis je Etsy-productlijst en download maximaal 10 schone Shopify-concepten — 100% lokaal in je browser.'
+ )
+
+ set('pick',
+  'Choose or drop EtsyListingsDownload.csv',
+  'Kies of sleep EtsyListingsDownload.csv hierheen'
+ )
+
+ set('demo',
+  'Load sample Etsy CSV',
+  'Laad voorbeeld Etsy-CSV'
+ )
+
+ set('privacy',
+  'Local processing only. No uploads. UTF-8 CSV, max 10 MB.',
+  'Alles blijft in je browser. Geen uploads. UTF-8 CSV, max. 10 MB.'
+ )
+
+ set('scope',
+  'What gets exported?',
+  'Wat gaat mee?'
+ )
+
+ set('limits',
+  'The first 10 valid listings, one SKU and one price each. Multiple option values need manual matching. Image URLs are checked for syntax only. Prices stay unchanged. Check store currency, stock and shipping before publishing.',
+  'De eerste 10 geldige producten met elk één SKU en prijs. Meerdere optiewaarden vereisen handmatige koppeling. Alleen de vorm van afbeeldingslinks wordt gecontroleerd. Prijzen blijven gelijk. Controleer winkelvaluta, voorraad en verzending vóór publicatie.'
+ )
+
+ set('deal',
+  'Need your full Etsy catalog moved or checked for Shopify?',
+  'Wil je je volledige Etsy-catalogus laten overzetten of nakijken voor Shopify?'
+ )
+
+ set('cost',
+  'Email your Etsy CSV for a fixed-price full catalog conversion, or order our €79 Shopify Product Check (up to 1,000 rows, no store login needed).',
+  'Mail je Etsy-CSV voor een vaste prijs op maat, of bestel onze Shopify Product Check van €79 (tot 1.000 rijen, geen winkellogin nodig).'
+ )
+
+ set('shop',
+  'Full Shopify CSV Check — €79',
+  'Volledige Shopify CSV-check — €79'
+ )
+
+ set('mailCta',
+  'Email for full Etsy migration',
+  'Mail voor volledige Etsy-migratie'
+ )
+
+ set('note',
+  'Zero subscriptions. Everything goes by email with file delivery only.',
+  'Geen abonnement. Alles verloopt per e-mail met aanlevering van je bestand.'
+ )
+
+ $('shop').href = nl
+  ? 'https://ixhysp-b1.myshopify.com/nl/products/shopify-product-check'
+  : 'https://ixhysp-b1.myshopify.com/products/shopify-product-check'
+
+ $('report').replaceChildren()
+ $('offer').hidden=true
+ $('save').style.display='none'
+ csv=''
+
+ if(!state)return
+
+ if(state===1)return set('status',
+  'Reading…',
+  'Bezig met lezen…'
+ )
+
+ if(state===2)return set('status',
+  'Cannot read file. Use UTF-8 CSV up to 10 MB.',
+  'Bestand onleesbaar. Gebruik UTF-8 CSV tot 10 MB.'
+ )
+
+ try{
+  const {good,issues,data}=convert(source)
+  csv=data
+
+  set('status',
+   good+' eligible · '+issues.length+' skipped',
+   good+' geschikt · '+issues.length+' overgeslagen'
+  )
+
+  for(const [n,list] of issues){
+   const el=document.createElement('div')
+   el.textContent=t('Line ','Regel ')+n+' — '+list.join(' · ')
+   $('report').append(el)
+  }
+
+  if(csv){
+   const n=Math.min(good,10)
+
+   set('save',
+    'Download Shopify CSV ('+n+')',
+    'Shopify-CSV downloaden ('+n+')'
+   )
+
+   $('save').style.display='inline-flex'
+  }
+
+  $('offer').hidden=false
+
+ }catch(e){
+  $('status').textContent=e.message
+ }
+}
+
+async function read(f){
+ if(!f)return
+
+ const id=++version
+ state=1
+ source=''
+ render()
+
+ try{
+  if(f.size>10000000)throw Error()
+
+  const bytes=await f.arrayBuffer()
+
+  if(id!==version)return
+
+  source=new TextDecoder('utf-8',{fatal:true}).decode(bytes)
+  state=3
+
+ }catch{
+  if(id!==version)return
+  state=2
+ }
+
+ render()
+}
+
+$('lang').onclick=()=>{
+ nl=!nl
+ render()
+}
+
+$('demo').onclick=()=>{
+ version++
+ source=SAMPLE_ETSY
+ state=3
+ render()
+}
+
+$('file').onchange=e=>read(e.target.files[0])
+
+$('drop').ondragover=e=>e.preventDefault()
+
+$('drop').ondrop=e=>{
+ e.preventDefault()
+ $('file').value=''
+ read(e.dataTransfer.files[0])
+}
+
+$('save').onclick=()=>{
+ if(!csv)return
+
+ const a=document.createElement('a')
+
+ a.href=URL.createObjectURL(
+  new Blob([csv],{type:'text/csv;charset=utf-8'})
+ )
+
+ a.download='shopify-drafts.csv'
+ document.body.appendChild(a)
+ a.click()
+ a.remove()
+
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+
+render()
+</script>
+</body>
+</html>
