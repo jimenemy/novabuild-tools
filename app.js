@@ -101,14 +101,38 @@ espresso-grinder-kopie,,,,,Color,Silver,SKU-001,0,249.00,249.00,5412345678901,5,
 ceramic-dripper,Ceramic Pour-Over Dripper,,Demo Coffee,active,,Default Title,SKU-002,350,0.00,,,8,`;
 
 let cleanedCsvText = '';
+let auditedShopifyInput = null;
+let shopifyFileLoading = false;
+let shopifyFileGeneration = 0;
+
+function invalidateShopifyExport() {
+  cleanedCsvText = '';
+  auditedShopifyInput = null;
+  $('#csv-download').disabled = true;
+}
+
+on('#csv-input', 'input', invalidateShopifyExport);
 
 on('#csv-file', 'change', (e) => {
+  invalidateShopifyExport();
+  const generation = ++shopifyFileGeneration;
+  shopifyFileLoading = false;
   const f = e.target.files?.[0];
   if (!f) return;
+  shopifyFileLoading = true;
   const reader = new FileReader();
   reader.onload = () => {
+    if (generation !== shopifyFileGeneration) return;
+    shopifyFileLoading = false;
+    invalidateShopifyExport();
     $('#csv-input').value = String(reader.result || '');
     $('#csv-status').textContent = `Loaded ${f.name} (${(f.size / 1024).toFixed(1)} KB)`;
+  };
+  reader.onerror = reader.onabort = () => {
+    if (generation !== shopifyFileGeneration) return;
+    shopifyFileLoading = false;
+    invalidateShopifyExport();
+    $('#csv-status').textContent = 'File could not be read. Re-select the CSV and re-audit.';
   };
   reader.readAsText(f, 'utf-8');
 });
@@ -130,7 +154,13 @@ function dropPastedFonts(html) {
 }
 
 function runShopifyAudit() {
-  const raw = $('#csv-input').value.trim();
+  invalidateShopifyExport();
+  if (shopifyFileLoading) {
+    $('#csv-status').textContent = 'Wait for the selected CSV to finish loading, then re-audit.';
+    return;
+  }
+  const inputSnapshot = $('#csv-input').value;
+  const raw = inputSnapshot.trim();
   const out = $('#csv-results');
   if (!raw) {
     $('#csv-status').textContent = 'Please paste or upload a Shopify CSV first.';
@@ -177,6 +207,10 @@ function runShopifyAudit() {
   const copyRe = /(^|[-\s(])(kopie|copy|copie|copia)([-\s)\d]|$)/i;
   const fontRe = /mso-|class="?Mso|<o:p|<font\b|font-family/i;
   let safeFixes = 0;
+  let priceBlocked = cPrice < 0;
+  if (priceBlocked) {
+    issues.push({ row: 1, handle: '', severity: 'bad', type: 'Missing price column', detail: 'Price / Variant Price must be present before export.' });
+  }
 
   // Build safely cleaned rows (drop inventory qty column so stale counts never overwrite live stock)
   const keepCols = header.map((_, idx) => idx !== cInv);
@@ -235,6 +269,7 @@ function runShopifyAudit() {
       issues.push({ row: rowNum, handle, severity: 'bad', type: 'Missing Option1 Name', detail: `Option1 Value "${opt1V}" set without Option1 Name (causes Shopify import error).` });
     }
     if (isVariantRow && cPrice >= 0 && (!Number.isFinite(price) || price <= 0)) {
+      priceBlocked = true;
       issues.push({ row: rowNum, handle, severity: 'bad', type: 'Zero/missing price', detail: `Variant price is "${line[cPrice] || '(empty)'}".` });
     }
     if (Number.isFinite(compare) && Number.isFinite(price) && compare <= price) {
@@ -265,8 +300,13 @@ function runShopifyAudit() {
   }
 
   if (cInv >= 0) safeFixes++;
-  cleanedCsvText = toCsv(cleanedRows);
-  $('#csv-download').disabled = false;
+  // Do not export a partial product group or advertise an unresolved variant price as safely cleaned.
+  // Leave the entire source CSV and diagnostic rows intact; re-audit after the missing price is corrected.
+  if (!priceBlocked) {
+    cleanedCsvText = toCsv(cleanedRows);
+    auditedShopifyInput = inputSnapshot;
+    $('#csv-download').disabled = false;
+  }
 
   const bad = new Set(issues.filter((i) => i.severity === 'bad').map((i) => i.handle));
   const warn = new Set(issues.filter((i) => i.severity !== 'bad' && !bad.has(i.handle)).map((i) => i.handle));
@@ -295,12 +335,19 @@ function runShopifyAudit() {
       </table></div>
     ` : '<p class="muted">Zero defects detected in this CSV.</p>'}
   `;
-  $('#csv-status').textContent = `Audited ${rows.length - 1} rows (${issues.length} issues found).`;
+  $('#csv-status').textContent = `Audited ${rows.length - 1} rows (${issues.length} issues found).` +
+    (priceBlocked ? (cPrice < 0
+      ? ' Download blocked: the Price / Variant Price column is missing. Add the column and re-audit.'
+      : ' Download blocked: correct every zero/missing variant price and re-audit. All source rows are retained.') : '');
 }
 
 on('#csv-run', 'click', runShopifyAudit);
 on('#csv-download', 'click', () => {
-  if (cleanedCsvText) downloadFile('shopify-safely-cleaned.csv', cleanedCsvText, 'text/csv;charset=utf-8');
+  if (cleanedCsvText && !shopifyFileLoading && auditedShopifyInput === $('#csv-input').value) {
+    downloadFile('shopify-safely-cleaned.csv', cleanedCsvText, 'text/csv;charset=utf-8');
+  } else {
+    invalidateShopifyExport();
+  }
 });
 
 /* ---------------------------------------------------------------- TOOL 2: PEPPOL UBL XML */
